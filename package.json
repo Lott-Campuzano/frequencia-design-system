@@ -1,0 +1,41 @@
+{
+  "name": "@lott-campuzano/frequencia-design-system",
+  "version": "3.0.0",
+  "description": "Sistema de diseño táctil y personalizable con Tailwind CSS y Framer Motion para La Freqüencia y proyectos web editoriales/musicales (Claro/Oscuro reactivo, presets Material You, Liquid Glass, Apple Music, Spotify y SoundCloud).",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens": "./src/tokens.ts",
+    "./primitives": "./src/primitives.tsx",
+    "./customizer": "./src/customizer.tsx",
+    "./styles.css": "./styles/frequencia-design.css",
+    "./tailwind-preset": "./tailwind.preset.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Lott-Campuzano/frequencia-design-system.git"
+  },
+  "homepage": "https://github.com/Lott-Campuzano/frequencia-design-system",
+  "keywords": [
+    "design-system",
+    "tailwindcss",
+    "framer-motion",
+    "react",
+    "tactile-ui",
+    "liquid-glass",
+    "material-you",
+    "la-frequencia"
+  ],
+  "peerDependencies": {
+    "framer-motion": "^12.0.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0",
+    "tailwindcss": "^3.4.0 || ^4.0.0"
+  },
+  "scripts": {
+    "verify": "node -e \"import('node:fs').then(fs=>{for(const f of ['src/index.ts','src/tokens.ts','src/primitives.tsx','src/customizer.tsx','styles/frequencia-design.css','tailwind.preset.ts']){if(!fs.existsSync(f))throw new Error('Missing '+f)}console.log('Design System OK')})\""
+  }
+}

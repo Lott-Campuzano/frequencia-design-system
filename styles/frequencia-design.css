@@ -1,0 +1,247 @@
+/* ===========================================================================
+   @lott-campuzano/frequencia-design-system v3.0.0
+   Tokens CSS reactivos Claro/Oscuro, presets inspirados en Deezer, Apple Music,
+   OpenTune (Material You), Spotify y SoundCloud, superficies con transparencia
+   y desenfoque dinámico, y controles táctiles sin rastros de Helvetica.
+   =========================================================================== */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --ink: #f7f6f2;
+  --paper: #151514;
+  --paper-dim: #40403c;
+  --surface: #ffffff;
+  --surface-2: #f1f0ea;
+  --surface-3: #e5e4dc;
+  --line: #dfded6;
+  --line-strong: #c4c3b9;
+  --muted: #66665f;
+  --live: #d32f2f;
+
+  --signal: #e85d04;
+  --signal-rgb: 232 93 4;
+  --acid: #e85d04;
+  --acid-rgb: 232 93 4;
+  --on-signal: #ffffff;
+  --on-acid: #ffffff;
+
+  --ipod-shell: #efeee9;
+  --ipod-shell-edge: #d5d4cb;
+  --ipod-screen: #ffffff;
+  --ipod-wheel: #f8f7f3;
+
+  --ink-rgb: 247 246 242;
+  --paper-rgb: 21 21 20;
+  --paper-dim-rgb: 64 64 60;
+  --surface-rgb: 255 255 255;
+  --surface-2-rgb: 241 240 234;
+  --surface-3-rgb: 229 228 220;
+  --line-rgb: 223 222 214;
+  --line-strong-rgb: 196 195 185;
+  --muted-rgb: 102 102 95;
+  --live-rgb: 211 47 47;
+
+  --fq-surface-alpha: 0.92;
+  --fq-blur: 0px;
+  --fq-radius: 14px;
+  --fq-radius-btn: 10px;
+  --fq-shadow: 0 2px 10px rgba(18, 18, 16, 0.05), 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+  --fq-shadow-elevated: 0 14px 36px rgba(18, 18, 16, 0.08), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+
+  --font-display: "Times New Roman", Times, Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ink: #111110;
+  --paper: #f1f0ec;
+  --paper-dim: #c1c0b9;
+  --surface: #191918;
+  --surface-2: #222220;
+  --surface-3: #2d2d2a;
+  --line: #2b2b28;
+  --line-strong: #42423d;
+  --muted: #989890;
+  --live: #ef5350;
+
+  --signal: #ff7838;
+  --signal-rgb: 255 120 56;
+  --acid: #ff7838;
+  --acid-rgb: 255 120 56;
+  --on-signal: #111110;
+  --on-acid: #111110;
+
+  --ipod-shell: #1a1a19;
+  --ipod-shell-edge: #32322e;
+  --ipod-screen: #131312;
+  --ipod-wheel: #252523;
+
+  --ink-rgb: 17 17 16;
+  --paper-rgb: 241 240 236;
+  --paper-dim-rgb: 193 192 185;
+  --surface-rgb: 25 25 24;
+  --surface-2-rgb: 34 34 32;
+  --surface-3-rgb: 45 45 42;
+  --line-rgb: 43 43 40;
+  --line-strong-rgb: 66 66 61;
+  --muted-rgb: 152 152 144;
+  --live-rgb: 239 83 80;
+
+  --fq-shadow: 0 3px 14px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+  --fq-shadow-elevated: 0 18px 42px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.07) inset;
+}
+
+[data-radius="compact"] {
+  --fq-radius: 8px;
+  --fq-radius-btn: 7px;
+}
+[data-radius="balanced"] {
+  --fq-radius: 14px;
+  --fq-radius-btn: 10px;
+}
+[data-radius="pill"] {
+  --fq-radius: 22px;
+  --fq-radius-btn: 999px;
+}
+
+[data-preset="material-you"][data-theme="light"] {
+  --ink: #f4f6f2;
+  --surface-2: #e7ede5;
+  --ipod-shell: #eaf0e8;
+}
+[data-preset="material-you"][data-theme="dark"] {
+  --ink: #111512;
+  --surface: #181e1a;
+  --surface-2: #222a24;
+  --ipod-shell: #1a211c;
+}
+
+[data-preset="liquid-glass"][data-theme="light"] {
+  --fq-shadow: 0 8px 30px rgba(15, 23, 42, 0.08), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  --fq-shadow-elevated: 0 18px 48px rgba(15, 23, 42, 0.12), 0 1px 1px rgba(255, 255, 255, 0.95) inset;
+}
+[data-preset="liquid-glass"][data-theme="dark"] {
+  --fq-shadow: 0 10px 34px rgba(0, 0, 0, 0.48), 0 1px 0 rgba(255, 255, 255, 0.14) inset;
+  --fq-shadow-elevated: 0 22px 54px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.18) inset;
+}
+
+[data-preset="spotify"][data-theme="dark"] {
+  --ink: #0f0f0f;
+  --surface: #181818;
+  --surface-2: #242424;
+  --ipod-shell: #161616;
+}
+
+[data-preset="apple-music"][data-theme="light"] {
+  --ink: #f9f9fb;
+  --surface: #ffffff;
+  --surface-2: #f1f1f5;
+  --ipod-shell: #f5f5f8;
+}
+[data-preset="apple-music"][data-theme="dark"] {
+  --ink: #141416;
+  --surface: #1e1e22;
+  --surface-2: #28282e;
+  --ipod-shell: #1b1b1f;
+}
+
+[data-preset="soundcloud"][data-theme="light"] {
+  --ink: #f5f4f0;
+  --ipod-shell: #eceae3;
+}
+
+[data-bg-style="tonal"] body {
+  background-image: radial-gradient(
+    ellipse 80% 55% at 50% -10%,
+    rgb(var(--signal-rgb) / 0.12),
+    transparent 65%
+  );
+}
+[data-bg-style="warm-glow"] body {
+  background-image:
+    radial-gradient(circle at 12% 14%, rgb(var(--signal-rgb) / 0.14), transparent 42%),
+    radial-gradient(circle at 88% 82%, rgb(var(--signal-rgb) / 0.08), transparent 45%);
+}
+[data-bg-style="editorial-grain"] body {
+  background-image: radial-gradient(rgb(var(--paper-rgb) / 0.055) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+.fq-surface {
+  border-radius: var(--fq-radius);
+  border: 1px solid rgb(var(--line-rgb) / 0.9);
+  background-color: rgb(var(--surface-rgb) / var(--fq-surface-alpha));
+  backdrop-filter: blur(var(--fq-blur));
+  -webkit-backdrop-filter: blur(var(--fq-blur));
+  box-shadow: var(--fq-shadow);
+  transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.fq-surface-elevated {
+  box-shadow: var(--fq-shadow-elevated);
+}
+
+.fq-tactile-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--fq-radius-btn);
+  background-color: rgb(var(--surface-rgb) / var(--fq-surface-alpha));
+  color: var(--paper);
+  font-weight: 500;
+  box-shadow: 0 2px 0 rgb(var(--paper-rgb) / 0.08);
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.fq-tactile-btn:hover:not(:disabled) {
+  border-color: var(--paper);
+  background-color: var(--surface-2);
+}
+.fq-tactile-btn-signal {
+  background-color: var(--signal);
+  border-color: var(--signal);
+  color: var(--on-signal);
+  box-shadow: 0 3px 12px rgb(var(--signal-rgb) / 0.28);
+}
+.fq-tactile-btn-signal:hover:not(:disabled) {
+  filter: brightness(1.06);
+  background-color: var(--signal);
+  border-color: var(--signal);
+  color: var(--on-signal);
+}
+.fq-tactile-btn-ghost {
+  background-color: transparent;
+  box-shadow: none;
+}
+.fq-hardware-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--fq-radius-btn);
+  background-color: var(--ipod-wheel);
+  border: 1px solid var(--ipod-shell-edge);
+  color: var(--paper);
+  box-shadow: 0 2px 5px rgb(var(--paper-rgb) / 0.09), 0 1px 0 rgba(255, 255, 255, 0.3) inset;
+}
+.fq-hardware-btn:hover:not(:disabled) {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
