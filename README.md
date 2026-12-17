@@ -1,117 +1,82 @@
-# La Freqüencia — Design System (`frequencia-design-system`)
+# Nostalgia UI (`@lott-campuzano/nostalgia-ui`)
 
-Sistema de diseño modular, táctil y completamente personalizable construido con **Tailwind CSS** y **Framer Motion** para [La Freqüencia](https://github.com/Lott-Campuzano/frequencia) y reutilizable en cualquier aplicación web React / Next.js.
-
-## Filosofía de diseño (cero "IA Slop")
-
-- **Inspiración honesta y precisa:** toma referentes de usabilidad y claridad de **Deezer**, **Apple Music**, **OpenTune (Material You)**, **Spotify** y **SoundCloud** sin copiar clones genéricos ni rellenar pantallas con tarjetas innecesarias.
-- **Física táctil tangible:** cada botón, superficie e interruptor usa resortes calibrados (`TACTILE_SPRING` y `SOFT_SPRING`) con presión, elevación y retroalimentación elástica que dan ganas de tocar los controles como hardware real (respetando automáticamente `prefers-reduced-motion`).
-- **Claro / Oscuro bidireccional:** cambiar entre **Claro**, **Oscuro** o **Automático por hora** reacciona de forma coherente sobre **todos** los controles personalizables (presets, acento con auto-contraste WCAG AA, transparencia/desenfoque, textura de fondo y geometría).
-- **Directriz tipográfica estricta:** **`Times New Roman`** para títulos y **`Inter`** para cuerpo/interfaz como base por defecto, combinaciones curadas de **Google Fonts** cargadas bajo demanda, y **cero rastros de `Helvetica`**.
-- **Distintivo propio de locutores (`LocutorSealBadge`):** elimina la invasión global de paleta por color de locutor y la sustituye por un sello editorial con anillo orbital de señal en vivo que convive limpiamente con el tema que eligió el oyente.
+Sistema de diseño Open Source de **La Freqüencia** (antes *Freqüencia Design System*), construido con **Tailwind CSS**, **Framer Motion**, el motor refractivo real **`liquid-glass.js`** (`SVG feDisplacementMap`) y **20 presets históricos de sistemas operativos, móviles y TUI + 6 estilos de radio** reactivos a modo **Claro / Oscuro** y verificados algorítmicamente contra **WCAG 2.1 AA (`>= 4.5:1`)**.
 
 ---
 
-## Estructura del paquete
+## Características principales (v3.1.0)
 
-```text
-frequencia-design-system/
-├── src/
-│   ├── index.ts          # Exportación pública unificada
-│   ├── tokens.ts         # Presets, paletas, Google Fonts y motor WCAG AA adaptAccentForTheme()
-│   ├── primitives.tsx    # TactileButton, TactileSurface, TactileSwitch, LocutorSealBadge
-│   └── customizer.tsx    # ThemeCustomizerProvider, useThemeCustomizer y panel lateral reactivo
-├── styles/
-│   └── frequencia-design.css  # Variables CSS reactivas Claro/Oscuro, presets, fondos y superficies
-├── tailwind.preset.ts    # Preset reutilizable para Tailwind CSS
-└── examples/
-    └── nextjs-app-example.tsx # Ejemplo completo listo para copiar
-```
+- **Selector en vivo `data-theme="[id-del-tema]"` + `data-mode="light" | "dark"`** persistido automáticamente en `localStorage` (`nostalgia_ui_theme_v31`).
+- **20 presets obligatorios de Nostalgia UI:** `ios-27`, `android-16`, `nothing-os`, `ios-7`, `macos-x-aqua`, `coloros-14`, `emui-8`, `windows-xp`, `catppuccin-gnome`, `opencode-tui`, `mac-system-1`, `windows-95`, `beos`, `windows-aero`, `iphone-os-1`, `webos`, `windows-phone-metro`, `android-lollipop`, `arch-kde` y `teletext-crt`.
+- **6 estilos base de radio:** `editorial` (`Times New Roman` + `Inter`, cero fuentes prohibidas), `material-you-expressive`, `liquid-glass`, `nothing` (**reemplaza al antiguo Apple Music**), `spotify` y `soundcloud`.
+- **Componentes reutilizables de radio y UI táctil:** `RadioPlayerCard`, `RadioWaveform`, `RadioNavbar`, `RadioVolumeControl`, `RadioTuiConsole`, `TactileButton` (con atracción magnética en `rAF`), `TactileSurface`, `TactileSwitch`, `TactileSlider`, `TactileModal`, `TuiPanel` y `LocutorSealBadge`.
+- **Coreografía Awwwards en 3 capas:** `StaggerReveal`, `StaggerItem`, `SpatialArtworkStage`, `AmbientRadioStage` y cursor de precisión `AwwwardsCursor` (desactivados automáticamente con `prefers-reduced-motion`).
+- **19 Agent Skills listas en `.agent/skills/`:** 16 skills comunitarias adaptadas + 3 skills propias (`theme-preset-engine`, `nostalgia-component-builder` y `design-docs-maintainer`).
 
 ---
 
 ## Instalación e integración rápida
 
-### 1. Instalar desde GitHub o clonar como submódulo
-
-```bash
-pnpm add framer-motion
-# Opción A: dependencia directa desde GitHub
-pnpm add github:Lott-Campuzano/frequencia-design-system
-# Opción B: copiar src/design-system en tu proyecto (como hace La Freqüencia)
-```
-
-### 2. Conectar el preset de Tailwind (`tailwind.config.ts`)
-
+### 1. En `tailwind.config.ts`
 ```ts
 import type { Config } from "tailwindcss";
-import frequenciaPreset from "@lott-campuzano/frequencia-design-system/tailwind-preset";
+import nostalgiaPreset from "@lott-campuzano/nostalgia-ui/tailwind-preset";
 
 const config: Config = {
-  presets: [frequenciaPreset],
+  presets: [nostalgiaPreset],
   content: ["./src/**/*.{ts,tsx}"],
 };
-
 export default config;
 ```
 
-### 3. Importar la hoja de tokens CSS (`globals.css`)
-
+### 2. En tu hoja global CSS (`globals.css`)
 ```css
-@import "@lott-campuzano/frequencia-design-system/styles.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import "@lott-campuzano/nostalgia-ui/styles.css";
 ```
 
-### 4. Envolver tu aplicación con `ThemeCustomizerProvider`
-
+### 3. Envuelve tu aplicación con `ThemeCustomizerProvider`
 ```tsx
-import { ThemeCustomizerProvider } from "@lott-campuzano/frequencia-design-system";
+import {
+  ThemeCustomizerProvider,
+  RadioPlayerCard,
+  useThemeCustomizer,
+} from "@lott-campuzano/nostalgia-ui";
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export function App() {
   return (
-    <html lang="es-MX">
-      <body>
-        <ThemeCustomizerProvider>{children}</ThemeCustomizerProvider>
-      </body>
-    </html>
+    <ThemeCustomizerProvider>
+      <RadioPlayerCard
+        title="Señal 24/7"
+        artist="Artista Independiente"
+        locutorName="SARI"
+        playing={true}
+        onTogglePlay={() => {}}
+      />
+    </ThemeCustomizerProvider>
   );
 }
 ```
 
+Revisa un ejemplo completo en [`examples/radio-player-demo.tsx`](./examples/radio-player-demo.tsx).
+
 ---
 
-## Presets incluidos (reactivos a Claro y Oscuro)
+## Documentación completa
 
-| Preset (`data-preset`) | Referencia visual | Transparencia base | Fondo base | Geometría |
-|---|---|---:|---|---|
-| `editorial` | La Freqüencia Original | 8% | Grano editorial | Equilibrada |
-| `material-you` | OpenTune · Android Expressive | 14% | Lavado tonal | Orgánica (`pill`) |
-| `liquid-glass` | Vidrio refractivo con bisel especular | 46% | Atmósfera difusa | Orgánica (`pill`) |
-| `apple-music` | Apple Music · Claridad limpia | 30% | Lavado tonal | Equilibrada |
-| `spotify` | Spotify · Contraste directo | 6% | Sólido limpio | Equilibrada |
-| `soundcloud` | SoundCloud · Estudio independiente | 10% | Grano editorial | Precisa (`compact`) |
+- **[Tabla de los 20 Presets y Guía para añadir el Preset #21](./docs/PRESETS.md)**
+- **[Cómo se adaptó cada Agent Skill en `.agent/skills/`](./docs/SKILLS-ADAPTATION.md)**
+- **[Recursos de Diseñadores, Agradecimientos y Créditos](./docs/CREDITOS-Y-RECURSOS.md)**
 
-## Combinaciones tipográficas (Google Fonts)
+---
 
-1. **Clásica Editorial (Base):** `Times New Roman` + `Inter` (precargada sin costo extra).
-2. **Editorial Contemporánea:** `Fraunces` + `Plus Jakarta Sans`.
-3. **Estudio Suizo:** `Instrument Serif` + `DM Sans`.
-4. **Revista Sonora:** `Playfair Display` + `Manrope`.
-5. **Hardware Geométrico:** `Space Grotesk` + `Inter`.
+## Ecosistema de La Freqüencia
 
-> Todas las fuentes adicionales se inyectan bajo demanda cuando el usuario las elige, manteniendo un LCP rápido en el arranque inicial.
+- **Estación web principal:** [`Lott-Campuzano/frequencia`](https://github.com/Lott-Campuzano/frequencia)
+- **Programa de Pruebas y Seguridad (ISO/CVE):** [`Lott-Campuzano/frequencia-security-qa`](https://github.com/Lott-Campuzano/frequencia-security-qa)
 
-## Componentes exportados
+## Licencia y Autoría
 
-- **`TactileButton`**: variantes `default`, `signal`, `ghost` y `hardware`, tamaños `sm | md | lg | icon`.
-- **`TactileSurface`**: contenedor reactivo a transparencia (`--fq-surface-alpha`), desenfoque (`--fq-blur`) y elevación.
-- **`TactileSwitch`**: interruptor físico accesible (`role="switch"`, `aria-checked`) con deslizamiento elástico.
-- **`LocutorSealBadge`**: distintivo editorial compacto o completo con indicador orbital animado al hablar.
-- **`ThemeCustomizerProvider` / `useThemeCustomizer`**: persiste la configuración en `localStorage` (`fq_ui_custom_v3`) y adapta automáticamente la luminosidad del acento mediante `adaptAccentForTheme()` para preservar contraste WCAG AA en modo claro y oscuro.
-
-## Conexión con `frequencia`
-
-Este repositorio aloja la extracción independiente del sistema de diseño vivo dentro de [`Lott-Campuzano/frequencia`](https://github.com/Lott-Campuzano/frequencia) (`src/design-system/` y `src/app/globals.css`), pensado para reciclarse en futuros proyectos web y aplicaciones musicales/editoriales de la comunidad.
-
-## Licencia
-
-MIT — Proyecto Open Source de la comunidad de **La Freqüencia**.
+Publicado bajo licencia **MIT** por **Lott-Campuzano** y la comunidad Open Source de **La Freqüencia**. Consulta todos los créditos y enlaces originales en [`docs/CREDITOS-Y-RECURSOS.md`](./docs/CREDITOS-Y-RECURSOS.md).
