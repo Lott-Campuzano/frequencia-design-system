@@ -1,8 +1,9 @@
 {
-  "name": "@lott-campuzano/frequencia-design-system",
-  "version": "3.0.0",
-  "description": "Sistema de diseño táctil y personalizable con Tailwind CSS y Framer Motion para La Freqüencia y proyectos web editoriales/musicales (Claro/Oscuro reactivo, presets Material You, Liquid Glass, Apple Music, Spotify y SoundCloud).",
+  "name": "@lott-campuzano/nostalgia-ui",
+  "version": "3.1.0",
+  "description": "Nostalgia UI — Sistema de diseño táctil en Tailwind CSS + Framer Motion + Liquid Glass con 20 presets históricos de OS/TUI, 6 estilos de radio, verificación WCAG AA (>= 4.5:1) y catálogo de Agent Skills para La Freqüencia.",
   "license": "MIT",
+  "author": "Lott-Campuzano & comunidad de La Freqüencia",
   "type": "module",
   "main": "./src/index.ts",
   "types": "./src/index.ts",
@@ -10,32 +11,44 @@
     ".": "./src/index.ts",
     "./tokens": "./src/tokens.ts",
     "./primitives": "./src/primitives.tsx",
+    "./radio": "./src/components/radio-primitives.tsx",
+    "./awwwards-motion": "./src/awwwards-motion.tsx",
+    "./liquid-glass": "./src/liquid-glass.js",
     "./customizer": "./src/customizer.tsx",
-    "./styles.css": "./styles/frequencia-design.css",
-    "./tailwind-preset": "./tailwind.preset.ts"
+    "./tailwind-preset": "./tailwind.preset.ts",
+    "./styles.css": "./styles/nostalgia-ui.css"
   },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/Lott-Campuzano/frequencia-design-system.git"
-  },
-  "homepage": "https://github.com/Lott-Campuzano/frequencia-design-system",
-  "keywords": [
-    "design-system",
-    "tailwindcss",
-    "framer-motion",
-    "react",
-    "tactile-ui",
-    "liquid-glass",
-    "material-you",
-    "la-frequencia"
+  "files": [
+    "src",
+    "styles",
+    "docs",
+    ".agent",
+    "tailwind.preset.ts",
+    "README.md",
+    "LICENSE"
   ],
   "peerDependencies": {
     "framer-motion": "^12.0.0",
     "react": "^18.0.0 || ^19.0.0",
     "react-dom": "^18.0.0 || ^19.0.0",
-    "tailwindcss": "^3.4.0 || ^4.0.0"
+    "tailwindcss": "^3.4.0"
   },
-  "scripts": {
-    "verify": "node -e \"import('node:fs').then(fs=>{for(const f of ['src/index.ts','src/tokens.ts','src/primitives.tsx','src/customizer.tsx','styles/frequencia-design.css','tailwind.preset.ts']){if(!fs.existsSync(f))throw new Error('Missing '+f)}console.log('Design System OK')})\""
-  }
+  "keywords": [
+    "nostalgia-ui",
+    "design-system",
+    "tailwind-css",
+    "framer-motion",
+    "liquid-glass",
+    "material-you",
+    "nothing-os",
+    "retro-os",
+    "tui",
+    "wcag-aa",
+    "la-frequencia"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Lott-Campuzano/nostalgia-ui.git"
+  },
+  "homepage": "https://github.com/Lott-Campuzano/nostalgia-ui#readme"
 }

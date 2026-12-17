@@ -1,10 +1,11 @@
 /**
- * Preset reutilizable de Tailwind CSS para `@lott-campuzano/frequencia-design-system`.
- *
- * Conecta las variables CSS reactivas (Claro/Oscuro, presets, acento WCAG AA,
- * transparencias y tipografías) directamente a las utilidades de Tailwind.
+ * Nostalgia UI — Preset de Tailwind CSS v3.4+ (v3.1.0).
+ * Conecta las variables CSS reactivas a `data-theme="[id]"` y `data-mode="light" | "dark"`.
+ * Base tipográfica editorial: Times New Roman + Inter (cero rastros de fuentes prohibidas).
  */
-const frequenciaTailwindPreset = {
+import type { Config } from "tailwindcss";
+
+const nostalgiaTailwindPreset: Partial<Config> = {
   theme: {
     extend: {
       colors: {
@@ -17,21 +18,26 @@ const frequenciaTailwindPreset = {
         line: "rgb(var(--line-rgb) / <alpha-value>)",
         "line-strong": "rgb(var(--line-strong-rgb) / <alpha-value>)",
         muted: "rgb(var(--muted-rgb) / <alpha-value>)",
+        live: "rgb(var(--live-rgb) / <alpha-value>)",
         signal: "rgb(var(--signal-rgb) / <alpha-value>)",
         acid: "rgb(var(--acid-rgb) / <alpha-value>)",
-        live: "rgb(var(--live-rgb) / <alpha-value>)",
       },
       fontFamily: {
         display: ["var(--font-display)", '"Times New Roman"', "Times", "Georgia", "serif"],
-        sans: ["var(--font-sans)", "Inter", "system-ui", "-apple-system", "sans-serif"],
+        sans: ["var(--font-sans)", '"Inter"', "system-ui", "-apple-system", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
-      borderRadius: {
-        fq: "var(--fq-radius)",
-        "fq-btn": "var(--fq-radius-btn)",
+      keyframes: {
+        pulseLive: {
+          "0%, 100%": { opacity: "1", transform: "scale(1)" },
+          "50%": { opacity: "0.45", transform: "scale(0.85)" },
+        },
+      },
+      animation: {
+        "pulse-live": "pulseLive 1.8s ease-in-out infinite",
       },
     },
   },
 };
 
-export default frequenciaTailwindPreset;
+export default nostalgiaTailwindPreset;
