@@ -2,6 +2,28 @@
 
 Sistema de diseño Open Source de **La Freqüencia** (antes *Freqüencia Design System*), construido con **Tailwind CSS**, **Framer Motion**, el motor refractivo real **`liquid-glass.js`** (`SVG feDisplacementMap`) y **20 presets históricos de sistemas operativos, móviles y TUI + 6 estilos de radio** reactivos a modo **Claro / Oscuro** y verificados algorítmicamente contra **WCAG 2.1 AA (`>= 4.5:1`)**.
 
+<p align="center">
+  <img src="docs/assets/v3.1-nostalgia-20-presets-galeria.png" alt="Nostalgia UI v3.1.0 — Galería completa de los 20 presets" width="100%" />
+</p>
+
+---
+
+## Capturas en vivo (`v3.1.0`)
+
+| Selector en vivo (`data-theme` + AA ratio + 26 temas) | Controles granulares (transparencia, textura, cursor y Google Fonts) |
+| :---: | :---: |
+| ![Selector Nostalgia UI](docs/assets/v3.1-personalizacion-nostalgia-ui.png) | ![Controles granulares Nostalgia UI](docs/assets/v3.1-personalizacion-controles-granulares.png) |
+
+| **Nothing** (OLED `#000` · `#D71921` · reemplaza Apple Music) | **Material You Expressive** (M3 tonal) |
+| :---: | :---: |
+| ![Preset Nothing](docs/assets/v3.1-preset-nothing.png) | ![Preset Material You Expressive](docs/assets/v3.1-preset-material-you-expressive.png) |
+
+| **Liquid Glass** (motor refractivo real `liquid-glass.js`) | **Teletext / CRT Broadcast** (`Press Start 2P` + scanlines) |
+| :---: | :---: |
+| ![Preset Liquid Glass](docs/assets/v3.1-preset-liquid-glass.png) | ![Preset Teletext CRT](docs/assets/v3.1-nostalgia-teletext-crt.png) |
+
+*(Explora las capturas a pantalla completa de `ios-27`, `macos-x-aqua`, `windows-xp`, `windows-95`, `catppuccin-gnome`, `opencode-tui`, `mac-system-1`, `windows-phone-metro`, `spotify` y `soundcloud` en [`docs/PRESETS.md`](./docs/PRESETS.md)).*
+
 ---
 
 ## Características principales (v3.1.0)

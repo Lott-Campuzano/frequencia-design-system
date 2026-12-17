@@ -44,6 +44,32 @@ Además de los 20 presets históricos, Nostalgia UI incluye 6 estilos base dise�
 
 ---
 
+## 2.5. Galería visual de capturas reales (Chromium + Google Fonts)
+
+![Mosaico completo de los 20 presets de Nostalgia UI](./assets/v3.1-nostalgia-20-presets-galeria.png)
+
+| `ios-27` | `macos-x-aqua` |
+| :---: | :---: |
+| ![iOS 27](./assets/v3.1-nostalgia-ios-27.png) | ![Mac OS X Aqua](./assets/v3.1-nostalgia-macos-x-aqua.png) |
+
+| `windows-xp` | `windows-95` |
+| :---: | :---: |
+| ![Windows XP Luna](./assets/v3.1-nostalgia-windows-xp.png) | ![Windows 95](./assets/v3.1-nostalgia-windows-95.png) |
+
+| `catppuccin-gnome` | `opencode-tui` |
+| :---: | :---: |
+| ![Catppuccin GNOME](./assets/v3.1-nostalgia-catppuccin-gnome.png) | ![OpenCode TUI](./assets/v3.1-nostalgia-opencode-tui.png) |
+
+| `mac-system-1` | `windows-phone-metro` |
+| :---: | :---: |
+| ![Macintosh System 1](./assets/v3.1-nostalgia-mac-system-1.png) | ![Windows Phone Metro](./assets/v3.1-nostalgia-windows-phone-metro.png) |
+
+| `spotify` | `soundcloud` |
+| :---: | :---: |
+| ![Spotify Style](./assets/v3.1-preset-spotify.png) | ![SoundCloud Style](./assets/v3.1-preset-soundcloud.png) |
+
+---
+
 ## 3. Guía Rápida: Cómo Añadir el Preset #21
 
 Agregar un nuevo preset toma menos de 5 minutos y hereda automáticamente la verificación WCAG AA y la persistencia en `localStorage`:
