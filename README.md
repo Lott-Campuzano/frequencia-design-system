@@ -54,8 +54,9 @@ Nostalgia UI declara explícitamente todos los proyectos abiertos en los que se 
 |---|---|---|---|---|
 | **Tailwind CSS** | Tailwind Labs Inc. | MIT | Base replicada en **Nostalgia Tailwind Engine** (Preflight, escalas, JIT, `@apply`, PostCSS 8, CLI) | https://github.com/tailwindlabs/tailwindcss |
 | **Framer Motion / Motion** | Framer B.V. & Matt Perry | MIT | Base arquitectónica y API de **Audaz** (resortes, gestos, FLIP, presencia + Bokeh Motion Blur) | https://github.com/motiondivision/motion |
-| **Bootstrap** | The Bootstrap Authors | MIT | Anatomía y paridad de los 13 componentes compartidos (React + Vanilla) | https://github.com/twbs/bootstrap |
-| **Angular Material & CDK** | Google / Angular Team | MIT | Contratos estrictos ARIA (overlays, foco, `Escape`, `aria-busy`, `aria-invalid`) | https://github.com/angular/components |
+| **Bootstrap** | The Bootstrap Authors | MIT | Anatomía y paridad de los 13 componentes compartidos (React + Vanilla) y patrón web | https://github.com/twbs/bootstrap |
+| **Angular Material & CDK** | Google / Angular Team | MIT | Contratos estrictos ARIA (overlays, foco, `Escape`, `aria-busy`, `aria-invalid`) y UX interactiva | https://github.com/angular/components |
+| **Astro** | Astro Technology Company | MIT | Inspiración de arquitectura visual de islas y bento interactivo del sitio web oficial | https://astro.build/ |
 | **Adobe Leonardo** | Adobe | Apache-2.0 | Generación adaptativa orientada a contraste WCAG AA y APCA en **Pigmento** | https://github.com/adobe/leonardo |
 | **Material Color Utilities** | Material Foundation (Google) | Apache-2.0 | Roles semánticos Claro/Oscuro (`surface`, `signal`, `on-signal`) en **Pigmento** | https://github.com/material-foundation/material-color-utilities |
 | **ColorJourney** | hchiam | MIT | Interpolación cromática perceptual uniforme en **Pigmento** | https://github.com/hchiam/colorjourney |
