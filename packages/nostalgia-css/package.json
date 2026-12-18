@@ -1,0 +1,34 @@
+{
+  "name": "@lott-campuzano/nostalgia-css",
+  "version": "0.0.0",
+  "description": "Nostalgia CSS — Réplica sin React de los 30 presets, 13 componentes, 8 estados, capas CSS, motores (Fractal, Bokeh, Pigmento, Serifa), motor de animaciones Audaz (basado en Framer Motion MIT) y runtime JIT de Nostalgia Tailwind Engine (basado en Tailwind CSS MIT).",
+  "license": "MIT",
+  "author": "Lott-Campuzano",
+  "type": "module",
+  "main": "./src/runtime/engines.js",
+  "scripts": {
+    "test": "node tests/nostalgia-css.test.mjs && node tests/motion.test.mjs"
+  },
+  "exports": {
+    ".": "./src/runtime/engines.js",
+    "./layers.css": "./src/styles/layers.css",
+    "./responsive-auto.css": "./src/styles/responsive-auto.css",
+    "./audaz": "./src/audaz/index.js",
+    "./audaz.css": "./src/audaz/audaz.css",
+    "./tailwind": "./src/tailwind/index.js",
+    "./tailwind/preflight.css": "./src/tailwind/preflight.css",
+    "./motion": "./src/motion/index.js",
+    "./motion.css": "./src/motion/motion.css"
+  },
+  "files": [
+    "src",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Lott-Campuzano/nostalgia-ui.git",
+    "directory": "packages/nostalgia-css"
+  }
+}

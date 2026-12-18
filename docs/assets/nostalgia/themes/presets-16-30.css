@@ -1,0 +1,144 @@
+/* ============================================================================
+   Nostalgia UI — Variantes Anatómicas y Cromo por [data-theme] (Presets 16–30)
+   ============================================================================ */
+
+@layer themes {
+  /* 16. OpenCode TUI (Cienega) & 26. Teletext / CRT (Reforma) */
+  [data-theme="opencode-tui"],
+  [data-theme="teletext-crt"] {
+    --ui-shadow: none;
+    --ui-shadow-elevated: none;
+  }
+  [data-theme="opencode-tui"] .ns-card,
+  [data-theme="opencode-tui"] .fq-surface,
+  [data-theme="opencode-tui"] .panel,
+  [data-theme="teletext-crt"] .ns-card,
+  [data-theme="teletext-crt"] .fq-surface,
+  [data-theme="teletext-crt"] .panel {
+    border-width: 1.5px;
+    border-color: var(--line-strong);
+  }
+  [data-theme="teletext-crt"] .fq-crt-overlay {
+    display: block;
+  }
+
+  /* 17. Macintosh System 1 (Trinidad) */
+  [data-theme="mac-system-1"] {
+    --ui-shadow: 3px 3px 0 var(--paper);
+    --ui-shadow-elevated: 4px 4px 0 var(--paper);
+  }
+  [data-theme="mac-system-1"] .ns-card,
+  [data-theme="mac-system-1"] .fq-surface,
+  [data-theme="mac-system-1"] .panel {
+    border-width: 2px;
+    border-color: var(--paper);
+  }
+
+  /* 18. Windows 95 (Ixtapita) */
+  [data-theme="windows-95"] {
+    --ui-shadow: inset 2px 2px 0 #ffffff, inset -2px -2px 0 #808080, 2px 2px 0 #000000;
+    --ui-shadow-elevated: inset 2px 2px 0 #ffffff, inset -2px -2px 0 #404040, 3px 3px 0 #000000;
+  }
+  [data-theme="windows-95"][data-mode="dark"] {
+    --ui-shadow: inset 1px 1px 0 #5b6673, inset -1px -1px 0 #0a0c0e, 2px 2px 0 #000000;
+    --ui-shadow-elevated: inset 1px 1px 0 #6c7a89, inset -2px -2px 0 #0a0c0e, 3px 3px 0 #000000;
+  }
+
+  /* 19. BeOS (Acapulco) */
+  [data-theme="beos"] .ns-card,
+  [data-theme="beos"] .fq-surface,
+  [data-theme="beos"] .panel {
+    border-width: 2px;
+    border-top-width: 4px;
+    border-top-color: var(--signal);
+  }
+
+  /* 20. Windows Vista / 7 (Tonatico) */
+  [data-theme="windows-aero"] .ns-card,
+  [data-theme="windows-aero"] .fq-surface,
+  [data-theme="windows-aero"] .panel {
+    border-color: rgb(var(--line-strong-rgb) / 0.65);
+    box-shadow:
+      0 14px 40px rgb(var(--paper-rgb) / 0.14),
+      inset 0 1px 0 rgb(255 255 255 / 0.55),
+      inset 0 -1px 0 rgb(255 255 255 / 0.16);
+  }
+
+  /* 21. iPhone OS 1 (Coatepec) */
+  [data-theme="iphone-os-1"][data-mode="light"] body {
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgb(255 255 255 / 0.18) 0 4px,
+      transparent 4px 8px
+    );
+  }
+
+  /* 22. webOS Palm (Madero) */
+  [data-theme="webos"] .ns-card,
+  [data-theme="webos"] .fq-surface,
+  [data-theme="webos"] .panel {
+    box-shadow: 0 16px 38px rgb(0 0 0 / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.08);
+  }
+
+  /* 23. Windows Phone Frutiger Metro (Cerrito) */
+  [data-theme="windows-phone-metro"] {
+    --ui-shadow: none;
+    --ui-shadow-elevated: none;
+  }
+  [data-theme="windows-phone-metro"] h1,
+  [data-theme="windows-phone-metro"] h2 {
+    text-transform: lowercase;
+    font-weight: 500;
+  }
+
+  /* 24. Android 5.0 Lollipop (Quiroga) */
+  [data-theme="android-lollipop"] .ns-card,
+  [data-theme="android-lollipop"] .fq-surface,
+  [data-theme="android-lollipop"] .panel {
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.16), 0 1px 3px rgb(0 0 0 / 0.12);
+  }
+
+  /* 25. Arch + KDE Plasma (Janitzio) */
+  [data-theme="arch-kde"] .ns-card,
+  [data-theme="arch-kde"] .fq-surface {
+    border-color: rgb(var(--line-strong-rgb) / 0.65);
+  }
+
+  /* 27. Deezer Style (Tampico) */
+  [data-theme="deezer"] .ns-card,
+  [data-theme="deezer"] .fq-surface,
+  [data-theme="deezer"] .panel {
+    border-color: rgb(var(--signal-rgb) / 0.28);
+  }
+
+  /* 28. FL Studio (Altamira) — Consola DAW */
+  [data-theme="fl-studio"] .ns-card,
+  [data-theme="fl-studio"] .fq-surface,
+  [data-theme="fl-studio"] .panel,
+  [data-theme="fl-studio"] .ipod-chassis {
+    border-width: 1.5px;
+    border-color: var(--line-strong);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.1),
+      inset 0 -2px 0 rgb(0 0 0 / 0.35),
+      0 8px 22px rgb(0 0 0 / 0.35);
+  }
+
+  /* 29. Framer (Chiapas) */
+  [data-theme="framer"] .ns-card,
+  [data-theme="framer"] .fq-surface,
+  [data-theme="framer"] .panel {
+    border-color: rgb(var(--line-strong-rgb) / 0.55);
+  }
+
+  /* 30. Apple Music style (Veracruz) */
+  [data-theme="apple-music"] .ns-card,
+  [data-theme="apple-music"] .fq-surface,
+  [data-theme="apple-music"] .panel,
+  [data-theme="apple-music"] .ipod-chassis {
+    border-color: rgb(var(--paper-rgb) / 0.12);
+    box-shadow:
+      0 16px 40px rgb(var(--signal-rgb) / 0.08),
+      inset 0 1px 0 rgb(255 255 255 / 0.5);
+  }
+}

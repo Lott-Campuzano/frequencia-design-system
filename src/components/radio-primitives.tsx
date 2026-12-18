@@ -7,7 +7,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { motion } from "framer-motion";
+import { motion } from "../../packages/react-nostalgia/src/audaz/index.tsx";
 import { SpatialArtworkStage } from "../awwwards-motion";
 import {
   LocutorSealBadge,

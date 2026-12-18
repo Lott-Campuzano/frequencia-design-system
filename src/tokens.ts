@@ -1430,7 +1430,7 @@ export const UI_PRESETS: ThemePresetMeta[] = ALL_THEME_PRESETS;
 
 export function findThemePreset(id: string | null | undefined): ThemePresetMeta {
   if (!id) return RADIO_PRESETS[0];
-  // Migración automática de presets anteriores v3.0.0
+  // Migración automática de alias de presets legados
   const normalized =
     id === "apple-music"
       ? "nothing"

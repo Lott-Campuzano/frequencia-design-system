@@ -1,8 +1,8 @@
 "use client";
 
 /**
- * Nostalgia UI — Primitivas táctiles de React con Tailwind CSS, Framer Motion
- * y motor refractivo real `liquid-glass.js`.
+ * Nostalgia UI — Primitivas táctiles de React con Tailwind CSS, motor de animaciones Audaz
+ * (basado en Framer Motion, licencia MIT) y motor refractivo real `liquid-glass.js`.
  *
  * Incluye:
  * - `TactileButton`: resortes calibrados + atracción magnética opcional (`magnetic`).
@@ -14,7 +14,7 @@
  * - `LocutorSealBadge`: distintivo editorial propio de cada locutor (sin cambiar la paleta global).
  */
 import { useEffect, useRef, type ReactNode } from "react";
-import { AnimatePresence, motion, type HTMLMotionProps } from "framer-motion";
+import { AnimatePresence, motion, type HTMLMotionProps } from "../packages/react-nostalgia/src/audaz/index.tsx";
 import { useLiquidGlass, useMagneticPull } from "./awwwards-motion";
 
 export const TACTILE_SPRING = {

@@ -1,0 +1,133 @@
+/* ============================================================================
+   Nostalgia UI — Variantes Anatómicas y Cromo por [data-theme] (Presets 01–15)
+   ============================================================================ */
+
+@layer themes {
+  /* 01. Editorial Clásico (Portales) */
+  [data-theme="editorial-clasico"],
+  [data-theme="editorial"] {
+    --ui-chrome: "editorial-hairline";
+  }
+
+  /* 02. Nintendo Wii (Metepec) — reemplaza Material You Expressive */
+  [data-theme="nintendo-wii"] .ns-card,
+  [data-theme="nintendo-wii"] .fq-surface,
+  [data-theme="nintendo-wii"] .panel,
+  [data-theme="nintendo-wii"] .ipod-chassis {
+    border-width: 2px;
+    border-color: rgb(var(--line-strong-rgb) / 0.72);
+    box-shadow:
+      0 8px 24px rgb(var(--signal-rgb) / 0.14),
+      inset 0 2px 0 rgb(255 255 255 / 0.72);
+  }
+
+  /* 03. Nintendo GameCube (Ixtapan) — reemplaza Liquid Glass */
+  [data-theme="nintendo-gamecube"] .ns-card,
+  [data-theme="nintendo-gamecube"] .fq-surface,
+  [data-theme="nintendo-gamecube"] .panel,
+  [data-theme="nintendo-gamecube"] .ipod-chassis {
+    border-width: 1.5px;
+    border-color: rgb(var(--signal-rgb) / 0.42);
+    box-shadow:
+      0 14px 36px rgb(var(--signal-rgb) / 0.22),
+      inset 0 1px 0 rgb(255 255 255 / 0.35),
+      inset 0 -2px 0 rgb(var(--signal-rgb) / 0.25);
+  }
+
+  /* 04. Xbox Original (1ra Gen) (Toluca) — reemplaza Nothing */
+  [data-theme="xbox-original"] .ns-card,
+  [data-theme="xbox-original"] .fq-surface,
+  [data-theme="xbox-original"] .panel,
+  [data-theme="xbox-original"] .ipod-chassis {
+    border-width: 2px;
+    border-color: var(--line-strong);
+    box-shadow:
+      inset 0 1px 0 rgb(var(--signal-rgb) / 0.28),
+      0 0 0 1px rgb(var(--signal-rgb) / 0.12),
+      0 10px 28px rgb(0 0 0 / 0.45);
+  }
+  [data-theme="xbox-original"] h1,
+  [data-theme="xbox-original"] h2 {
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  /* 05. Spotify Style (Pedregal) & 06. SoundCloud Style (Matorrales) */
+  [data-theme="spotify"] .ns-card,
+  [data-theme="spotify"] .fq-surface {
+    border-color: rgb(var(--line-rgb) / 0.75);
+  }
+  [data-theme="soundcloud"] .ns-card,
+  [data-theme="soundcloud"] .fq-surface {
+    border-top: 2px solid var(--signal);
+  }
+
+  /* 07. iOS 27 (Tenancingo) & 11. Mac OS X Aqua (Manantiales) */
+  [data-theme="ios-27"] .ns-card,
+  [data-theme="ios-27"] .fq-surface,
+  [data-theme="ios-27"] .panel,
+  [data-theme="macos-x-aqua"] .ns-card,
+  [data-theme="macos-x-aqua"] .fq-surface,
+  [data-theme="macos-x-aqua"] .panel {
+    border-color: rgb(var(--paper-rgb) / 0.16);
+    box-shadow:
+      0 14px 40px rgb(var(--paper-rgb) / 0.1),
+      inset 0 1px 0 rgb(255 255 255 / 0.48),
+      inset 0 -1px 0 rgb(255 255 255 / 0.12);
+  }
+  [data-theme="macos-x-aqua"][data-mode="light"] body {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 0.45) 0px,
+      rgb(255 255 255 / 0.45) 2px,
+      rgb(195 210 228 / 0.25) 2px,
+      rgb(195 210 228 / 0.25) 4px
+    );
+  }
+
+  /* 08. Android 16 (Bosques) & 12. ColorOS 14 (Guerrero) & 13. EMUI 8 (Malinalco) */
+  [data-theme="android-16"] .ns-card,
+  [data-theme="coloros-14"] .ns-card,
+  [data-theme="emui-8"] .ns-card {
+    border-color: rgb(var(--line-rgb) / 0.75);
+  }
+
+  /* 09. Nothing OS (Lerma) — 0 sombra, 0 blur, 0 gradiente */
+  [data-theme="nothing-os"] {
+    --ui-shadow: none;
+    --ui-shadow-elevated: none;
+    --ui-blur: 0px;
+  }
+  [data-theme="nothing-os"] .ns-card,
+  [data-theme="nothing-os"] .fq-surface,
+  [data-theme="nothing-os"] .panel,
+  [data-theme="nothing-os"] .ipod-chassis {
+    box-shadow: none !important;
+    background-image: none !important;
+  }
+  [data-theme="nothing-os"] h1,
+  [data-theme="nothing-os"] h2 {
+    letter-spacing: 0.02em;
+  }
+
+  /* 10. iOS 7 (Villa) */
+  [data-theme="ios-7"] .ns-card,
+  [data-theme="ios-7"] .fq-surface {
+    border-width: 1px;
+    box-shadow: none;
+  }
+
+  /* 14. Windows XP Luna (Teneria) */
+  [data-theme="windows-xp"] .ns-card,
+  [data-theme="windows-xp"] .fq-surface,
+  [data-theme="windows-xp"] .panel {
+    border-width: 2px;
+    border-color: var(--line-strong);
+  }
+
+  /* 15. GNOME / Catppuccin (Zitacuaro) */
+  [data-theme="catppuccin-gnome"] .ns-card,
+  [data-theme="catppuccin-gnome"] .fq-surface {
+    border-color: rgb(var(--line-strong-rgb) / 0.55);
+  }
+}

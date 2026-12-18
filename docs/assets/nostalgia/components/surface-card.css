@@ -1,0 +1,16 @@
+@layer components {
+  .ns-card {
+    border: 1px solid rgb(var(--line-rgb) / 0.9);
+    border-radius: var(--ui-radius, 12px);
+    background-color: rgb(var(--surface-rgb) / var(--ui-opacity, 0.94));
+    backdrop-filter: blur(var(--ui-blur, 10px)) saturate(var(--ui-sat, 1.15));
+    -webkit-backdrop-filter: blur(var(--ui-blur, 10px)) saturate(var(--ui-sat, 1.15));
+    box-shadow: var(--ui-shadow);
+    padding: 1rem;
+    transition: border-color 180ms ease, transform 180ms ease, background-color 180ms ease;
+  }
+  .ns-card.ns-interactive:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-2px);
+  }
+}

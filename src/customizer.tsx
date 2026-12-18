@@ -7,7 +7,7 @@
  * modo Claro/Oscuro reactivo, carga dinámica de Google Fonts y verificación WCAG AA (>= 4.5:1).
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "../packages/react-nostalgia/src/audaz/index.tsx";
 import { AmbientRadioStage, AwwwardsCursor } from "./awwwards-motion";
 import { SOFT_SPRING, TactileButton, TactileSlider, TactileSwitch } from "./primitives";
 import {
