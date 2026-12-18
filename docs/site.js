@@ -1,8 +1,10 @@
 /**
- * Nostalgia UI — Runtime interactivo v2 (Astro + Angular + Bootstrap · Táctil y Dinámico).
- * Aplica en vivo las 60 paletas reales (30 presets × Claro/Oscuro), Google Fonts bajo demanda,
- * controles globales, clic táctil opcional (Web Audio API), paleta ⌘K,
- * Nostalgia Tailwind Engine JIT y Audaz + Bokeh Motion Blur.
+ * Nostalgia UI — Runtime interactivo v3 (Editorial × Ingeniería Táctil · Cero IA Slop).
+ * - Preset inicial Portales (Claro editorial) + las 60 paletas verificadas WCAG AA / APCA.
+ * - Refracción física por ley de Snell (createGlass + createSpring) en Fractal + 24 cristales.
+ * - 7 modos ópticos diferenciados en Bokeh con foco por cursor en requestAnimationFrame.
+ * - Audaz + Bokeh Motion Blur, Nostalgia Tailwind Engine JIT, Pigmento y Serifa.
+ * - Cero emojis en el cromo UI: iconos SVG inline de trazo 1.5px.
  */
 
 import {
@@ -29,18 +31,23 @@ import {
   initNostalgiaTailwind,
   TAILWIND_CREDITS,
 } from "./assets/nostalgia/tailwind/index.js";
+import {
+  createGlass,
+  createSpring,
+} from "./assets/nostalgia/fractal/liquid-glass.js";
 
-const STORAGE_KEY = "nostalgia_site_v2";
+const STORAGE_KEY = "nostalgia_site_v3";
 const FEATURED_IDS = [
-  "nintendo-gamecube",
-  "nintendo-wii",
-  "xbox-original",
+  "editorial-clasico",
   "windows-95",
+  "macos-x-aqua",
+  "beos",
+  "mac-system-1",
   "windows-xp",
   "windows-aero",
-  "macos-x-aqua",
-  "mac-system-1",
-  "beos",
+  "nintendo-wii",
+  "nintendo-gamecube",
+  "xbox-original",
   "iphone-os-1",
   "nothing-os",
   "opencode-tui",
@@ -48,14 +55,18 @@ const FEATURED_IDS = [
   "fl-studio",
   "android-lollipop",
   "spotify",
-  "editorial-clasico",
 ];
+
+const SUN_SVG = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+const MOON_SVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+const VOL_OFF_SVG = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>';
+const VOL_ON_SVG = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>';
 
 // 1. Iniciar motores propios de Nostalgia UI (cero dependencias externas)
 const twHandle = initNostalgiaTailwind(document);
 const audazHandle = initAudaz(document);
 
-// 2. Sonido táctil opcional (Web Audio API, apagado por defecto)
+// 2. Sonido mecánico opcional (Web Audio API, apagado por defecto)
 let soundEnabled = false;
 let audioCtx = null;
 
@@ -70,7 +81,7 @@ function playTactileClick(freq = 520) {
     osc.type = "triangle";
     osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
     osc.frequency.exponentialRampToValueAtTime(140, audioCtx.currentTime + 0.04);
-    gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.045);
     osc.connect(gain).connect(audioCtx.destination);
     osc.start();
@@ -96,17 +107,17 @@ function ensureGoogleFont(href) {
   document.head.appendChild(link);
 }
 
-// 3. Estado global reactivo con las 60 paletas reales
+// 3. Estado global reactivo (Portales Claro editorial por defecto)
 let state = {
-  theme: "nintendo-gamecube",
-  mode: "dark",
+  theme: "editorial-clasico",
+  mode: "light",
   fontPreset: "theme-default",
-  opacity: 0.9,
-  radiusPx: 14,
-  mediaRadiusPx: 12,
-  fractalGlass: "extra-claro",
+  opacity: 0.94,
+  radiusPx: 11,
+  mediaRadiusPx: 9,
+  fractalGlass: "antirreflejante",
   fractalPage: false,
-  bokehMode: "movimiento",
+  bokehMode: "fondo",
   bokehPage: false,
   bokehLowPower: false,
 };
@@ -125,8 +136,10 @@ function saveState() {
 }
 
 function getPreset(id) {
-  return FULL_PRESETS.find((p) => p.id === id) || FULL_PRESETS[2];
+  return FULL_PRESETS.find((p) => p.id === id) || FULL_PRESETS[0];
 }
+
+let syncOpticalPreviews = null;
 
 function applyThemeState(opts = {}) {
   const preset = getPreset(state.theme);
@@ -183,19 +196,21 @@ function applyThemeState(opts = {}) {
   const apca = apcaContrast(pal.paper, pal.surface);
   const safeMode = state.opacity < 0.36 || wcag < 4.5 || Math.abs(apca) < 60;
 
-  // Sincronizar UI visible
   for (const el of document.querySelectorAll("[data-active-preset-name]")) {
     el.textContent = preset.label;
   }
   for (const el of document.querySelectorAll("[data-active-chrome]")) {
-    el.textContent = `${preset.alias} · ${preset.chrome}`;
+    el.textContent = `${preset.label} · ${preset.chrome}`;
   }
-  for (const el of document.querySelectorAll("[data-bind-mode]")) {
-    el.textContent = state.mode === "dark" ? "🌙 Oscuro" : "☀️ Claro";
+  for (const btn of document.querySelectorAll("[data-bind-mode]")) {
+    const lbl = btn.querySelector("[data-mode-label]");
+    const ico = btn.querySelector("[data-mode-icon]");
+    if (lbl) lbl.textContent = state.mode === "dark" ? "Oscuro" : "Claro";
+    if (ico) ico.innerHTML = state.mode === "dark" ? MOON_SVG : SUN_SVG;
   }
   for (const el of document.querySelectorAll("[data-contrast-badge]")) {
     el.textContent = safeMode
-      ? `⚠ AA ${wcag}:1`
+      ? `Revisar AA ${wcag}:1`
       : `AA ${wcag}:1 · Lc ${Math.abs(apca)}`;
     el.dataset.tone = safeMode ? "error" : "signal";
   }
@@ -216,15 +231,12 @@ function applyThemeState(opts = {}) {
     serifaName.textContent =
       state.fontPreset === "theme-default"
         ? `Nativa · ${fontPreset.typography.fontsLabel}`
-        : `Cruzada · ${fontPreset.typography.fontsLabel}`;
+        : `Cruzada (${fontPreset.label}) · ${fontPreset.typography.fontsLabel}`;
   }
 
   if (typeof syncOpticalPreviews === "function") syncOpticalPreviews();
-
   if (!opts.silent) saveState();
 }
-
-let syncOpticalPreviews = null;
 
 function selectPreset(id, { useShowcaseMode = true } = {}) {
   const p = getPreset(id);
@@ -239,7 +251,7 @@ function selectPreset(id, { useShowcaseMode = true } = {}) {
   applyThemeState();
 }
 
-// 4. Era Deck (Hero visual tactile cards)
+// 4. Selector directo de presets (solo nombres finales)
 function mountEraDeck() {
   const host = document.getElementById("era-deck");
   if (!host) return;
@@ -268,7 +280,7 @@ function mountEraDeck() {
   host.appendChild(more);
 }
 
-// 5. Command Palette ⌘K (30 Presets con filtro y categoría)
+// 5. Command Palette ⌘K (30 Presets)
 let cmdDialog = null;
 function mountCmdPalette() {
   cmdDialog = document.getElementById("cmd-palette");
@@ -280,10 +292,10 @@ function mountCmdPalette() {
     cmdDialog.innerHTML = `
       <div class="cmd-head">
         <span class="kbd-tag">⌘K</span>
-        <input id="cmd-search" type="search" placeholder="Busca entre los 30 presets (Ixtapan, Metepec, Ixtapita, Manantiales, Acapulco)..." />
-        <button id="cmd-close" class="icon-pill" type="button">Esc</button>
+        <input id="cmd-search" type="search" placeholder="Filtrar entre los 30 presets (Portales, Ixtapita, Manantiales, Acapulco, Metepec)..." />
+        <button id="cmd-close" class="tool-btn" type="button">Esc</button>
       </div>
-      <div id="cmd-cats" class="pill-scroll" style="padding: 0.65rem 1rem 0;"></div>
+      <div id="cmd-cats" class="choice-group" style="padding: 0.7rem 1rem 0;"></div>
       <div id="cmd-grid" class="cmd-grid"></div>
     `;
     document.body.appendChild(cmdDialog);
@@ -299,9 +311,9 @@ function mountCmdPalette() {
     ["console", "Consolas"],
     ["retro-os", "Retro OS"],
     ["modern-os", "Modern OS"],
-    ["mobile-classic", "Mobile"],
+    ["mobile-classic", "Móvil"],
     ["streaming", "Streaming"],
-    ["studio", "Studio"],
+    ["studio", "Estudio"],
     ["tui", "TUI / CRT"],
   ];
 
@@ -338,12 +350,12 @@ function mountCmdPalette() {
   for (const [id, label] of CATS) {
     const pill = document.createElement("button");
     pill.type = "button";
-    pill.className = "mini-pill";
+    pill.className = "choice-btn";
     pill.setAttribute("aria-pressed", id === "all" ? "true" : "false");
     pill.textContent = label;
     pill.addEventListener("click", () => {
       activeCat = id;
-      for (const b of catsHost.querySelectorAll(".mini-pill")) b.setAttribute("aria-pressed", b === pill ? "true" : "false");
+      for (const b of catsHost.querySelectorAll(".choice-btn")) b.setAttribute("aria-pressed", b === pill ? "true" : "false");
       renderGrid();
     });
     catsHost.appendChild(pill);
@@ -364,7 +376,7 @@ function openCmdPalette() {
   cmdDialog.querySelector("#cmd-search")?.focus();
 }
 
-// 6. Controles globales (Header + HUD Dock + Keyboard ⌘K)
+// 6. Controles globales (Header + Barra de estado + ⌘K)
 function bindShellControls() {
   for (const btn of document.querySelectorAll("[data-open-cmd]")) {
     btn.addEventListener("click", openCmdPalette);
@@ -387,7 +399,10 @@ function bindShellControls() {
     btn.addEventListener("click", () => {
       soundEnabled = !soundEnabled;
       btn.setAttribute("aria-pressed", soundEnabled ? "true" : "false");
-      btn.textContent = soundEnabled ? "🔊 Audio" : "🔇 Audio";
+      const lbl = btn.querySelector("[data-sound-label]");
+      const ico = btn.querySelector("[data-sound-icon]");
+      if (lbl) lbl.textContent = soundEnabled ? "Sonido" : "Silencio";
+      if (ico) ico.innerHTML = soundEnabled ? VOL_ON_SVG : VOL_OFF_SVG;
       if (soundEnabled) playTactileClick(680);
     });
   }
@@ -412,9 +427,9 @@ function bindShellControls() {
   });
 }
 
-// 7. Juguetes interactivos de la Landing (Hero + Bento 6 Tiles)
-function bindInteractiveToys() {
-  // Hero velocity tracker on draggable cartridge (Bokeh Motion Blur telemetry)
+// 7. Motores interactivos (rAF-batched + refracción física Snell)
+function bindInteractiveMotors() {
+  // Cartucho arrastrable en Hero con telemetría en rAF
   const cart = document.getElementById("hero-cartridge");
   const velFill = document.getElementById("vel-meter-fill");
   const velReadout = document.getElementById("vel-readout");
@@ -423,39 +438,51 @@ function bindInteractiveToys() {
     let lastY = 0;
     let lastT = 0;
     let dragging = false;
+    let pendingMove = null;
+    let rafId = 0;
+
     cart.addEventListener("pointerdown", (e) => {
       dragging = true;
       lastX = e.clientX;
       lastY = e.clientY;
       lastT = performance.now();
-      playTactileClick(440);
+      playTactileClick(420);
     });
+
+    const flushDragTelemetry = () => {
+      rafId = 0;
+      if (!dragging || !pendingMove) return;
+      const { x, y, now } = pendingMove;
+      pendingMove = null;
+      const dt = Math.max(0.008, (now - lastT) / 1000);
+      const vx = (x - lastX) / dt;
+      const vy = (y - lastY) / dt;
+      lastX = x;
+      lastY = y;
+      lastT = now;
+      const blur = computeBokehMotionBlur(vx, vy, { enabled: true, intensity: 0.85 });
+      const pct = Math.min(100, Math.max(12, Math.round((blur.speed / 2400) * 100)));
+      if (velFill) velFill.style.width = `${pct}%`;
+      if (velReadout) velReadout.textContent = `${Math.round(blur.speed)} px/s · blur ${blur.blurX}×${blur.blurY} px`;
+    };
+
     window.addEventListener("pointermove", (e) => {
       if (!dragging) return;
-      const now = performance.now();
-      const dt = Math.max(8, now - lastT) / 1000;
-      const vx = (e.clientX - lastX) / dt;
-      const vy = (e.clientY - lastY) / dt;
-      lastX = e.clientX;
-      lastY = e.clientY;
-      lastT = now;
-      const speed = Math.min(2400, Math.round(Math.hypot(vx, vy)));
-      const blur = computeBokehMotionBlur(vx, vy, { enabled: true, intensity: 0.75 });
-      if (velFill) velFill.style.width = `${Math.max(12, Math.min(100, (speed / 1800) * 100))}%`;
-      if (velReadout) velReadout.textContent = `${speed} px/s · blur(${blur.blurX}px, ${blur.blurY}px)`;
+      pendingMove = { x: e.clientX, y: e.clientY, now: performance.now() };
+      if (!rafId) rafId = requestAnimationFrame(flushDragTelemetry);
     });
+
     window.addEventListener("pointerup", () => {
       if (!dragging) return;
       dragging = false;
       playTactileClick(620);
       setTimeout(() => {
-        if (velFill) velFill.style.width = "16%";
-        if (velReadout) velReadout.textContent = "Arrastra el disco · Bokeh movimiento listo";
-      }, 450);
+        if (velFill) velFill.style.width = "14%";
+        if (velReadout) velReadout.textContent = "Reposo · 0 px blur";
+      }, 420);
     });
   }
 
-  // Hero tactile hardware pads
   for (const pad of document.querySelectorAll("[data-pad-action]")) {
     pad.addEventListener("click", () => {
       playTactileClick(540);
@@ -471,9 +498,9 @@ function bindInteractiveToys() {
     });
   }
 
-  // Audaz Motion Blur shutter slider + Toast + Modal
+  // Audaz Motion Blur shutter + Toast + Modal
   const audazStatus = document.getElementById("audaz-status");
-  if (audazStatus) audazStatus.textContent = `${AUDAZ_CREDITS.engine} · ${audazHandle.count} bindings`;
+  if (audazStatus) audazStatus.textContent = `${AUDAZ_CREDITS.engine} · ${audazHandle.count} enlaces activos`;
 
   let mbEnabled = true;
   let mbIntensity = 0.7;
@@ -489,7 +516,7 @@ function bindInteractiveToys() {
     }
     if (mbText) {
       mbText.textContent = mbEnabled
-        ? `Bokeh movimiento · blurX ${sample.blurX}px / blurY ${sample.blurY}px (cap ${sample.bokehCapPx}px)`
+        ? `Bokeh movimiento · blurX ${sample.blurX}px / blurY ${sample.blurY}px (tope ${sample.bokehCapPx}px)`
         : "Motion Blur desactivado (0px)";
     }
   };
@@ -507,13 +534,13 @@ function bindInteractiveToys() {
     const item = document.createElement("div");
     item.className = "ns-badge";
     item.dataset.tone = "signal";
-    item.textContent = `Audaz #${toastCount} · spring + Bokeh`;
+    item.textContent = `Notificación #${toastCount} · resorte Audaz`;
     presenceEnter(slot, item, {
-      initial: { opacity: 0, y: 10, scale: 0.92 },
+      initial: { opacity: 0, y: 10, scale: 0.94 },
       animate: { opacity: 1, y: 0, scale: 1 },
       transition: TACTILE_SPRING,
     });
-    setTimeout(() => presenceExit(item, { exit: { opacity: 0, y: -8, scale: 0.92 }, transition: TACTILE_SPRING }), 2200);
+    setTimeout(() => presenceExit(item, { exit: { opacity: 0, y: -8, scale: 0.94 }, transition: TACTILE_SPRING }), 2200);
   }
   document.getElementById("toast-trigger")?.addEventListener("click", () => { playTactileClick(600); spawnAudazToast(); });
 
@@ -521,64 +548,82 @@ function bindInteractiveToys() {
   document.getElementById("open-demo-modal")?.addEventListener("click", () => { playTactileClick(510); modal?.showModal(); });
   document.getElementById("close-demo-modal")?.addEventListener("click", () => modal?.close());
 
-  // Fractal 24-Glass: motor óptico SVG real (feTurbulence + feDisplacementMap + RGB chroma) + lente móvil
+  // 02. FRACTAL: Motor óptico físico por ley de Snell (createGlass + createSpring) + 24 cristales
   const glassHost = document.getElementById("fractal-pills");
   const fractalCanvas = document.getElementById("fractal-canvas");
+  const fractalLayer = document.getElementById("fractal-refracted-layer");
   const lens = document.getElementById("fractal-lens");
   const glassTitle = document.getElementById("fractal-title");
   const glassMeta = document.getElementById("fractal-meta");
   const fractalPageBtn = document.getElementById("fractal-page-toggle");
 
-  const FRACTAL_TURB_MAP = {
-    clear: ["0.008 0.008", 1, 14],
-    fluted: ["0.11 0.002", 1, 34],
-    rain: ["0.075 0.012", 2, 26],
-    hammered: ["0.045 0.045", 2, 30],
-    frosted: ["0.18 0.18", 3, 12],
-    "wire-mesh": ["0.06 0.06", 2, 16],
-    lacquered: ["0.005 0.005", 1, 6],
-    tinted: ["0.012 0.012", 1, 18],
-    sandblasted: ["0.26 0.26", 4, 14],
-    "ice-frost": ["0.09 0.06", 3, 24],
-    crackle: ["0.055 0.055", 4, 42],
-    bubble: ["0.032 0.032", 2, 32],
-    "orange-peel": ["0.12 0.12", 2, 20],
-    "fine-martele": ["0.095 0.095", 2, 22],
-    stucco: ["0.14 0.08", 3, 18],
-    lattice: ["0.05 0.05", 2, 24],
-    dichroic: ["0.018 0.018", 2, 28],
-    "antique-mirror": ["0.025 0.025", 3, 16],
-    "anti-reflective": ["0.006 0.006", 1, 8],
-    silkscreen: ["0.08 0.08", 2, 14],
-    beveled: ["0.02 0.004", 1, 38],
-    "fabric-paper": ["0.16 0.05", 3, 14],
-    "cast-mold": ["0.022 0.016", 2, 40],
-    opaline: ["0.15 0.15", 2, 10],
+  let glassCtrl = null;
+  let lensRatio = 0.22;
+  const syncLensRect = () => {
+    if (!fractalCanvas || !glassCtrl) return;
+    const W = fractalCanvas.offsetWidth || 560;
+    const H = fractalCanvas.offsetHeight || 232;
+    const lw = Math.round(W * 0.56);
+    const lh = Math.max(80, H - 44);
+    const lx = Math.round(lensRatio * W);
+    const rad = Math.min(Math.max(4, state.radiusPx), Math.floor(lh / 2));
+    glassCtrl.update({ x: lx, y: 22, width: lw, height: lh, radius: rad });
+    if (lens) lens.style.setProperty("--lens-left", `${(lensRatio * 100).toFixed(2)}%`);
   };
+
+  const lensSpring = createSpring(
+    0.22,
+    (v) => {
+      lensRatio = v;
+      syncLensRect();
+    },
+    { stiffness: 360, damping: 32 },
+  );
+
+  if (fractalLayer && fractalCanvas) {
+    glassCtrl = createGlass(fractalLayer, {
+      x: 120,
+      y: 22,
+      width: 310,
+      height: 188,
+      radius: 14,
+      refraction: 24,
+      bezel: 0.48,
+      curvature: 4,
+      ior: 1.52,
+      chroma: 0.16,
+      specular: 0.55,
+      blur: 1.5,
+    });
+    const ro = new ResizeObserver(syncLensRect);
+    ro.observe(fractalCanvas);
+    window.addEventListener("pagehide", () => {
+      ro.disconnect();
+      glassCtrl?.destroy();
+    });
+  }
 
   function applyFractalGlassVisual(g) {
     if (!lens || !g) return;
     lens.dataset.glass = g.id;
-    const chromaPx = Math.max(0.8, Number((g.chromaEdge * 9).toFixed(1)));
+    const chromaPx = Math.max(0.6, Number((g.chromaEdge * 7).toFixed(1)));
     lens.style.setProperty("--lens-chroma", `${chromaPx}px`);
     if (glassTitle) glassTitle.textContent = g.label;
     if (glassMeta) {
       glassMeta.textContent = `IOR ${g.ior} · refract ${g.refractionPx}px · blur ${g.blurPx}px · chroma ${g.chromaEdge}`;
     }
-
-    // Actualizar filtro SVG real (<feTurbulence> + <feDisplacementMap> + <feGaussianBlur> + RGB <feOffset>)
-    const turb = document.getElementById("fractal-turb");
-    const disp = document.getElementById("fractal-disp");
-    const blurNode = document.getElementById("fractal-blur-node");
-    const chromaR = document.getElementById("fractal-chroma-r");
-    const chromaB = document.getElementById("fractal-chroma-b");
-    const [freq, oct, scale] = FRACTAL_TURB_MAP[g.pattern] || ["0.015 0.015", 2, g.refractionPx];
-    turb?.setAttribute("baseFrequency", freq);
-    turb?.setAttribute("numOctaves", String(oct));
-    disp?.setAttribute("scale", String(scale));
-    blurNode?.setAttribute("stdDeviation", String(Number((g.blurPx * 0.24).toFixed(2))));
-    chromaR?.setAttribute("dx", String(-chromaPx));
-    chromaB?.setAttribute("dx", String(chromaPx));
+    if (glassCtrl) {
+      glassCtrl.update({
+        ior: g.ior,
+        refraction: Math.min(38, Math.max(10, g.refractionPx)),
+        chroma: Math.min(0.32, g.chromaEdge),
+        blur: Number(Math.min(5, g.blurPx * 0.16).toFixed(1)),
+        specular: Math.min(0.95, Math.max(0.15, g.specular)),
+        bezel: g.pattern === "beveled" || g.pattern === "fluted" ? 0.65 : 0.45,
+        curvature: g.pattern === "crackle" || g.pattern === "hammered" ? 5.5 : 4,
+      });
+      syncLensRect();
+    }
   }
 
   if (glassHost && lens) {
@@ -586,7 +631,7 @@ function bindInteractiveToys() {
     for (const g of FULL_FRACTAL_GLASSES) {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "mini-pill";
+      btn.className = "choice-btn";
       btn.dataset.fractalPick = g.id;
       btn.textContent = g.label;
       btn.setAttribute("aria-pressed", g.id === state.fractalGlass ? "true" : "false");
@@ -598,13 +643,10 @@ function bindInteractiveToys() {
       glassHost.appendChild(btn);
     }
 
-    // Mover el lente Fractal sobre el popote al desplazar el cursor
-    const clipRect = document.getElementById("fractal-clip-rect");
     fractalCanvas?.addEventListener("pointermove", (e) => {
       const rect = fractalCanvas.getBoundingClientRect();
-      const ratio = Math.max(0.02, Math.min(0.35, (e.clientX - rect.left) / rect.width - 0.315));
-      lens.style.setProperty("--lens-left", `${(ratio * 100).toFixed(1)}%`);
-      clipRect?.setAttribute("x", String(Math.round(ratio * 420)));
+      const targetRatio = Math.max(0.03, Math.min(0.41, (e.clientX - rect.left) / rect.width - 0.28));
+      lensSpring.set(targetRatio);
     });
 
     fractalPageBtn?.addEventListener("click", () => {
@@ -614,7 +656,7 @@ function bindInteractiveToys() {
     });
   }
 
-  // Bokeh 7-Mode: motor óptico real (7 modos diferenciados + foco interactivo por cursor + capa global)
+  // 03. BOKEH: 7 modos ópticos + foco en rAF
   const bokehHost = document.getElementById("bokeh-pills");
   const bokehView = document.getElementById("bokeh-viewport");
   const bokehHud = document.getElementById("bokeh-hud");
@@ -631,7 +673,7 @@ function bindInteractiveToys() {
     bokehMotionStd?.setAttribute("stdDeviation", `${Math.max(4, Math.round(r * 1.25))} 0.5`);
     if (bokehHud) {
       const hint = m.id === "selectivo" || m.id === "radial" ? " · mueve el cursor" : "";
-      bokehHud.textContent = `${m.label} · f/${m.aperture} · ${r}px${state.bokehLowPower ? " (lowPower)" : ""}${hint}`;
+      bokehHud.textContent = `${m.label} · f/${m.aperture} · ${r}px${state.bokehLowPower ? " (bajo consumo)" : ""}${hint}`;
     }
   };
 
@@ -640,7 +682,7 @@ function bindInteractiveToys() {
     for (const m of FULL_BOKEH_MODES) {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "mini-pill";
+      btn.className = "choice-btn";
       btn.dataset.bokehPick = m.id;
       btn.textContent = m.label;
       btn.setAttribute("aria-pressed", m.id === state.bokehMode ? "true" : "false");
@@ -652,21 +694,36 @@ function bindInteractiveToys() {
       bokehHost.appendChild(btn);
     }
 
-    // Foco interactivo en Selectivo y Radial
+    let bokehRaf = 0;
+    let pendingFocal = null;
     bokehView.addEventListener("pointermove", (e) => {
-      const rect = bokehView.getBoundingClientRect();
-      const fx = `${Math.max(10, Math.min(90, ((e.clientX - rect.left) / rect.width) * 100)).toFixed(1)}%`;
-      const fy = `${Math.max(12, Math.min(88, ((e.clientY - rect.top) / rect.height) * 100)).toFixed(1)}%`;
-      bokehView.style.setProperty("--fx", fx);
-      bokehView.style.setProperty("--fy", fy);
+      pendingFocal = { x: e.clientX, y: e.clientY };
+      if (!bokehRaf) {
+        bokehRaf = requestAnimationFrame(() => {
+          bokehRaf = 0;
+          if (!pendingFocal) return;
+          const rect = bokehView.getBoundingClientRect();
+          const fx = `${Math.max(10, Math.min(90, ((pendingFocal.x - rect.left) / rect.width) * 100)).toFixed(1)}%`;
+          const fy = `${Math.max(12, Math.min(88, ((pendingFocal.y - rect.top) / rect.height) * 100)).toFixed(1)}%`;
+          bokehView.style.setProperty("--fx", fx);
+          bokehView.style.setProperty("--fy", fy);
+        });
+      }
     });
 
+    let pageBokehRaf = 0;
+    let pendingPagePos = null;
     window.addEventListener("pointermove", (e) => {
       if (!state.bokehPage) return;
-      const fx = `${((e.clientX / Math.max(1, window.innerWidth)) * 100).toFixed(1)}%`;
-      const fy = `${((e.clientY / Math.max(1, window.innerHeight)) * 100).toFixed(1)}%`;
-      document.documentElement.style.setProperty("--bokeh-focal-x", fx);
-      document.documentElement.style.setProperty("--bokeh-focal-y", fy);
+      pendingPagePos = { x: e.clientX, y: e.clientY };
+      if (!pageBokehRaf) {
+        pageBokehRaf = requestAnimationFrame(() => {
+          pageBokehRaf = 0;
+          if (!pendingPagePos) return;
+          document.documentElement.style.setProperty("--bokeh-focal-x", `${((pendingPagePos.x / Math.max(1, window.innerWidth)) * 100).toFixed(1)}%`);
+          document.documentElement.style.setProperty("--bokeh-focal-y", `${((pendingPagePos.y / Math.max(1, window.innerHeight)) * 100).toFixed(1)}%`);
+        });
+      }
     });
 
     lowPowerBtn?.addEventListener("click", () => {
@@ -691,7 +748,7 @@ function bindInteractiveToys() {
       }
     }
     if (fractalPageBtn) {
-      fractalPageBtn.textContent = `Página: ${state.fractalPage ? "ON" : "OFF"}`;
+      fractalPageBtn.textContent = `Aplicar a la página: ${state.fractalPage ? "ON" : "OFF"}`;
       fractalPageBtn.setAttribute("aria-pressed", state.fractalPage ? "true" : "false");
     }
 
@@ -702,17 +759,44 @@ function bindInteractiveToys() {
         b.setAttribute("aria-pressed", b.dataset.bokehPick === activeBokeh.id ? "true" : "false");
       }
     }
-    if (lowPowerBtn) {
-      lowPowerBtn.setAttribute("aria-pressed", state.bokehLowPower ? "true" : "false");
-    }
+    if (lowPowerBtn) lowPowerBtn.setAttribute("aria-pressed", state.bokehLowPower ? "true" : "false");
     if (bokehPageBtn) {
-      bokehPageBtn.textContent = `Página: ${state.bokehPage ? "ON" : "OFF"}`;
+      bokehPageBtn.textContent = `Aplicar a la página: ${state.bokehPage ? "ON" : "OFF"}`;
       bokehPageBtn.setAttribute("aria-pressed", state.bokehPage ? "true" : "false");
     }
   };
   syncOpticalPreviews();
 
-  // Pigmento live contrast + 12-step visual ramp
+  // 04. Nostalgia Tailwind Engine JIT en vivo
+  const twInput = document.getElementById("tw-input");
+  const twStage = document.getElementById("tw-stage");
+  const twCss = document.getElementById("tw-css");
+  const twCount = document.getElementById("tw-count");
+  const updateTw = () => {
+    if (!twInput || !twStage || !twCss) return;
+    const raw = twInput.value.trim();
+    twStage.className = raw;
+    const tokens = raw.split(/\s+/).filter(Boolean);
+    twHandle.addClasses(tokens);
+    twCss.textContent = compileClasses(tokens) || "/* Escribe clases de utilidad */";
+    if (twCount) twCount.textContent = `${TAILWIND_CREDITS.engine} · ${twHandle.getStats().compiledRules} reglas JIT`;
+  };
+  for (const chip of document.querySelectorAll("[data-tw-toggle]")) {
+    chip.addEventListener("click", () => {
+      if (!twInput) return;
+      const cls = chip.dataset.twToggle;
+      const list = new Set(twInput.value.trim().split(/\s+/).filter(Boolean));
+      if (list.has(cls)) list.delete(cls);
+      else list.add(cls);
+      twInput.value = [...list].join(" ");
+      playTactileClick(560);
+      updateTw();
+    });
+  }
+  twInput?.addEventListener("input", updateTw);
+  updateTw();
+
+  // 05. Pigmento contraste dual y rampa de 12 pasos
   const fgEl = document.getElementById("pigmento-fg");
   const bgEl = document.getElementById("pigmento-bg");
   const pigBadge = document.getElementById("pigmento-badge");
@@ -725,7 +809,7 @@ function bindInteractiveToys() {
     const wcag = wcagContrast(fg, bg);
     const apca = apcaContrast(fg, bg);
     if (pigBadge) {
-      pigBadge.textContent = `WCAG ${wcag}:1 (${wcag >= 4.5 ? "AA ✓" : "BAJO"}) · APCA Lc ${Math.abs(apca)}`;
+      pigBadge.textContent = `WCAG ${wcag}:1 (${wcag >= 4.5 ? "AA" : "BAJO"}) · APCA Lc ${Math.abs(apca)}`;
       pigBadge.dataset.tone = wcag >= 4.5 && Math.abs(apca) >= 60 ? "signal" : "error";
     }
     if (pigPreview) {
@@ -746,36 +830,7 @@ function bindInteractiveToys() {
   bgEl?.addEventListener("input", updatePigmento);
   updatePigmento();
 
-  // Nostalgia Tailwind Engine live interactive sandbox
-  const twInput = document.getElementById("tw-input");
-  const twStage = document.getElementById("tw-stage");
-  const twCss = document.getElementById("tw-css");
-  const twCount = document.getElementById("tw-count");
-  const updateTw = () => {
-    if (!twInput || !twStage || !twCss) return;
-    const raw = twInput.value.trim();
-    twStage.className = raw;
-    const tokens = raw.split(/\s+/).filter(Boolean);
-    twHandle.addClasses(tokens);
-    twCss.textContent = compileClasses(tokens) || "/* Escribe clases Tailwind */";
-    if (twCount) twCount.textContent = `${TAILWIND_CREDITS.engine} · ${twHandle.getStats().compiledRules} reglas JIT`;
-  };
-  for (const chip of document.querySelectorAll("[data-tw-toggle]")) {
-    chip.addEventListener("click", () => {
-      if (!twInput) return;
-      const cls = chip.dataset.twToggle;
-      const list = new Set(twInput.value.trim().split(/\s+/).filter(Boolean));
-      if (list.has(cls)) list.delete(cls);
-      else list.add(cls);
-      twInput.value = [...list].join(" ");
-      playTactileClick(560);
-      updateTw();
-    });
-  }
-  twInput?.addEventListener("input", updateTw);
-  updateTw();
-
-  // Serifa cross-font interactive stepper + 3 kits
+  // 06. Serifa: selector tipográfico cruzado + 3 kits
   let fontIdx = 0;
   document.getElementById("serifa-next")?.addEventListener("click", () => {
     fontIdx = (fontIdx + 1) % FULL_PRESETS.length;
@@ -799,20 +854,18 @@ function bindInteractiveToys() {
     kitsHost.innerHTML = "";
     for (const k of SERIFA_KITS) {
       const a = document.createElement("a");
-      a.className = "mini-pill";
+      a.className = "choice-btn";
       a.href = k.search;
       a.target = "_blank";
       a.rel = "noreferrer noopener";
-      a.style.textDecoration = "none";
       a.textContent = `${k.name}: ${k.fonts.join(" · ")}`;
       kitsHost.appendChild(a);
     }
   }
 }
 
-// 8. Galería de Componentes (`components.html`) + Catálogo visual de 30 presets (`docs.html`)
+// 8. Galería de Componentes y Catálogo Docs
 function bindComponentsAndDocs() {
-  // 8-state switcher
   const showcase = document.getElementById("components-showcase");
   for (const btn of document.querySelectorAll("[data-state-switch]")) {
     btn.addEventListener("click", () => {
@@ -825,12 +878,10 @@ function bindComponentsAndDocs() {
     });
   }
 
-  // Drawer en components.html
   const drawer = document.getElementById("demo-drawer");
   document.getElementById("open-demo-drawer")?.addEventListener("click", () => drawer?.setAttribute("data-open", "true"));
   document.getElementById("close-demo-drawer")?.addEventListener("click", () => drawer?.setAttribute("data-open", "false"));
 
-  // Tabs React / Vanilla
   for (const tab of document.querySelectorAll("[data-code-tab]")) {
     tab.addEventListener("click", () => {
       const box = tab.closest("[data-code-group]");
@@ -842,7 +893,6 @@ function bindComponentsAndDocs() {
     });
   }
 
-  // Visual 30-preset card grid en docs.html
   const grid = document.getElementById("docs-preset-grid");
   const filter = document.getElementById("docs-preset-filter");
   if (grid) {
@@ -857,11 +907,11 @@ function bindComponentsAndDocs() {
         card.className = "cmd-preset-item";
         card.dataset.cmdPick = p.id;
         card.setAttribute("aria-selected", p.id === state.theme ? "true" : "false");
-        card.style.cssText = `background:${pal.surface};color:${pal.paper};border-color:${pal.lineStrong};padding:0.75rem;align-items:flex-start;flex-direction:column;gap:0.45rem;`;
+        card.style.cssText = `background:${pal.surface};color:${pal.paper};border-color:${pal.lineStrong};padding:0.75rem;align-items:flex-start;flex-direction:column;gap:0.42rem;`;
         card.innerHTML = `
           <div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:0.4rem">
             <span style="font-family:var(--font-mono);font-size:0.7rem;color:${pal.muted}">#${String(p.order).padStart(2, "0")} · ${p.showcaseMode}</span>
-            <span style="width:14px;height:14px;border-radius:999px;background:${pal.signal};display:inline-block"></span>
+            <span style="width:12px;height:12px;border-radius:999px;background:${pal.signal};display:inline-block"></span>
           </div>
           <strong style="font-size:0.9rem;line-height:1.2">${p.label}</strong>
           <small style="font-size:0.72rem;color:${pal.muted}">${p.chrome} · ${p.typography.fonts[0]}</small>
@@ -874,24 +924,25 @@ function bindComponentsAndDocs() {
     filter?.addEventListener("input", (e) => draw(e.target.value));
   }
 
-  // Copy buttons
   for (const btn of document.querySelectorAll("[data-copy-text]")) {
     btn.addEventListener("click", async () => {
+      const txt = btn.dataset.copyText || "";
       try {
-        await navigator.clipboard.writeText(btn.dataset.copyText || "");
+        await navigator.clipboard.writeText(txt);
+        const prev = btn.textContent;
+        btn.textContent = "Copiado";
+        playTactileClick(740);
+        setTimeout(() => { btn.textContent = prev; }, 1400);
       } catch {}
-      playTactileClick(680);
-      const prev = btn.textContent;
-      btn.textContent = "✓ Copiado";
-      setTimeout(() => { btn.textContent = prev; }, 1400);
     });
   }
 }
 
+// Arranque
 loadSavedState();
 mountEraDeck();
 mountCmdPalette();
 bindShellControls();
-bindInteractiveToys();
+bindInteractiveMotors();
 bindComponentsAndDocs();
 applyThemeState({ silent: true });

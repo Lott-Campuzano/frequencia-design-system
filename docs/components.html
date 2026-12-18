@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="es-MX" data-theme="nintendo-gamecube" data-font-preset="theme-default" data-mode="dark">
+<html lang="es-MX" data-theme="editorial-clasico" data-font-preset="theme-default" data-mode="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Componentes (13 × 8 Estados) — Nostalgia UI</title>
+    <title>Componentes (13 × 8 estados) — Nostalgia UI</title>
+    <meta name="description" content="Especificación interactiva de los 13 componentes de Nostalgia UI con anatomía fiel a los 30 presets y 8 estados obligatorios." />
     <link rel="stylesheet" href="./site.css" />
   </head>
   <body>
@@ -15,29 +16,41 @@
     <header class="site-header">
       <div class="site-wrap site-nav-row">
         <a class="site-brand" href="./index.html">
-          <span class="brand-cube" aria-hidden="true">NU</span>
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <path d="M8 16V8l8 8V8" />
+            </svg>
+          </span>
           <span>Nostalgia UI</span>
         </a>
         <nav class="site-links" aria-label="Navegación principal">
           <a class="site-link" href="./index.html">Inicio</a>
           <a class="site-link" href="./components.html" aria-current="page">Componentes</a>
-          <a class="site-link" href="./docs.html">Docs</a>
-          <a class="site-link" href="./index.html#creditos">Créditos</a>
+          <a class="site-link" href="./docs.html">Documentación</a>
+          <a class="site-link" href="./index.html#creditos">Atribuciones</a>
         </nav>
         <div class="header-actions">
-          <button class="icon-pill" data-open-cmd type="button"><span data-active-preset-name>Ixtapan</span><span class="kbd-tag">⌘K</span></button>
-          <button class="icon-pill" data-random-preset type="button" title="Aleatorio">🎲</button>
-          <button class="icon-pill" data-bind-mode type="button">🌙 Oscuro</button>
-          <button class="icon-pill" data-toggle-sound aria-pressed="false" type="button">🔇 Audio</button>
-          <a class="icon-pill" href="https://github.com/Lott-Campuzano/nostalgia-ui" target="_blank" rel="noreferrer noopener">GitHub ↗</a>
+          <button class="tool-btn" data-open-cmd type="button"><span data-active-preset-name>Portales</span><span class="kbd-tag">⌘K</span></button>
+          <button class="tool-btn" data-random-preset type="button" aria-label="Preset aleatorio" title="Preset aleatorio">
+            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+          </button>
+          <button class="tool-btn" data-bind-mode type="button" aria-label="Alternar claro u oscuro">
+            <svg class="ui-ico" data-mode-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <span data-mode-label>Claro</span>
+          </button>
+          <button class="tool-btn hide-sm" data-toggle-sound aria-pressed="false" type="button" aria-label="Sonido mecánico opcional">
+            <svg class="ui-ico" data-sound-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            <span data-sound-label>Silencio</span>
+          </button>
+          <a class="tool-btn hide-sm" href="https://github.com/Lott-Campuzano/nostalgia-ui" target="_blank" rel="noreferrer noopener">GitHub</a>
         </div>
       </div>
     </header>
 
     <div class="site-wrap studio-layout">
-      <!-- Bootstrap-style Sidebar -->
       <aside class="side-nav" aria-label="Índice de componentes">
-        <span class="kicker" style="padding:0.2rem 0.6rem">13 Componentes</span>
+        <span class="kicker" style="padding:0.2rem 0.55rem 0.45rem">13 Componentes</span>
         <a href="#c-navbar">01 · Navbar</a>
         <a href="#c-player">02 · PlayerBar</a>
         <a href="#c-card">03 · SurfaceCard</a>
@@ -53,236 +66,320 @@
         <a href="#c-list">13 · List</a>
       </aside>
 
-      <main style="display:grid;gap:1.25rem">
-        <div class="section-head" style="margin-bottom:0">
-          <div>
-            <span class="kicker">Bootstrap × Angular × Nostalgia</span>
-            <h1 class="section-title">13 Componentes · 8 Estados</h1>
-          </div>
-          <div class="pill-scroll" role="group" aria-label="Selector de estado">
-            <button class="mini-pill" type="button" data-state-switch="default" aria-pressed="true">default</button>
-            <button class="mini-pill" type="button" data-state-switch="hover" aria-pressed="false">hover</button>
-            <button class="mini-pill" type="button" data-state-switch="active" aria-pressed="false">active</button>
-            <button class="mini-pill" type="button" data-state-switch="focus-visible" aria-pressed="false">focus</button>
-            <button class="mini-pill" type="button" data-state-switch="disabled" aria-pressed="false">disabled</button>
-            <button class="mini-pill" type="button" data-state-switch="loading" aria-pressed="false">loading</button>
-            <button class="mini-pill" type="button" data-state-switch="error" aria-pressed="false">error</button>
-            <button class="mini-pill" type="button" data-state-switch="empty" aria-pressed="false">empty</button>
-          </div>
-        </div>
-
-        <!-- Selector táctil de eras para ver la anatomía fiel de los 13 componentes en 1 clic -->
-        <div id="era-deck" class="era-deck" role="group" aria-label="Cambiar preset para ver anatomía fiel"></div>
-
-        <div id="components-showcase" class="bento-grid" data-preview-state="default">
-          <!-- 01 Navbar -->
-          <article id="c-navbar" class="bento-tile">
-            <div class="tile-top"><h2 class="tile-title">01 · Navbar</h2><span class="kbd-tag">--ui-opacity</span></div>
-            <div class="preview-canvas">
-              <div class="ns-navbar state-target" style="position:static;border-radius:var(--ui-radius);padding:0.55rem 0.85rem">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
-                  <strong>FQ 140.1</strong>
-                  <div style="display:flex;gap:0.4rem"><span class="ns-badge" data-tone="signal">Live</span><span class="ns-badge">Docs</span></div>
-                </div>
-              </div>
+      <main style="display:grid;gap:1.5rem">
+        <header style="display:grid;gap:1rem">
+          <div class="section-head" style="margin-bottom:0">
+            <div>
+              <span class="kicker">Paridad React + Vanilla · Contratos ARIA</span>
+              <h1 class="section-title">13 componentes, 8 estados</h1>
             </div>
-            <div class="code-box" data-code-group>
-              <div class="code-head">
-                <div style="display:flex;gap:0.35rem">
-                  <button class="mini-pill" type="button" data-code-tab="react" aria-selected="true">React</button>
-                  <button class="mini-pill" type="button" data-code-tab="vanilla" aria-selected="false">Vanilla</button>
+            <div class="choice-group" role="group" aria-label="Simulador de estado">
+              <button class="choice-btn" type="button" data-state-switch="default" aria-pressed="true">default</button>
+              <button class="choice-btn" type="button" data-state-switch="hover" aria-pressed="false">hover</button>
+              <button class="choice-btn" type="button" data-state-switch="active" aria-pressed="false">active</button>
+              <button class="choice-btn" type="button" data-state-switch="focus-visible" aria-pressed="false">focus</button>
+              <button class="choice-btn" type="button" data-state-switch="disabled" aria-pressed="false">disabled</button>
+              <button class="choice-btn" type="button" data-state-switch="loading" aria-pressed="false">loading</button>
+              <button class="choice-btn" type="button" data-state-switch="error" aria-pressed="false">error</button>
+              <button class="choice-btn" type="button" data-state-switch="empty" aria-pressed="false">empty</button>
+            </div>
+          </div>
+
+          <div id="era-deck" class="era-deck" role="group" aria-label="Cambiar preset para inspeccionar anatomía fiel"></div>
+        </header>
+
+        <div id="components-showcase" class="spec-list" data-preview-state="default">
+          <!-- 01 Navbar -->
+          <article id="c-navbar" class="spec-row">
+            <div class="spec-info">
+              <span class="motor-num">01 · Navegación</span>
+              <h2 class="spec-title">Navbar</h2>
+              <p class="motor-desc">Barra superior sensible a <code>--ui-opacity</code> y a la textura del preset activo.</p>
+            </div>
+            <div class="spec-demo">
+              <div class="spec-stage">
+                <div class="ns-navbar state-target" style="position:static;border-radius:var(--ui-radius);padding:0.55rem 0.9rem">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+                    <strong>FQ 140.1</strong>
+                    <div style="display:flex;gap:0.4rem"><span class="ns-badge" data-tone="signal">Al aire</span><span class="ns-badge">Docs</span></div>
+                  </div>
                 </div>
-                <button class="mini-pill" type="button" data-copy-text="<Navbar brand='FQ 140.1' />">Copiar</button>
               </div>
-              <pre data-code-pane="react">&lt;Navbar brand="FQ 140.1" links={links} /&gt;</pre>
-              <pre data-code-pane="vanilla" hidden>&lt;header class="ns-navbar"&gt;...&lt;/header&gt;</pre>
+              <div class="code-box" data-code-group>
+                <div class="code-head">
+                  <div style="display:flex;gap:0.35rem">
+                    <button class="choice-btn" type="button" data-code-tab="react" aria-selected="true">React</button>
+                    <button class="choice-btn" type="button" data-code-tab="vanilla" aria-selected="false">Vanilla</button>
+                  </div>
+                  <button class="choice-btn" type="button" data-copy-text="<Navbar brand='FQ 140.1' />">Copiar</button>
+                </div>
+                <pre data-code-pane="react">&lt;Navbar brand="FQ 140.1" links={links} /&gt;</pre>
+                <pre data-code-pane="vanilla" hidden>&lt;header class="ns-navbar"&gt;...&lt;/header&gt;</pre>
+              </div>
             </div>
           </article>
 
           <!-- 02 PlayerBar -->
-          <article id="c-player" class="bento-tile">
-            <div class="tile-top"><h2 class="tile-title">02 · PlayerBar</h2><span class="kbd-tag">Audaz</span></div>
-            <div class="preview-canvas">
-              <div class="ns-player state-target" style="padding:0.85rem">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:0.65rem">
-                  <div><strong>Señal Nocturna</strong><div style="font-size:0.76rem;color:var(--muted)">128 kbps OPUS</div></div>
-                  <button class="ns-btn" data-variant="signal" data-audaz="button" type="button">▶</button>
-                </div>
-              </div>
+          <article id="c-player" class="spec-row">
+            <div class="spec-info">
+              <span class="motor-num">02 · Audio</span>
+              <h2 class="spec-title">PlayerBar</h2>
+              <p class="motor-desc">Reproductor con controles táctiles Audaz, <code>--ui-opacity</code> y radio sincronizado.</p>
             </div>
-            <div class="code-box" data-code-group>
-              <div class="code-head">
-                <div style="display:flex;gap:0.35rem">
-                  <button class="mini-pill" type="button" data-code-tab="react" aria-selected="true">React</button>
-                  <button class="mini-pill" type="button" data-code-tab="vanilla" aria-selected="false">Vanilla</button>
+            <div class="spec-demo">
+              <div class="spec-stage">
+                <div class="ns-player state-target" style="padding:0.85rem 1rem">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:0.65rem">
+                    <div><strong>Señal Nocturna</strong><div style="font-size:0.76rem;color:var(--muted)">128 kbps OPUS</div></div>
+                    <button class="ns-btn" data-variant="signal" data-audaz="button" type="button" aria-label="Reproducir">
+                      <svg class="ui-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    </button>
+                  </div>
                 </div>
-                <button class="mini-pill" type="button" data-copy-text="<PlayerBar title='Señal Nocturna' playing />">Copiar</button>
               </div>
-              <pre data-code-pane="react">&lt;PlayerBar title="Señal Nocturna" playing /&gt;</pre>
-              <pre data-code-pane="vanilla" hidden>&lt;section class="ns-player"&gt;...&lt;/section&gt;</pre>
+              <div class="code-box" data-code-group>
+                <div class="code-head">
+                  <div style="display:flex;gap:0.35rem">
+                    <button class="choice-btn" type="button" data-code-tab="react" aria-selected="true">React</button>
+                    <button class="choice-btn" type="button" data-code-tab="vanilla" aria-selected="false">Vanilla</button>
+                  </div>
+                  <button class="choice-btn" type="button" data-copy-text="<PlayerBar title='Señal Nocturna' playing />">Copiar</button>
+                </div>
+                <pre data-code-pane="react">&lt;PlayerBar title="Señal Nocturna" playing /&gt;</pre>
+                <pre data-code-pane="vanilla" hidden>&lt;section class="ns-player"&gt;...&lt;/section&gt;</pre>
+              </div>
             </div>
           </article>
 
-          <!-- 03 SurfaceCard (con barra de ventana fiel a cada preset) -->
-          <article id="c-card" class="bento-tile">
-            <div class="tile-top"><h2 class="tile-title">03 · SurfaceCard</h2><span class="kbd-tag">Anatomía OS</span></div>
-            <div class="preview-canvas">
-              <div class="ns-card state-target">
-                <div class="ns-window-bar">
-                  <div class="os-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <span data-active-preset-name>Ixtapan</span>
-                  <span class="ns-badge" data-tone="signal">UI</span>
-                </div>
-                <div class="ns-card-body">
-                  <strong>Superficie reactiva</strong>
-                  <div style="font-size:0.8rem;color:var(--muted);margin-top:0.2rem">Bisel, barra, opacidad y radio fieles al preset.</div>
+          <!-- 03 SurfaceCard -->
+          <article id="c-card" class="spec-row">
+            <div class="spec-info">
+              <span class="motor-num">03 · Contenedor OS</span>
+              <h2 class="spec-title">SurfaceCard</h2>
+              <p class="motor-desc">Muta barra de título, botones de ventana, biseles y sombra según el preset activo (Ixtapita, Manantiales, Acapulco, Trinidad, Teneria, Tonatico).</p>
+            </div>
+            <div class="spec-demo">
+              <div class="spec-stage">
+                <div class="ns-card state-target">
+                  <div class="ns-window-bar">
+                    <div class="os-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <span data-active-preset-name>Portales</span>
+                    <span class="ns-badge" data-tone="signal">UI</span>
+                  </div>
+                  <div class="ns-card-body">
+                    <strong>Ventana con anatomía fiel</strong>
+                    <div style="font-size:0.82rem;color:var(--muted);margin-top:0.2rem">Bisel, barra superior, opacidad y redondeo heredados del preset.</div>
+                  </div>
                 </div>
               </div>
+              <div class="code-box"><pre>&lt;SurfaceCard header="Ventana" elevated /&gt;  /* .ns-card + .ns-window-bar */</pre></div>
             </div>
-            <div class="code-box"><pre>&lt;SurfaceCard header="Ventana" elevated /&gt;  /* .ns-card + .ns-window-bar */</pre></div>
           </article>
 
           <!-- 04 Drawer -->
-          <article id="c-drawer" class="bento-tile">
-            <div class="tile-top"><h2 class="tile-title">04 · Drawer</h2><span class="kbd-tag">ARIA dialog</span></div>
-            <div class="preview-canvas" style="display:grid;place-items:center">
-              <button id="open-demo-drawer" class="ns-btn state-target" data-audaz="button" type="button">Abrir Drawer →</button>
+          <article id="c-drawer" class="spec-row">
+            <div class="spec-info">
+              <span class="motor-num">04 · Panel lateral</span>
+              <h2 class="spec-title">Drawer</h2>
+              <p class="motor-desc">Diálogo lateral ARIA con cierre por Escape y barra superior fiel al tema.</p>
             </div>
-            <div class="code-box"><pre>&lt;Drawer open={open} onClose={close} /&gt;</pre></div>
+            <div class="spec-demo">
+              <div class="spec-stage" style="display:flex;align-items:center;gap:0.75rem">
+                <button id="open-demo-drawer" class="ns-btn state-target" data-audaz="button" type="button">Abrir panel lateral</button>
+              </div>
+              <div class="code-box"><pre>&lt;Drawer open={open} onClose={close} /&gt;</pre></div>
+            </div>
           </article>
 
           <!-- 05 Modal -->
-          <article id="c-modal" class="bento-tile">
-            <div class="tile-top"><h2 class="tile-title">05 · Modal</h2><span class="kbd-tag">@starting-style</span></div>
-            <div class="preview-canvas" style="display:grid;place-items:center">
-              <button id="open-demo-modal" class="ns-btn state-target" data-variant="signal" data-audaz="button" type="button">Abrir Modal</button>
+          <article id="c-modal" class="spec-row">
+            <div class="spec-info">
+              <span class="motor-num">05 · Diálogo</span>
+              <h2 class="spec-title">Modal</h2>
+              <p class="motor-desc">Elemento nativo <code>&lt;dialog&gt;</code> con entrada en <code>@starting-style</code> y chrome de ventana.</p>
             </div>
-            <div class="code-box"><pre>&lt;Modal open={open} onClose={close} /&gt;</pre></div>
+            <div class="spec-demo">
+              <div class="spec-stage" style="display:flex;align-items:center;gap:0.75rem">
+                <button id="open-demo-modal" class="ns-btn state-target" data-variant="signal" data-audaz="button" type="button">Abrir diálogo modal</button>
+              </div>
+              <div class="code-box"><pre>&lt;Modal open={open} onClose={close} /&gt;</pre></div>
+            </div>
           </article>
 
           <!-- 06 Media -->
-          <article id="c-media" class="bento-tile">
-            <div class="tile-top"><h2 class="tile-title">06 · Media</h2><span class="kbd-tag">--ui-radius-media</span></div>
-            <div class="preview-canvas">
-              <div class="ns-media state-target" data-ui-media="true" style="height:82px;display:grid;place-items:center;background:linear-gradient(135deg,var(--signal),var(--surface-3));color:var(--on-signal);font-family:var(--font-mono);font-size:0.78rem">
-                COVER · 1:1
-              </div>
+          <article id="c-media" class="spec-row">
+            <div class="spec-info">
+              <span class="motor-num">06 · Portadas</span>
+              <h2 class="spec-title">Media</h2>
+              <p class="motor-desc">Marco de imagen y portadas gobernado por <code>--ui-radius-media</code>.</p>
             </div>
-            <div class="code-box"><pre>&lt;Media src="/cover.webp" alt="Portada" /&gt;  /* .ns-media */</pre></div>
+            <div class="spec-demo">
+              <div class="spec-stage">
+                <div class="ns-media state-target" data-ui-media="true" style="height:88px;display:grid;place-items:center;background:linear-gradient(135deg,var(--signal),var(--surface-3));color:var(--on-signal);font-family:var(--font-mono);font-size:0.78rem">
+                  PORTADA · 1:1
+                </div>
+              </div>
+              <div class="code-box"><pre>&lt;Media src="/cover.webp" alt="Portada" /&gt;  /* .ns-media */</pre></div>
+            </div>
           </article>
 
           <!-- 07 Avatar -->
-          <article id="c-avatar" class="bento-tile">
-            <div class="tile-top"><h2 class="tile-title">07 · Avatar</h2><span class="kbd-tag">--ui-radius-media</span></div>
-            <div class="preview-canvas" style="display:flex;gap:0.75rem;align-items:center">
-              <div class="ns-avatar state-target" style="width:48px;height:48px;display:grid;place-items:center;background:var(--signal);color:var(--on-signal);font-weight:800">LC</div>
-              <div class="ns-avatar state-target" style="width:48px;height:48px;display:grid;place-items:center;background:var(--surface-3);font-weight:800">NU</div>
+          <article id="c-avatar" class="spec-row">
+            <div class="spec-info">
+              <span class="motor-num">07 · Identidad</span>
+              <h2 class="spec-title">Avatar</h2>
+              <p class="motor-desc">Iniciales o retrato con proporción fija y radio vinculado a medios.</p>
             </div>
-            <div class="code-box"><pre>&lt;Avatar initials="LC" /&gt;  /* .ns-avatar */</pre></div>
+            <div class="spec-demo">
+              <div class="spec-stage" style="display:flex;gap:0.75rem;align-items:center">
+                <div class="ns-avatar state-target" style="width:48px;height:48px;display:grid;place-items:center;background:var(--signal);color:var(--on-signal);font-weight:800">LC</div>
+                <div class="ns-avatar state-target" style="width:48px;height:48px;display:grid;place-items:center;background:var(--surface-3);font-weight:800">NU</div>
+              </div>
+              <div class="code-box"><pre>&lt;Avatar initials="LC" /&gt;  /* .ns-avatar */</pre></div>
+            </div>
           </article>
 
           <!-- 08 Embed -->
-          <article id="c-embed" class="bento-tile">
-            <div class="tile-top"><h2 class="tile-title">08 · Embed</h2><span class="kbd-tag">16:9</span></div>
-            <div class="preview-canvas">
-              <div class="ns-embed state-target" style="padding:0.9rem;border:1px dashed var(--line-strong);border-radius:var(--ui-radius-media);font-family:var(--font-mono);font-size:0.76rem;color:var(--muted)">
-                &lt;iframe /&gt; sandbox · --ui-radius-media
-              </div>
+          <article id="c-embed" class="spec-row">
+            <div class="spec-info">
+              <span class="motor-num">08 · Incrustado</span>
+              <h2 class="spec-title">Embed</h2>
+              <p class="motor-desc">Contenedor responsivo 16:9 para reproductores o marcos externos aislados.</p>
             </div>
-            <div class="code-box"><pre>&lt;Embed ratio="16/9" title="Stream" /&gt;  /* .ns-embed */</pre></div>
+            <div class="spec-demo">
+              <div class="spec-stage">
+                <div class="ns-embed state-target" style="padding:1rem;border:1px solid var(--line-strong);border-radius:var(--ui-radius-media);font-family:var(--font-mono);font-size:0.76rem;color:var(--muted);aspect-ratio:auto">
+                  &lt;iframe sandbox /&gt; · --ui-radius-media
+                </div>
+              </div>
+              <div class="code-box"><pre>&lt;Embed ratio="16/9" title="Stream" /&gt;  /* .ns-embed */</pre></div>
+            </div>
           </article>
 
           <!-- 09 Button -->
-          <article id="c-button" class="bento-tile">
-            <div class="tile-top"><h2 class="tile-title">09 · Button</h2><span class="kbd-tag">Tactile Spring</span></div>
-            <div class="preview-canvas" style="display:flex;gap:0.5rem;flex-wrap:wrap">
-              <button class="ns-btn state-target" data-variant="signal" data-audaz="button" data-magnetic="true" type="button">Signal</button>
-              <button class="ns-btn state-target" data-audaz="button" type="button">Default</button>
-              <button class="ns-btn state-target" data-variant="ghost" data-audaz="button" type="button">Ghost</button>
+          <article id="c-button" class="spec-row">
+            <div class="spec-info">
+              <span class="motor-num">09 · Acción</span>
+              <h2 class="spec-title">Button</h2>
+              <p class="motor-desc">Tres jerarquías (<code>signal</code>, <code>default</code>, <code>ghost</code>) con anatomía propia de cada sistema operativo o consola.</p>
             </div>
-            <div class="code-box"><pre>&lt;Button variant="signal" magnetic&gt;Signal&lt;/Button&gt;</pre></div>
+            <div class="spec-demo">
+              <div class="spec-stage" style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center">
+                <button class="ns-btn state-target" data-variant="signal" data-audaz="button" data-magnetic="true" type="button">Acción principal</button>
+                <button class="ns-btn state-target" data-audaz="button" type="button">Secundario</button>
+                <button class="ns-btn state-target" data-variant="ghost" data-audaz="button" type="button">Sutil</button>
+              </div>
+              <div class="code-box"><pre>&lt;Button variant="signal" magnetic&gt;Acción principal&lt;/Button&gt;</pre></div>
+            </div>
           </article>
 
           <!-- 10 Input -->
-          <article id="c-input" class="bento-tile">
-            <div class="tile-top"><h2 class="tile-title">10 · Input</h2><span class="kbd-tag">focus-visible</span></div>
-            <div class="preview-canvas">
-              <input class="ns-input state-target" type="text" placeholder="Ej. Metepec" aria-label="Ejemplo de input" />
+          <article id="c-input" class="spec-row">
+            <div class="spec-info">
+              <span class="motor-num">10 · Entrada</span>
+              <h2 class="spec-title">Input</h2>
+              <p class="motor-desc">Campo hundido en Ixtapita, subrayado en Quiroga, cápsula en Metepec y foco visible AA en todos los presets.</p>
             </div>
-            <div class="code-box"><pre>&lt;Input placeholder="Buscar..." /&gt;  /* .ns-input */</pre></div>
+            <div class="spec-demo">
+              <div class="spec-stage">
+                <input class="ns-input state-target" type="text" placeholder="Ej. Metepec" aria-label="Ejemplo de campo de texto" />
+              </div>
+              <div class="code-box"><pre>&lt;Input placeholder="Buscar..." /&gt;  /* .ns-input */</pre></div>
+            </div>
           </article>
 
           <!-- 11 Slider -->
-          <article id="c-slider" class="bento-tile">
-            <div class="tile-top"><h2 class="tile-title">11 · Slider</h2><span class="kbd-tag">≥44px touch</span></div>
-            <div class="preview-canvas">
-              <div class="ns-slider state-target">
-                <label for="ex-slider">Ganancia</label>
-                <input id="ex-slider" type="range" min="0" max="100" value="68" />
-              </div>
+          <article id="c-slider" class="spec-row">
+            <div class="spec-info">
+              <span class="motor-num">11 · Control continuo</span>
+              <h2 class="spec-title">Slider</h2>
+              <p class="motor-desc">Fader metálico en Altamira, perilla 3D en Ixtapita, cápsula Aqua en Manantiales y pista expresiva en Bosques.</p>
             </div>
-            <div class="code-box"><pre>&lt;Slider value={68} onChange={setVal} /&gt;  /* .ns-slider */</pre></div>
+            <div class="spec-demo">
+              <div class="spec-stage">
+                <div class="ns-slider state-target">
+                  <label for="ex-slider" style="font-size:0.82rem;font-weight:600">Ganancia de salida</label>
+                  <input id="ex-slider" type="range" min="0" max="100" value="68" />
+                </div>
+              </div>
+              <div class="code-box"><pre>&lt;Slider value={68} onChange={setVal} /&gt;  /* .ns-slider */</pre></div>
+            </div>
           </article>
 
           <!-- 12 Badge -->
-          <article id="c-badge" class="bento-tile">
-            <div class="tile-top"><h2 class="tile-title">12 · Badge</h2><span class="kbd-tag">WCAG AA</span></div>
-            <div class="preview-canvas" style="display:flex;gap:0.45rem;flex-wrap:wrap">
-              <span class="ns-badge state-target" data-tone="signal">Signal</span>
-              <span class="ns-badge state-target">Neutral</span>
-              <span class="ns-badge state-target" data-tone="error">Error</span>
+          <article id="c-badge" class="spec-row">
+            <div class="spec-info">
+              <span class="motor-num">12 · Indicador</span>
+              <h2 class="spec-title">Badge</h2>
+              <p class="motor-desc">Etiqueta de estado validada contra WCAG AA en los 30 temas.</p>
             </div>
-            <div class="code-box"><pre>&lt;Badge tone="signal"&gt;Signal&lt;/Badge&gt;</pre></div>
+            <div class="spec-demo">
+              <div class="spec-stage" style="display:flex;gap:0.5rem;flex-wrap:wrap">
+                <span class="ns-badge state-target" data-tone="signal">Signal</span>
+                <span class="ns-badge state-target">Neutral</span>
+                <span class="ns-badge state-target" data-tone="error">Error</span>
+              </div>
+              <div class="code-box"><pre>&lt;Badge tone="signal"&gt;Signal&lt;/Badge&gt;</pre></div>
+            </div>
           </article>
 
           <!-- 13 List -->
-          <article id="c-list" class="bento-tile bento-span-12">
-            <div class="tile-top"><h2 class="tile-title">13 · List</h2><span class="kbd-tag">Keyboard + Hover</span></div>
-            <div class="preview-canvas">
-              <ul class="ns-list state-target">
-                <li class="ns-list-item"><span>03 · Ixtapan</span><span class="ns-badge" data-tone="signal">Fractal</span></li>
-                <li class="ns-list-item"><span>02 · Metepec</span><span class="ns-badge">Porcelana</span></li>
-                <li class="ns-list-item"><span>04 · Toluca</span><span class="ns-badge">Bevel</span></li>
-              </ul>
+          <article id="c-list" class="spec-row">
+            <div class="spec-info">
+              <span class="motor-num">13 · Colección</span>
+              <h2 class="spec-title">List</h2>
+              <p class="motor-desc">Filas agrupadas con soporte de teclado y estilo en caja en Zitacuaro y Coatepec.</p>
             </div>
-            <div class="code-box"><pre>&lt;List items={presets} /&gt;  /* .ns-list + .ns-list-item */</pre></div>
+            <div class="spec-demo">
+              <div class="spec-stage">
+                <ul class="ns-list state-target">
+                  <li class="ns-list-item"><span>03 · Ixtapan</span><span class="ns-badge" data-tone="signal">Fractal</span></li>
+                  <li class="ns-list-item"><span>02 · Metepec</span><span class="ns-badge">Porcelana</span></li>
+                  <li class="ns-list-item"><span>04 · Toluca</span><span class="ns-badge">Bevel</span></li>
+                </ul>
+              </div>
+              <div class="code-box"><pre>&lt;List items={presets} /&gt;  /* .ns-list + .ns-list-item */</pre></div>
+            </div>
           </article>
         </div>
       </main>
     </div>
 
-    <!-- Drawer interactivo -->
     <aside
       id="demo-drawer"
       class="ns-drawer"
       role="dialog"
-      aria-label="Drawer"
+      aria-label="Panel lateral de demostración"
       data-open="false"
       style="position:fixed;top:0;right:0;bottom:0;width:min(340px,88vw);z-index:160;transform:translateX(105%);transition:transform 240ms var(--spring-snap)"
     >
       <div class="ns-window-bar">
         <div class="os-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-        <strong>Drawer Nostalgia</strong>
-        <button id="close-demo-drawer" class="mini-pill" type="button">Esc</button>
+        <strong>Panel Nostalgia</strong>
+        <button id="close-demo-drawer" class="choice-btn" type="button">Esc</button>
       </div>
-      <p style="padding:1rem;font-size:0.84rem;color:var(--muted)">Usa <code>--ui-opacity</code>, <code>--ui-radius</code> y el cromo fiel del preset activo.</p>
+      <p style="padding:1rem;font-size:0.84rem;color:var(--muted);margin:0">Usa <code>--ui-opacity</code>, <code>--ui-radius</code> y el cromo fiel del preset activo.</p>
     </aside>
     <style>#demo-drawer[data-open="true"]{transform:translateX(0)!important;}</style>
 
     <dialog id="site-demo-modal" class="ns-modal" style="padding:0;overflow:hidden" aria-labelledby="c-modal-title">
       <div class="ns-window-bar">
         <div class="os-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-        <strong id="c-modal-title">Modal Nostalgia</strong>
-        <button id="close-demo-modal" class="mini-pill" type="button">Esc</button>
+        <strong id="c-modal-title">Diálogo Nostalgia</strong>
+        <button id="close-demo-modal" class="choice-btn" type="button">Esc</button>
       </div>
-      <p style="padding:1rem;font-size:0.84rem;color:var(--muted)">Animado con Audaz CSS <code>linear()</code> y anatomía fiel al preset.</p>
+      <p style="padding:1rem;font-size:0.84rem;color:var(--muted);margin:0">Animado con Audaz CSS <code>linear()</code> y anatomía fiel al preset.</p>
     </dialog>
 
-    <aside class="hud-dock" aria-label="Controles globales en vivo">
-      <button class="mini-pill" data-open-cmd type="button" data-active-preset-name>Ixtapan</button>
-      <label>Opacidad <input id="hud-opacity" type="range" min="20" max="100" value="90" /></label>
-      <label>Radio <input id="hud-radius" type="range" min="0" max="26" value="14" /></label>
-      <span class="ns-badge" data-contrast-badge data-tone="signal">AA</span>
+    <aside class="status-dock" aria-label="Controles globales en vivo">
+      <div class="status-dock-inner">
+        <div class="status-controls">
+          <button class="choice-btn" data-open-cmd type="button" data-active-preset-name>Portales</button>
+          <label>Opacidad <input id="hud-opacity" type="range" min="20" max="100" value="94" /></label>
+          <label>Radio <input id="hud-radius" type="range" min="0" max="26" value="11" /></label>
+        </div>
+        <span class="ns-badge" data-contrast-badge data-tone="signal">AA</span>
+      </div>
     </aside>
 
     <footer class="site-footer">
