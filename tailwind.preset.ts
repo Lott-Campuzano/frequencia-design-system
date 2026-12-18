@@ -1,11 +1,14 @@
 /**
- * Nostalgia UI — Preset de Tailwind CSS.
+ * Nostalgia UI — Preset de Nostalgia Tailwind Engine (réplica interna de Tailwind CSS).
  * Conecta las variables CSS reactivas a `data-theme`, `data-font-preset`, `data-mode`,
- * `--ui-opacity`, `--ui-radius` y `--ui-radius-media`. Cero Helvetica.
+ * `--ui-opacity`, `--ui-radius` y `--ui-radius-media`. Sin dependencia externa de `tailwindcss`.
+ *
+ * Créditos y atribución obligatoria:
+ * Basado en Tailwind CSS (Tailwind Labs Inc., licencia MIT — https://github.com/tailwindlabs/tailwindcss).
  */
-import type { Config } from "tailwindcss";
+import type { NostalgiaTailwindConfig } from "./engines/tailwind/types.ts";
 
-const nostalgiaTailwindPreset: Partial<Config> = {
+const nostalgiaTailwindPreset: Partial<NostalgiaTailwindConfig> = {
   theme: {
     extend: {
       colors: {

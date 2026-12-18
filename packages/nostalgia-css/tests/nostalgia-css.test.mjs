@@ -11,6 +11,7 @@ import {
   SERIFA_KITS,
   wcagContrast,
 } from "../src/runtime/engines.js";
+import { initNostalgiaTailwind, TAILWIND_CREDITS } from "../src/tailwind/index.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -80,6 +81,32 @@ test("4. Cero React/Framer Motion en package.json y sin versión acoplada a La F
   assert.equal(pkg.dependencies, undefined);
   assert.equal(pkg.peerDependencies, undefined);
   assert.ok(!String(pkg.version).startsWith("3."));
+});
+
+test("5. Runtime JIT de Nostalgia Tailwind Engine funciona en JS puro sin React ni Helvetica", () => {
+  assert.equal(TAILWIND_CREDITS.basedOn.name, "Tailwind CSS");
+  assert.equal(TAILWIND_CREDITS.basedOn.license, "MIT");
+
+  const preflight = fs.readFileSync(path.join(ROOT, "src/tailwind/preflight.css"), "utf8");
+  assert.ok(!/helvetica/i.test(preflight), "Cero Helvetica en preflight.css");
+
+  const styleNode = { textContent: "", setAttribute: () => {}, isConnected: true };
+  const fakeDoc = {
+    head: { appendChild: () => {} },
+    getElementById: () => null,
+    createElement: () => styleNode,
+    querySelectorAll: () => [
+      { getAttribute: () => "flex items-center gap-3 rounded-ui bg-signal/15 sm:px-6" },
+    ],
+  };
+
+  const rt = initNostalgiaTailwind(fakeDoc, {}, { observe: false });
+  assert.ok(styleNode.textContent.includes(".flex { display: flex; }"));
+  assert.ok(styleNode.textContent.includes("rgb(var(--signal-rgb) / 0.15)"));
+  assert.ok(styleNode.textContent.includes("var(--ui-radius, 12px)"));
+  assert.ok(styleNode.textContent.includes("@media (min-width: 640px)"));
+  assert.ok(rt.getStats().compiledRules >= 5);
+  rt.destroy();
 });
 
 console.log(`\nResumen nostalgia-css: ${passed} pruebas aprobadas.`);

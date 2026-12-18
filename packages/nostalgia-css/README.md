@@ -1,6 +1,9 @@
 # Nostalgia CSS (`@lott-campuzano/nostalgia-css`)
 
-Réplica completa de **Nostalgia UI** construida **sin React** ni dependencias de framework: **HTML semántico**, **CSS ordenado por capas (`@layer`)**, **JavaScript vanilla ES modules** (`src/runtime/engines.js`) y el motor de animaciones **Audaz** (`src/audaz/`), que reemplaza a Framer Motion con CSS moderno + JS vanilla.
+Réplica completa de **Nostalgia UI** construida **sin React** ni dependencias de framework: **HTML semántico**, **CSS ordenado por capas (`@layer`)**, **JavaScript vanilla ES modules** (`src/runtime/engines.js`), motor de animaciones **Audaz** (`src/audaz/`) y **Nostalgia Tailwind Engine JIT** (`src/tailwind/`), todo sin depender externamente de `tailwindcss` ni `framer-motion`.
+
+> **Créditos y proyecto base — Nostalgia Tailwind Engine:**
+> El módulo [`src/tailwind/`](./src/tailwind) integra la réplica propia de **[Tailwind CSS](https://github.com/tailwindlabs/tailwindcss)** (*[tailwindcss.com](https://tailwindcss.com/)*, creado por **Tailwind Labs Inc.** bajo licencia **MIT**): incluye `preflight.css` (cero `Helvetica`), todas las escalas y tokens semánticos Nostalgia, compilador JIT en JavaScript puro y observador reactivo del DOM (`initNostalgiaTailwind` / `createTailwindRuntime`) para usar clases utilitarias directamente en HTML sin build step ni dependencias externas.
 
 > **Créditos y proyecto base — Motor Audaz:**
 > El motor **Audaz** ([`src/audaz/`](./src/audaz), también accesible vía el alias retrocompatible [`src/motion/`](./src/motion)) reemplaza a **Framer Motion** y está basado en la arquitectura, física de resortes y API declarativa de **[Framer Motion / Motion](https://github.com/motiondivision/motion)** (*[motion.dev](https://motion.dev/)*), creado por **Framer B.V. y Matt Perry** bajo licencia **MIT**.
@@ -24,6 +27,7 @@ wrench install nostalgia --stack vanilla
 - `src/styles/responsive-auto.css`: responsividad automática multi-pantalla con container queries (`@container`), escalas fluidas `clamp()`, áreas táctiles `>= 44px` y soporte `safe-area-inset`.
 - `src/components/*.css`: 13 hojas modulares (`navbar`, `player-bar`, `surface-card`, `drawer`, `modal`, `media`, `avatar`, `embed`, `button`, `input`, `slider`, `badge`, `list`).
 - `src/runtime/engines.js`: controlador vanilla para los 30 presets, **Fractal** (24 tipos de cristal), **Bokeh** (7 modos + bajo consumo), **Pigmento** (contraste WCAG AA + APCA + modo seguridad) y **Serifa** (3 kits de 3 fuentes + 30 presets de tipografía cruzada vía `data-font-preset`).
+- `src/tailwind/`: **Nostalgia Tailwind Engine** en JavaScript puro (`theme.js`, `compiler.js`, `preflight.css`, `index.js` con `initNostalgiaTailwind` / `createTailwindRuntime` + `MutationObserver` y `TAILWIND_CREDITS`).
 - `src/audaz/`: motor de animaciones **Audaz** en CSS + JS vanilla (con re-exportaciones retrocompatibles en `src/motion/`):
   - `spring.js`: oscilador armónico amortiguado (`solveSpring`), compilador a CSS `linear(...)` (`springToCssLinear`), runner rAF interrumpible (`createSpringRunner`), presets (`TACTILE_SPRING`, `SOFT_SPRING`, `HERO_SPRING`, `MAGNETIC_SPRING`, `SNAPPY_SPRING`, `BOUNCY_SPRING`, `AWWWARDS_EASE`) y valores reactivos (`audazValue`/`motionValue`, `springValue`, `transformValue`, `velocityValue`, `motionTemplate`).
   - `motion-blur.js`: **Motion Blur direccional impulsado por Bokeh (modo `movimiento`)** (`computeBokehMotionBlur`, `createBokehMotionBlur`) con filtro SVG anisotrópico `feGaussianBlur stdDeviation="bx by"` sensible al vector de velocidad `(vx, vy)`, tope `lowPower` de Bokeh y degradación a `0px` en `prefers-reduced-motion`.
@@ -32,7 +36,7 @@ wrench install nostalgia --stack vanilla
   - `choreography.js`: coreografía Awwwards/Nostalgia (`createStaggerReveal`, `attachMagneticPull`, `attachSpatialArtworkStage`, `mountAmbientRadioStage`, `mountPrecisionCursor`, `enhanceTactileSwitch`, `initAudaz` / `initNostalgiaMotion`).
   - `audaz.css`: capa `@layer motion` con resortes `linear(...)` precompilados (`--audaz-spring-*` + alias `--motion-spring-*`), `@starting-style` para `<dialog class="ns-modal">` y `.ns-drawer`, Scroll-Driven Animations (`animation-timeline: view() / scroll()`) y estilos de gestos/coreografía.
   - `index.js`: exportaciones unificadas, `AUDAZ_CREDITS` y fábrica `audaz(el, config)` (con alias `motion`).
-- `docs/index.html`: demostración interactiva autocontenida en HTML/CSS/JS puro (30 presets, motores y laboratorio Audaz).
+- `docs/index.html`: demostración interactiva autocontenida en HTML/CSS/JS puro (30 presets, motores, laboratorio Audaz y laboratorio Nostalgia Tailwind JIT).
 
 ---
 
@@ -106,4 +110,4 @@ npm test
 
 ## Licencia
 
-MIT — Lott-Campuzano. Motor Audaz basado en Framer Motion / Motion (Framer B.V., licencia MIT).
+MIT — Lott-Campuzano. Incluye implementaciones propias con atribución explícita a **Tailwind CSS** (Tailwind Labs Inc., licencia MIT) y **Framer Motion / Motion** (Framer B.V., licencia MIT).

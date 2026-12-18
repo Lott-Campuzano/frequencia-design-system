@@ -17,12 +17,25 @@
     {
       "id": "tailwindcss",
       "name": "Tailwind CSS",
-      "category": "framework-ui",
+      "author": "Tailwind Labs Inc.",
+      "category": "utility-css-engine",
       "repository": "https://github.com/tailwindlabs/tailwindcss",
       "docs": "https://tailwindcss.com/docs",
       "license": "MIT",
-      "usage": "Arquitectura de tokens en capas (@layer), variables RGB componibles con opacidad (--surface-rgb / --ui-opacity) y preset reutilizable.",
-      "integratedInto": ["tailwind.preset.ts", "src/tokens/base.css", "docs/components/matrix-bs-tw-ng.md"]
+      "usage": "Proyecto base replicado íntegramente dentro de Nostalgia UI (Nostalgia Tailwind Engine) para eliminar la dependencia externa de `tailwindcss`: incluye Preflight, escalas completas de colores/espaciado/tipografía/layout/grid/efectos/transformaciones más tokens semánticos Nostalgia, compilador JIT de utilidades, variantes responsivas/estado/container/dark, valores arbitrarios, `@apply`, directivas `@tailwind`/`@nostalgia`, plugin de PostCSS 8, CLI `nostalgia-tw` y runtime JIT de navegador en `nostalgia-css`.",
+      "integratedInto": [
+        "engines/tailwind/index.ts",
+        "engines/tailwind/theme.ts",
+        "engines/tailwind/compiler.ts",
+        "engines/tailwind/preflight.css",
+        "engines/tailwind/scanner.ts",
+        "engines/tailwind/postcss-plugin.mjs",
+        "engines/tailwind/cli.ts",
+        "packages/nostalgia-css/src/tailwind/index.js",
+        "tailwind.preset.ts",
+        "src/tokens/base.css",
+        "docs/components/matrix-bs-tw-ng.md"
+      ]
     },
     {
       "id": "angular-material",

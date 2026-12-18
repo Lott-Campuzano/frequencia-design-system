@@ -175,6 +175,30 @@
           </div>
         </div>
       </section>
+      <section id="tailwind-lab" class="ns-card" data-audaz="fade-up">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="text-lg font-bold tracking-tight text-paper">Nostalgia Tailwind Engine (JIT integrado)</h2>
+          <span id="tailwind-status" class="ns-badge" data-tone="signal">Nostalgia Tailwind JIT</span>
+        </div>
+        <p class="mt-2 text-sm text-muted">
+          Utilidades estilo Tailwind compiladas al vuelo sin instalar <code>tailwindcss</code> ni depender de CDNs externos.
+          <em>Créditos: basado en Tailwind CSS (Tailwind Labs Inc., licencia MIT).</em>
+        </p>
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="rounded-ui border border-line bg-surface-2/80 p-3 flex flex-col gap-1">
+            <span class="text-xs font-mono uppercase tracking-wider text-signal">Escala + Semántica</span>
+            <span class="text-sm font-semibold text-paper"><code>bg-surface-2/80 rounded-ui</code></span>
+          </div>
+          <div class="rounded-ui border border-signal/40 bg-signal/10 p-3 flex flex-col gap-1">
+            <span class="text-xs font-mono uppercase tracking-wider text-signal">Opacidad dinámica</span>
+            <span class="text-sm font-semibold text-paper"><code>bg-signal/10 border-signal/40</code></span>
+          </div>
+          <div id="tw-live-demo" class="rounded-ui border border-line bg-surface p-3 flex items-center justify-between gap-2">
+            <span class="text-sm font-medium text-paper">JIT reactivo</span>
+            <button id="toggle-tw-accent" class="ns-btn" data-audaz="button" type="button">Alternar clase</button>
+          </div>
+        </div>
+      </section>
     </main>
 
     <dialog id="audaz-dialog" class="ns-modal" aria-labelledby="dialog-title">
@@ -204,6 +228,23 @@
         setAudazConfig,
         TACTILE_SPRING,
       } from "../src/audaz/index.js";
+      import { initNostalgiaTailwind } from "../src/tailwind/index.js";
+
+      const twHandle = initNostalgiaTailwind(document);
+      const twStatus = document.getElementById("tailwind-status");
+      const updateTwStatus = () => {
+        if (!twStatus) return;
+        const stats = twHandle.getStats();
+        twStatus.textContent = `${stats.engine} (${stats.compiledRules} reglas JIT)`;
+      };
+      updateTwStatus();
+
+      const twLiveDemo = document.getElementById("tw-live-demo");
+      document.getElementById("toggle-tw-accent")?.addEventListener("click", () => {
+        twLiveDemo?.classList.toggle("ring-2");
+        twLiveDemo?.classList.toggle("ring-signal");
+        setTimeout(updateTwStatus, 0);
+      });
 
       const rt = createNostalgiaRuntime();
       const audazHandle = initAudaz(document);

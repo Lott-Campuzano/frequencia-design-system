@@ -11,7 +11,7 @@ Este documento acompaña al registro estructurado [`forks/manifest.json`](../for
 | Proyecto | Licencia | Documentación revisada | Qué adopta Nostalgia UI |
 |---|---|---|---|
 | **Bootstrap** | MIT | `getbootstrap.com/docs` | Anatomía consistente de `Navbar`, `Drawer` (Offcanvas), `Modal`, `Card`, `Input`, `Badge` y `List`; estados visuales coherentes en CSS sin framework. |
-| **Tailwind CSS** | MIT | `tailwindcss.com/docs` | Cascada ordenada con `@layer`, tokens RGB desacoplados (`rgb(var(--surface-rgb) / var(--ui-opacity))`) y `tailwind.preset.ts`. |
+| **Tailwind CSS** *(Tailwind Labs Inc.)* | MIT | `tailwindcss.com/docs` · `github.com/tailwindlabs/tailwindcss` | **Replicado internamente dentro de Nostalgia UI** como **Nostalgia Tailwind Engine** (`engines/tailwind/` + `packages/nostalgia-css/src/tailwind/`): Preflight, escalas de diseño, tokens RGB componibles (`rgb(var(--surface-rgb) / <alpha-value>)`), compilador JIT, variantes, valores arbitrarios, `@apply`, directivas `@tailwind`/`@nostalgia`, plugin de PostCSS 8, CLI `nostalgia-tw` y runtime JIT de navegador, eliminando cualquier dependencia externa de `tailwindcss`. |
 | **Angular Material / CDK** | MIT | `material.angular.io` | Contratos estrictos de accesibilidad (`role="dialog"`, `aria-modal`, `Escape`, foco visible, `aria-busy`, `aria-invalid`) replicados en `react-nostalgia` y `nostalgia-css`. |
 
 ---
@@ -46,4 +46,12 @@ Este documento acompaña al registro estructurado [`forks/manifest.json`](../for
 
 | Proyecto | Licencia | Documentación revisada | Aporte técnico a `engines/audaz/` |
 |---|---|---|---|
-| **Framer Motion (Motion)** *(Framer B.V. / Matt Perry)* | MIT | `motion.dev` · `github.com/motiondivision/motion` | Base arquitectónica y de diseño de API para **Audaz** (reemplazo propio sin dependencias externas): física de oscilador armónico amortiguado compilada a CSS `linear(...)`, valores reactivos (`motionValue`/`springValue`/`transformValue`/`velocityValue`/`motionTemplate`), `animate()`, `stagger()`, `sequence()`, gestos (`whileHover`/`whileTap`/`whileFocus`/`whileInView`), arrastre elástico (`drag`), FLIP (`layout`/`layoutId`/`AudazGroup`) y presencia (`AudazPresence`/`AnimatePresence` + `@starting-style`) tanto en `packages/react-nostalgia` como en `packages/nostalgia-css`. |
+| **Framer Motion (Motion)** *(Framer B.V. / Matt Perry)* | MIT | `motion.dev` · `github.com/motiondivision/motion` | Base arquitectónica y de diseño de API para **Audaz** (reemplazo propio sin dependencias externas): física de oscilador armónico amortiguado compilada a CSS `linear(...)`, **Motion Blur direccional acoplado a Bokeh `movimiento`**, valores reactivos (`motionValue`/`springValue`/`transformValue`/`velocityValue`/`motionTemplate`), `animate()`, `stagger()`, `sequence()`, gestos (`whileHover`/`whileTap`/`whileFocus`/`whileInView`), arrastre elástico (`drag`), FLIP (`layout`/`layoutId`/`AudazGroup`) y presencia (`AudazPresence`/`AnimatePresence` + `@starting-style`) tanto en `packages/react-nostalgia` como en `packages/nostalgia-css`. |
+
+---
+
+## 5. Motor de Utilidades CSS Integrado (Base de **Nostalgia Tailwind Engine**)
+
+| Proyecto | Licencia | Documentación revisada | Aporte técnico a `engines/tailwind/` y `packages/nostalgia-css/src/tailwind/` |
+|---|---|---|---|
+| **Tailwind CSS** *(Tailwind Labs Inc.)* | MIT | `tailwindcss.com/docs` · `github.com/tailwindlabs/tailwindcss` | Base arquitectónica y de gramática de utilidades replicada internamente en **Nostalgia Tailwind Engine** sin dependencias externas: Preflight (`preflight.css` sin `Helvetica`), 22 paletas + tokens semánticos RGB de Nostalgia UI (`<alpha-value>`), escalas de espaciado/tipografía/layout/grid/bordes/sombras/filtros/gradientes/transformaciones componibles, variantes responsivas (`sm..2xl`), de estado (`hover`, `focus-visible`, `disabled`, `group-*`, `peer-*`), `dark:`, `@container`, valores arbitrarios `[...]`, modificadores de opacidad `/NN`, expansión de `@apply`, directivas `@tailwind`/`@nostalgia`, hoisting de `@layer`, plugin PostCSS 8 (`postcss-plugin.mjs`), CLI `nostalgia-tw` y runtime JIT reactivo de navegador (`MutationObserver`). |
