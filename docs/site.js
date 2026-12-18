@@ -36,15 +36,18 @@ const FEATURED_IDS = [
   "nintendo-wii",
   "xbox-original",
   "windows-95",
+  "windows-xp",
+  "windows-aero",
   "macos-x-aqua",
+  "mac-system-1",
   "beos",
-  "webos",
+  "iphone-os-1",
   "nothing-os",
-  "ios-27",
+  "opencode-tui",
   "teletext-crt",
   "fl-studio",
-  "opencode-tui",
-  "framer",
+  "android-lollipop",
+  "spotify",
   "editorial-clasico",
 ];
 
@@ -252,7 +255,7 @@ function mountEraDeck() {
       <span class="era-swatch" style="background:${pal.ink};border-color:${pal.lineStrong}">
         <i style="background:${pal.signal}"></i>
       </span>
-      <span>${p.label.replace(/\s*\([^)]*\)$/, "")}</span>
+      <span>${p.label}</span>
     `;
     btn.addEventListener("click", () => selectPreset(p.id));
     host.appendChild(btn);
@@ -277,7 +280,7 @@ function mountCmdPalette() {
     cmdDialog.innerHTML = `
       <div class="cmd-head">
         <span class="kbd-tag">⌘K</span>
-        <input id="cmd-search" type="search" placeholder="Busca entre los 30 presets (Wii, GameCube, Win95, BeOS, CRT, Nothing)..." />
+        <input id="cmd-search" type="search" placeholder="Busca entre los 30 presets (Ixtapan, Metepec, Ixtapita, Manantiales, Acapulco)..." />
         <button id="cmd-close" class="icon-pill" type="button">Esc</button>
       </div>
       <div id="cmd-cats" class="pill-scroll" style="padding: 0.65rem 1rem 0;"></div>
@@ -307,7 +310,7 @@ function mountCmdPalette() {
     gridHost.innerHTML = "";
     for (const p of FULL_PRESETS) {
       if (activeCat !== "all" && p.category !== activeCat) continue;
-      if (q && !`${p.id} ${p.label} ${p.alias} ${p.replacedLegacy || ""}`.toLowerCase().includes(q)) continue;
+      if (q && !`${p.id} ${p.label} ${p.alias} ${p.inspiration || ""} ${p.chrome}`.toLowerCase().includes(q)) continue;
       const pal = p.showcaseMode === "dark" ? p.dark : p.light;
       const btn = document.createElement("button");
       btn.type = "button";
@@ -319,8 +322,8 @@ function mountCmdPalette() {
           <i style="background:${pal.signal}"></i>
         </span>
         <span style="min-width:0">
-          <strong style="display:block;font-size:0.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${String(p.order).padStart(2, "0")} · ${p.label}</strong>
-          <small style="color:var(--muted);font-size:0.7rem">${p.replacedLegacy ? `Reemplaza ${p.replacedLegacy}` : p.typography.fonts[0]}</small>
+          <strong style="display:block;font-size:0.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${String(p.order).padStart(2, "0")} · ${p.label}</strong>
+          <small style="color:var(--muted);font-size:0.7rem">${p.chrome} · ${p.typography.fonts[0]}</small>
         </span>
       `;
       btn.addEventListener("click", () => {
@@ -847,7 +850,7 @@ function bindComponentsAndDocs() {
       const clean = q.trim().toLowerCase();
       grid.innerHTML = "";
       for (const p of FULL_PRESETS) {
-        if (clean && !`${p.id} ${p.label} ${p.alias} ${p.replacedLegacy || ""}`.toLowerCase().includes(clean)) continue;
+        if (clean && !`${p.id} ${p.label} ${p.alias} ${p.inspiration || ""} ${p.chrome}`.toLowerCase().includes(clean)) continue;
         const pal = p.showcaseMode === "dark" ? p.dark : p.light;
         const card = document.createElement("button");
         card.type = "button";
@@ -860,8 +863,8 @@ function bindComponentsAndDocs() {
             <span style="font-family:var(--font-mono);font-size:0.7rem;color:${pal.muted}">#${String(p.order).padStart(2, "0")} · ${p.showcaseMode}</span>
             <span style="width:14px;height:14px;border-radius:999px;background:${pal.signal};display:inline-block"></span>
           </div>
-          <strong style="font-size:0.86rem;line-height:1.2">${p.label}</strong>
-          <small style="font-size:0.72rem;color:${pal.muted}">${p.replacedLegacy ? `↺ ${p.replacedLegacy}` : p.typography.fonts[0]}</small>
+          <strong style="font-size:0.9rem;line-height:1.2">${p.label}</strong>
+          <small style="font-size:0.72rem;color:${pal.muted}">${p.chrome} · ${p.typography.fonts[0]}</small>
         `;
         card.addEventListener("click", () => selectPreset(p.id));
         grid.appendChild(card);

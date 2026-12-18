@@ -5,7 +5,7 @@
    Sin tipografías heredadas prohibidas.
    ============================================================================ */
 
-@layer reset, tokens, themes, components, motion, utilities, overrides;
+@layer reset, tokens, components, motion, utilities, overrides, themes;
 
 @import "./responsive-auto.css";
 @import "../components/navbar.css";
@@ -21,6 +21,8 @@
 @import "../components/slider.css";
 @import "../components/badge.css";
 @import "../components/list.css";
+@import "../themes/presets-01-15.css";
+@import "../themes/presets-16-30.css";
 @import "./fractal.css";
 @import "./bokeh.css";
 @import "../audaz/audaz.css";

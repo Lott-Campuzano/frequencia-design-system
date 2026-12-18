@@ -5,8 +5,6 @@
    ============================================================================ */
 
 @import "./assets/nostalgia/styles/layers.css";
-@import "./assets/nostalgia/themes/presets-01-15.css";
-@import "./assets/nostalgia/themes/presets-16-30.css";
 
 @layer overrides {
   :root {

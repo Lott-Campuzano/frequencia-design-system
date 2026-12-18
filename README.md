@@ -63,7 +63,7 @@ Nostalgia UI declara explícitamente todos los proyectos abiertos en los que se 
 | **Radix Colors** | WorkOS / Radix UI | MIT | Escala funcional de 12 pasos Claro/Oscuro en **Pigmento** | https://github.com/radix-ui/colors |
 | **OKLCH Color Picker** | Evil Martians | MIT | Recorte a gamut sRGB en espacio OKLab/OKLCH en **Pigmento** | https://github.com/evilmartians/oklch-picker |
 | **Realtime Colors** | Juxtopposed | MIT | Flujo de previsualización visual instantánea en el sitio y playground | https://github.com/juxtopposed/realtimecolors |
-| **Catppuccin Palette** | Catppuccin | MIT | Paleta Latte/Mocha en preset #15 `GNOME / Catppuccin (Zitacuaro)` | https://github.com/catppuccin/palette |
+| **Catppuccin Palette** | Catppuccin | MIT | Paleta Latte/Mocha en preset #15 `Zitacuaro` *(inspiración GNOME / Catppuccin)* | https://github.com/catppuccin/palette |
 | **Fontjoy** | Jack Qiao | MIT | Heurísticas de contraste tipográfico en kits de 3 fuentes de **Serifa** | https://github.com/Jack000/fontjoy |
 | **Typescale & Typewolf** | Referencias editoriales | Web | Escalas fluidas `clamp()` y curación libre de `Helvetica` en **Serifa** | https://typescale.com/ · https://www.typewolf.com/ |
 | **The Component Gallery** | Iain Bean | MIT | Taxonomía estándar de nombres y variantes de los 13 componentes | https://github.com/inbn/component-gallery |

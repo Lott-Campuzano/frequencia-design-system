@@ -25,7 +25,7 @@
           <a class="site-link" href="./index.html#creditos">Créditos</a>
         </nav>
         <div class="header-actions">
-          <button class="icon-pill" data-open-cmd type="button"><span data-active-preset-name>Nintendo GameCube</span><span class="kbd-tag">⌘K</span></button>
+          <button class="icon-pill" data-open-cmd type="button"><span data-active-preset-name>Ixtapan</span><span class="kbd-tag">⌘K</span></button>
           <button class="icon-pill" data-random-preset type="button" title="Aleatorio">🎲</button>
           <button class="icon-pill" data-bind-mode type="button">🌙 Oscuro</button>
           <button class="icon-pill" data-toggle-sound aria-pressed="false" type="button">🔇 Audio</button>
@@ -70,6 +70,9 @@
             <button class="mini-pill" type="button" data-state-switch="empty" aria-pressed="false">empty</button>
           </div>
         </div>
+
+        <!-- Selector táctil de eras para ver la anatomía fiel de los 13 componentes en 1 clic -->
+        <div id="era-deck" class="era-deck" role="group" aria-label="Cambiar preset para ver anatomía fiel"></div>
 
         <div id="components-showcase" class="bento-grid" data-preview-state="default">
           <!-- 01 Navbar -->
@@ -120,16 +123,23 @@
             </div>
           </article>
 
-          <!-- 03 SurfaceCard -->
+          <!-- 03 SurfaceCard (con barra de ventana fiel a cada preset) -->
           <article id="c-card" class="bento-tile">
-            <div class="tile-top"><h2 class="tile-title">03 · SurfaceCard</h2><span class="kbd-tag">Fractal</span></div>
+            <div class="tile-top"><h2 class="tile-title">03 · SurfaceCard</h2><span class="kbd-tag">Anatomía OS</span></div>
             <div class="preview-canvas">
-              <div class="ns-card state-target" style="padding:0.9rem">
-                <strong>Superficie reactiva</strong>
-                <div style="font-size:0.8rem;color:var(--muted);margin-top:0.2rem">Opacidad, radio y cromo del preset.</div>
+              <div class="ns-card state-target">
+                <div class="ns-window-bar">
+                  <div class="os-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <span data-active-preset-name>Ixtapan</span>
+                  <span class="ns-badge" data-tone="signal">UI</span>
+                </div>
+                <div class="ns-card-body">
+                  <strong>Superficie reactiva</strong>
+                  <div style="font-size:0.8rem;color:var(--muted);margin-top:0.2rem">Bisel, barra, opacidad y radio fieles al preset.</div>
+                </div>
               </div>
             </div>
-            <div class="code-box"><pre>&lt;SurfaceCard elevated /&gt;  /* .ns-card */</pre></div>
+            <div class="code-box"><pre>&lt;SurfaceCard header="Ventana" elevated /&gt;  /* .ns-card + .ns-window-bar */</pre></div>
           </article>
 
           <!-- 04 Drawer -->
@@ -197,7 +207,7 @@
           <article id="c-input" class="bento-tile">
             <div class="tile-top"><h2 class="tile-title">10 · Input</h2><span class="kbd-tag">focus-visible</span></div>
             <div class="preview-canvas">
-              <input class="ns-input state-target" type="text" placeholder="Ej. Nintendo Wii (Metepec)" aria-label="Ejemplo de input" />
+              <input class="ns-input state-target" type="text" placeholder="Ej. Metepec" aria-label="Ejemplo de input" />
             </div>
             <div class="code-box"><pre>&lt;Input placeholder="Buscar..." /&gt;  /* .ns-input */</pre></div>
           </article>
@@ -230,9 +240,9 @@
             <div class="tile-top"><h2 class="tile-title">13 · List</h2><span class="kbd-tag">Keyboard + Hover</span></div>
             <div class="preview-canvas">
               <ul class="ns-list state-target">
-                <li class="ns-list-item"><span>01 · Nintendo GameCube (Ixtapan)</span><span class="ns-badge" data-tone="signal">Fractal</span></li>
-                <li class="ns-list-item"><span>02 · Nintendo Wii (Metepec)</span><span class="ns-badge">Aero</span></li>
-                <li class="ns-list-item"><span>03 · Xbox Original (Toluca)</span><span class="ns-badge">Bevel</span></li>
+                <li class="ns-list-item"><span>03 · Ixtapan</span><span class="ns-badge" data-tone="signal">Fractal</span></li>
+                <li class="ns-list-item"><span>02 · Metepec</span><span class="ns-badge">Porcelana</span></li>
+                <li class="ns-list-item"><span>04 · Toluca</span><span class="ns-badge">Bevel</span></li>
               </ul>
             </div>
             <div class="code-box"><pre>&lt;List items={presets} /&gt;  /* .ns-list + .ns-list-item */</pre></div>
@@ -248,26 +258,28 @@
       role="dialog"
       aria-label="Drawer"
       data-open="false"
-      style="position:fixed;top:0;right:0;bottom:0;width:min(340px,88vw);z-index:160;padding:1.25rem;transform:translateX(105%);transition:transform 240ms var(--spring-snap)"
+      style="position:fixed;top:0;right:0;bottom:0;width:min(340px,88vw);z-index:160;transform:translateX(105%);transition:transform 240ms var(--spring-snap)"
     >
-      <div style="display:flex;justify-content:space-between;align-items:center">
+      <div class="ns-window-bar">
+        <div class="os-dots" aria-hidden="true"><span></span><span></span><span></span></div>
         <strong>Drawer Nostalgia</strong>
         <button id="close-demo-drawer" class="mini-pill" type="button">Esc</button>
       </div>
-      <p style="margin-top:0.75rem;font-size:0.84rem;color:var(--muted)">Usa <code>--ui-opacity</code> y <code>--ui-radius</code> en tiempo real.</p>
+      <p style="padding:1rem;font-size:0.84rem;color:var(--muted)">Usa <code>--ui-opacity</code>, <code>--ui-radius</code> y el cromo fiel del preset activo.</p>
     </aside>
     <style>#demo-drawer[data-open="true"]{transform:translateX(0)!important;}</style>
 
-    <dialog id="site-demo-modal" class="ns-modal" aria-labelledby="c-modal-title">
-      <div style="display:flex;justify-content:space-between;align-items:center">
+    <dialog id="site-demo-modal" class="ns-modal" style="padding:0;overflow:hidden" aria-labelledby="c-modal-title">
+      <div class="ns-window-bar">
+        <div class="os-dots" aria-hidden="true"><span></span><span></span><span></span></div>
         <strong id="c-modal-title">Modal Nostalgia</strong>
         <button id="close-demo-modal" class="mini-pill" type="button">Esc</button>
       </div>
-      <p style="margin-top:0.65rem;font-size:0.84rem;color:var(--muted)">Animado con Audaz CSS <code>linear()</code>.</p>
+      <p style="padding:1rem;font-size:0.84rem;color:var(--muted)">Animado con Audaz CSS <code>linear()</code> y anatomía fiel al preset.</p>
     </dialog>
 
     <aside class="hud-dock" aria-label="Controles globales en vivo">
-      <button class="mini-pill" data-open-cmd type="button" data-active-preset-name>Nintendo GameCube</button>
+      <button class="mini-pill" data-open-cmd type="button" data-active-preset-name>Ixtapan</button>
       <label>Opacidad <input id="hud-opacity" type="range" min="20" max="100" value="90" /></label>
       <label>Radio <input id="hud-radius" type="range" min="0" max="26" value="14" /></label>
       <span class="ns-badge" data-contrast-badge data-tone="signal">AA</span>
