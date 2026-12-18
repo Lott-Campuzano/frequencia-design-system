@@ -58,4 +58,4 @@ Nostalgia UI es un proyecto **Open Source (MIT)** construido sobre el trabajo ge
 ## 3. Ecosistema de La Freqüencia
 
 - **Estación principal:** [`Lott-Campuzano/frequencia`](https://github.com/Lott-Campuzano/frequencia)
-- **Programa de Pruebas y Seguridad (ISO 25010/27001 + 0 CVE):** [`Lott-Campuzano/frequencia-security-qa`](https://github.com/Lott-Campuzano/frequencia-security-qa)
+- **Behemoth — Programa Unificado de Pruebas E2E, WCAG/APCA y Seguridad (ISO 25010/27001 + 0 CVE):** [`Lott-Campuzano/behemoth`](https://github.com/Lott-Campuzano/behemoth)

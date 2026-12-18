@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="es-MX" data-theme="editorial-clasico" data-font-preset="theme-default" data-mode="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Componentes (13 × 8 Estados) — Nostalgia UI</title>
+    <meta
+      name="description"
+      content="Galería interactiva de los 13 componentes canónicos de Nostalgia UI con los 8 estados obligatorios, controles globales y código React + Vanilla."
+    />
+    <script>
+      (() => {
+        try {
+          const raw = localStorage.getItem("nostalgia_css_state");
+          if (!raw) return;
+          const s = JSON.parse(raw);
+          const r = document.documentElement;
+          if (s.theme) r.dataset.theme = s.theme;
+          if (s.fontPreset) r.dataset.fontPreset = s.fontPreset;
+          if (s.mode === "dark" || s.mode === "light") r.dataset.mode = s.mode;
+          if (typeof s.opacity === "number") r.style.setProperty("--ui-opacity", s.opacity.toFixed(2));
+          if (typeof s.radiusPx === "number") r.style.setProperty("--ui-radius", `${s.radiusPx}px`);
+          if (typeof s.mediaRadiusPx === "number") r.style.setProperty("--ui-radius-media", `${s.mediaRadiusPx}px`);
+        } catch {}
+      })();
+    </script>
+    <link rel="stylesheet" href="./site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#galeria-componentes">Saltar a la galería de componentes</a>
+    <div class="ns-scroll-progress" data-audaz-scroll="progress" aria-hidden="true"></div>
+    <div class="ns-bokeh-layer" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="site-wrap site-nav-row">
+        <a class="site-brand" href="./index.html">
+          <span class="site-brand-mark" aria-hidden="true">NU</span>
+          <span>Nostalgia UI</span>
+        </a>
+        <nav class="site-links" aria-label="Navegación principal">
+          <a class="site-link" href="./index.html">Inicio</a>
+          <a class="site-link" href="./components.html" aria-current="page">Componentes (13)</a>
+          <a class="site-link" href="./docs.html">Documentación</a>
+          <a class="site-link" href="./index.html#creditos">Créditos y Proyectos Base</a>
+          <a class="site-link" href="https://github.com/Lott-Campuzano/nostalgia-ui" target="_blank" rel="noreferrer noopener">GitHub</a>
+        </nav>
+        <button class="ns-btn" data-bind-mode data-audaz="button" type="button">Modo: Claro</button>
+      </div>
+
+      <div class="live-toolbar">
+        <div class="site-wrap live-toolbar-inner">
+          <div class="live-toolbar-group">
+            <label for="comp-preset"><strong>Preset (30):</strong></label>
+            <select id="comp-preset" class="live-select" data-bind-preset aria-label="Seleccionar preset"></select>
+            <label for="comp-font"><strong>Serifa:</strong></label>
+            <select id="comp-font" class="live-select" data-bind-font aria-label="Tipografía cruzada"></select>
+            <button class="copy-btn" data-reset-font type="button">Reset fuente</button>
+          </div>
+          <span id="global-contrast-badge" class="ns-badge" data-tone="signal">WCAG AA · APCA</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="galeria-componentes" class="site-wrap" style="padding-block: 2.25rem 3.5rem;">
+      <span class="section-kicker">Paridad React &amp; Vanilla</span>
+      <h1 class="section-heading">13 Componentes Canónicos × 8 Estados Obligatorios</h1>
+      <p class="section-sub">
+        Cada componente comparte exactamente la misma anatomía (inspirada en <a href="https://github.com/twbs/bootstrap" target="_blank" rel="noreferrer noopener">Bootstrap</a>,
+        <a href="https://github.com/angular/components" target="_blank" rel="noreferrer noopener">Angular Material/CDK</a> y
+        <a href="https://github.com/inbn/component-gallery" target="_blank" rel="noreferrer noopener">The Component Gallery</a>),
+        reacciona a <code>[data-theme]</code>, <code>--ui-opacity</code>, <code>--ui-radius</code> y <code>--ui-radius-media</code>,
+        y está disponible en <code>packages/react-nostalgia</code> (React + Audaz) y <code>packages/nostalgia-css</code> (HTML/CSS/JS sin React).
+      </p>
+
+      <!-- Selector interactivo de 8 estados + sliders globales -->
+      <section class="ns-card" style="margin-top: 1.5rem;">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <strong>Simulador de los 8 estados obligatorios</strong>
+          <span id="active-state-label" class="ns-badge" data-tone="signal">Estado activo: default</span>
+        </div>
+        <div class="preset-chips" role="group" aria-label="Selector de estado visual">
+          <button class="preset-chip" type="button" data-state-switch="default" aria-pressed="true">default</button>
+          <button class="preset-chip" type="button" data-state-switch="hover" aria-pressed="false">hover</button>
+          <button class="preset-chip" type="button" data-state-switch="active" aria-pressed="false">active</button>
+          <button class="preset-chip" type="button" data-state-switch="focus-visible" aria-pressed="false">focus-visible</button>
+          <button class="preset-chip" type="button" data-state-switch="disabled" aria-pressed="false">disabled</button>
+          <button class="preset-chip" type="button" data-state-switch="loading" aria-pressed="false">loading</button>
+          <button class="preset-chip" type="button" data-state-switch="error" aria-pressed="false">error</button>
+          <button class="preset-chip" type="button" data-state-switch="empty" aria-pressed="false">empty</button>
+        </div>
+
+        <div class="components-grid" style="margin-top: 1rem;">
+          <div class="ns-slider">
+            <label for="opacity-range"><code>--ui-opacity</code>: <strong id="opacity-val">94%</strong></label>
+            <input id="opacity-range" type="range" min="15" max="100" value="94" />
+          </div>
+          <div class="ns-slider">
+            <label for="radius-range"><code>--ui-radius</code>: <strong id="radius-val">12px</strong></label>
+            <input id="radius-range" type="range" min="0" max="28" value="12" />
+          </div>
+          <div class="ns-slider">
+            <label for="media-radius-range"><code>--ui-radius-media</code>: <strong id="media-radius-val">10px</strong></label>
+            <input id="media-radius-range" type="range" min="0" max="28" value="10" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Grid de los 13 componentes -->
+      <section id="components-showcase" class="components-grid" data-preview-state="default">
+        <!-- 1. Navbar -->
+        <article class="ns-card">
+          <span class="ns-badge">01 · Navbar</span>
+          <h2 style="margin-top: 0.45rem; font-size: 1.2rem;">Navbar</h2>
+          <div class="ns-navbar state-target" style="position: static; margin-top: 0.75rem; border-radius: var(--ui-radius); padding: 0.55rem 0.85rem;">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <strong>Estación</strong>
+              <div class="flex gap-2"><span class="ns-badge" data-tone="signal">En vivo</span><span class="ns-badge">Archivo</span></div>
+            </div>
+          </div>
+          <div class="code-box" data-code-group>
+            <div class="code-box-head">
+              <div class="flex gap-2">
+                <button class="copy-btn" type="button" data-code-tab="react" aria-selected="true">React</button>
+                <button class="copy-btn" type="button" data-code-tab="vanilla" aria-selected="false">Vanilla</button>
+              </div>
+              <button class="copy-btn" type="button" data-copy-text="<Navbar brand='Nostalgia UI' links={[{ label: 'Docs', href: '/docs' }]} />">Copiar</button>
+            </div>
+            <pre data-code-pane="react">&lt;Navbar brand="Nostalgia UI" links={[{ label: "Docs", href: "/docs" }]} /&gt;</pre>
+            <pre data-code-pane="vanilla" hidden>&lt;header class="ns-navbar"&gt;...&lt;/header&gt;</pre>
+          </div>
+        </article>
+
+        <!-- 2. PlayerBar -->
+        <article class="ns-card">
+          <span class="ns-badge">02 · PlayerBar</span>
+          <h2 style="margin-top: 0.45rem; font-size: 1.2rem;">PlayerBar</h2>
+          <div class="ns-player state-target" style="margin-top: 0.75rem; padding: 0.9rem;">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <strong>FQ 140.1 · En directo</strong>
+                <div style="font-size: 0.8rem; color: var(--muted);">Bloque Nocturno · 128 kbps OPUS</div>
+              </div>
+              <button class="ns-btn" data-variant="signal" data-audaz="button" type="button">Play</button>
+            </div>
+          </div>
+          <div class="code-box">
+            <div class="code-box-head"><span>React &amp; Vanilla</span></div>
+            <pre>&lt;PlayerBar title="FQ 140.1" playing /&gt;  /* .ns-player */</pre>
+          </div>
+        </article>
+
+        <!-- 3. SurfaceCard -->
+        <article class="ns-card">
+          <span class="ns-badge">03 · SurfaceCard</span>
+          <h2 style="margin-top: 0.45rem; font-size: 1.2rem;">SurfaceCard</h2>
+          <div class="ns-card state-target" style="margin-top: 0.75rem; padding: 0.9rem;">
+            <strong>Superficie reactiva</strong>
+            <p style="font-size: 0.85rem; color: var(--muted); margin-top: 0.25rem;">
+              Hereda <code>--ui-opacity</code>, <code>--ui-radius</code> y textura Fractal del preset activo.
+            </p>
+          </div>
+          <div class="code-box">
+            <div class="code-box-head"><span>React &amp; Vanilla</span></div>
+            <pre>&lt;SurfaceCard elevated&gt;...&lt;/SurfaceCard&gt;  /* .ns-card */</pre>
+          </div>
+        </article>
+
+        <!-- 4. Drawer -->
+        <article class="ns-card">
+          <span class="ns-badge">04 · Drawer</span>
+          <h2 style="margin-top: 0.45rem; font-size: 1.2rem;">Drawer</h2>
+          <p style="font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem;">
+            Panel lateral con <code>--ui-opacity</code>, <code>role="dialog"</code> y cierre accesible con <code>Escape</code>.
+          </p>
+          <button id="open-demo-drawer" class="ns-btn state-target" data-audaz="button" type="button" style="margin-top: 0.75rem;">
+            Abrir Drawer lateral
+          </button>
+          <div class="code-box">
+            <div class="code-box-head"><span>React &amp; Vanilla</span></div>
+            <pre>&lt;Drawer open={open} onClose={close} title="Ajustes" /&gt;  /* .ns-drawer */</pre>
+          </div>
+        </article>
+
+        <!-- 5. Modal -->
+        <article class="ns-card">
+          <span class="ns-badge">05 · Modal</span>
+          <h2 style="margin-top: 0.45rem; font-size: 1.2rem;">Modal</h2>
+          <p style="font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem;">
+            Diálogo nativo con animación Audaz (<code>@starting-style</code> + <code>linear()</code>) y trampa de foco.
+          </p>
+          <button id="open-demo-modal" class="ns-btn state-target" data-variant="signal" data-audaz="button" type="button" style="margin-top: 0.75rem;">
+            Abrir Modal nativo
+          </button>
+          <div class="code-box">
+            <div class="code-box-head"><span>React &amp; Vanilla</span></div>
+            <pre>&lt;Modal open={open} onClose={close} title="Confirmar" /&gt;  /* &lt;dialog class="ns-modal"&gt; */</pre>
+          </div>
+        </article>
+
+        <!-- 6. Media -->
+        <article class="ns-card">
+          <span class="ns-badge">06 · Media</span>
+          <h2 style="margin-top: 0.45rem; font-size: 1.2rem;">Media</h2>
+          <div
+            class="ns-media state-target"
+            data-ui-media="true"
+            style="margin-top: 0.75rem; height: 96px; display: grid; place-items: center; background: linear-gradient(135deg, var(--signal), var(--surface-3)); color: var(--on-signal); font-family: var(--font-mono); font-size: 0.8rem;"
+          >
+            Portada · --ui-radius-media
+          </div>
+          <div class="code-box">
+            <div class="code-box-head"><span>React &amp; Vanilla</span></div>
+            <pre>&lt;Media src="/cover.webp" alt="Portada" /&gt;  /* .ns-media */</pre>
+          </div>
+        </article>
+
+        <!-- 7. Avatar -->
+        <article class="ns-card">
+          <span class="ns-badge">07 · Avatar</span>
+          <h2 style="margin-top: 0.45rem; font-size: 1.2rem;">Avatar</h2>
+          <div class="flex items-center gap-3" style="margin-top: 0.75rem;">
+            <div class="ns-avatar state-target" style="width: 52px; height: 52px; display: grid; place-items: center; background: var(--signal); color: var(--on-signal); font-weight: 700;">LC</div>
+            <div class="ns-avatar state-target" style="width: 52px; height: 52px; display: grid; place-items: center; background: var(--surface-3); color: var(--paper); font-weight: 700;">FQ</div>
+          </div>
+          <div class="code-box">
+            <div class="code-box-head"><span>React &amp; Vanilla</span></div>
+            <pre>&lt;Avatar initials="LC" label="Locutor" /&gt;  /* .ns-avatar */</pre>
+          </div>
+        </article>
+
+        <!-- 8. Embed -->
+        <article class="ns-card">
+          <span class="ns-badge">08 · Embed</span>
+          <h2 style="margin-top: 0.45rem; font-size: 1.2rem;">Embed</h2>
+          <div class="ns-embed state-target" style="margin-top: 0.75rem; padding: 0.85rem; border: 1px dashed var(--line-strong); border-radius: var(--ui-radius-media);">
+            <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted);">Contenedor 16:9 / reproductor embebido con <code>--ui-radius-media</code></span>
+          </div>
+          <div class="code-box">
+            <div class="code-box-head"><span>React &amp; Vanilla</span></div>
+            <pre>&lt;Embed title="Stream" ratio="16/9" /&gt;  /* .ns-embed */</pre>
+          </div>
+        </article>
+
+        <!-- 9. Button -->
+        <article class="ns-card">
+          <span class="ns-badge">09 · Button</span>
+          <h2 style="margin-top: 0.45rem; font-size: 1.2rem;">Button</h2>
+          <div class="flex flex-wrap gap-2" style="margin-top: 0.75rem;">
+            <button class="ns-btn state-target" data-variant="signal" data-audaz="button" type="button">Primario</button>
+            <button class="ns-btn state-target" data-audaz="button" type="button">Secundario</button>
+            <button class="ns-btn state-target" data-variant="ghost" data-audaz="button" type="button">Ghost</button>
+          </div>
+          <div class="code-box">
+            <div class="code-box-head"><span>React &amp; Vanilla</span></div>
+            <pre>&lt;Button variant="signal"&gt;Guardar&lt;/Button&gt;  /* .ns-btn */</pre>
+          </div>
+        </article>
+
+        <!-- 10. Input -->
+        <article class="ns-card">
+          <span class="ns-badge">10 · Input</span>
+          <h2 style="margin-top: 0.45rem; font-size: 1.2rem;">Input</h2>
+          <label for="demo-input-field" style="display: block; font-size: 0.8rem; margin-top: 0.65rem;">Frecuencia / búsqueda</label>
+          <input id="demo-input-field" class="ns-input state-target" type="text" placeholder="Ej. Nintendo GameCube (Ixtapan)" style="margin-top: 0.3rem;" />
+          <div class="code-box">
+            <div class="code-box-head"><span>React &amp; Vanilla</span></div>
+            <pre>&lt;Input label="Buscar" state="default" /&gt;  /* .ns-input */</pre>
+          </div>
+        </article>
+
+        <!-- 11. Slider -->
+        <article class="ns-card">
+          <span class="ns-badge">11 · Slider</span>
+          <h2 style="margin-top: 0.45rem; font-size: 1.2rem;">Slider</h2>
+          <div class="ns-slider state-target" style="margin-top: 0.75rem;">
+            <label for="demo-slider-field">Volumen de monitor</label>
+            <input id="demo-slider-field" type="range" min="0" max="100" value="72" />
+          </div>
+          <div class="code-box">
+            <div class="code-box-head"><span>React &amp; Vanilla</span></div>
+            <pre>&lt;Slider label="Volumen" value={72} onChange={setVol} /&gt;  /* .ns-slider */</pre>
+          </div>
+        </article>
+
+        <!-- 12. Badge -->
+        <article class="ns-card">
+          <span class="ns-badge">12 · Badge</span>
+          <h2 style="margin-top: 0.45rem; font-size: 1.2rem;">Badge</h2>
+          <div class="flex flex-wrap gap-2" style="margin-top: 0.75rem;">
+            <span class="ns-badge state-target" data-tone="signal">WCAG AA</span>
+            <span class="ns-badge state-target">APCA Lc 90</span>
+            <span class="ns-badge state-target" data-tone="error">Alerta Pigmento</span>
+          </div>
+          <div class="code-box">
+            <div class="code-box-head"><span>React &amp; Vanilla</span></div>
+            <pre>&lt;Badge tone="signal"&gt;WCAG AA&lt;/Badge&gt;  /* .ns-badge */</pre>
+          </div>
+        </article>
+
+        <!-- 13. List -->
+        <article class="ns-card">
+          <span class="ns-badge">13 · List</span>
+          <h2 style="margin-top: 0.45rem; font-size: 1.2rem;">List</h2>
+          <ul class="ns-list state-target" style="margin-top: 0.75rem;">
+            <li class="ns-list-item"><span>01 · Editorial Clásico (Portales)</span><span class="ns-badge">AA</span></li>
+            <li class="ns-list-item"><span>02 · Nintendo Wii (Metepec)</span><span class="ns-badge">AA</span></li>
+            <li class="ns-list-item"><span>03 · Nintendo GameCube (Ixtapan)</span><span class="ns-badge">Fractal</span></li>
+          </ul>
+          <div class="code-box">
+            <div class="code-box-head"><span>React &amp; Vanilla</span></div>
+            <pre>&lt;List items={presets} /&gt;  /* .ns-list + .ns-list-item */</pre>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Drawer lateral interactivo -->
+    <aside
+      id="demo-drawer-panel"
+      class="ns-drawer"
+      role="dialog"
+      aria-label="Drawer de demostración"
+      data-open="false"
+      style="position: fixed; top: 0; right: 0; bottom: 0; width: min(360px, 90vw); z-index: 120; padding: 1.5rem; transform: translateX(105%); transition: transform 240ms ease;"
+    >
+      <div class="flex items-center justify-between gap-2">
+        <strong>Drawer Nostalgia UI</strong>
+        <button id="close-demo-drawer" class="ns-btn" data-variant="ghost" type="button">Cerrar</button>
+      </div>
+      <p style="margin-top: 0.75rem; font-size: 0.88rem; color: var(--muted);">
+        Respeta <code>--ui-opacity</code> y <code>--ui-radius</code> igual que la barra superior, modales y tarjetas.
+      </p>
+    </aside>
+    <style>
+      #demo-drawer-panel[data-open="true"] {
+        transform: translateX(0) !important;
+      }
+    </style>
+
+    <dialog id="site-demo-modal" class="ns-modal" aria-labelledby="comp-modal-title">
+      <div class="flex items-center justify-between gap-3">
+        <h3 id="comp-modal-title">Modal de demostración (Audaz)</h3>
+        <button id="close-demo-modal" class="ns-btn" data-variant="ghost" type="button">Cerrar</button>
+      </div>
+      <p style="margin-top: 0.75rem; font-size: 0.9rem; color: var(--muted);">
+        Diálogo nativo accesible con foco visible, soporte <code>Escape</code> y animación de resorte.
+      </p>
+    </dialog>
+
+    <footer class="site-footer">
+      <div class="site-wrap footer-grid">
+        <div>
+          <strong style="color: var(--paper);">Nostalgia UI — Componentes</strong>
+          <p style="margin-top: 0.4rem;">
+            Basado con atribución MIT explícita en <a href="https://github.com/tailwindlabs/tailwindcss" target="_blank" rel="noreferrer noopener">Tailwind CSS</a>,
+            <a href="https://github.com/motiondivision/motion" target="_blank" rel="noreferrer noopener">Framer Motion / Motion</a>,
+            <a href="https://github.com/twbs/bootstrap" target="_blank" rel="noreferrer noopener">Bootstrap</a> y
+            <a href="https://github.com/angular/components" target="_blank" rel="noreferrer noopener">Angular Material/CDK</a>.
+          </p>
+        </div>
+        <div>
+          <strong style="color: var(--paper);">Navegación</strong>
+          <ul style="list-style: none; padding: 0; margin: 0.4rem 0 0; display: grid; gap: 0.3rem;">
+            <li><a href="./index.html">Landing y Motores</a></li>
+            <li><a href="./docs.html">Documentación y 30 Presets</a></li>
+            <li><a href="https://github.com/Lott-Campuzano/nostalgia-ui" target="_blank" rel="noreferrer noopener">Repositorio GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./site.js"></script>
+  </body>
+</html>
