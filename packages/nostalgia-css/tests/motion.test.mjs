@@ -338,12 +338,28 @@ test("9. AnimatePresence vanilla (presenceEnter / presenceExit) gestiona ciclo d
   setMotionConfig({ reducedMotion: "user" });
 });
 
-test("10. audaz.css, motion.css y src/audaz/*.js cumplen cero React/framer-motion, créditos, @starting-style, linear() y a11y", async () => {
-  const { AUDAZ_CREDITS, audaz: audazFactory, initAudaz } = await import("../src/audaz/index.js");
+test("10. audaz.css, motion.css y src/audaz/*.js cumplen cero React/framer-motion, créditos, Motion Blur Bokeh, @starting-style, linear() y a11y", async () => {
+  const {
+    AUDAZ_CREDITS,
+    audaz: audazFactory,
+    computeBokehMotionBlur,
+    initAudaz,
+  } = await import("../src/audaz/index.js");
   assert.equal(AUDAZ_CREDITS.engine, "Audaz");
   assert.match(AUDAZ_CREDITS.basedOn.name, /Framer Motion/i);
   assert.equal(typeof audazFactory, "function");
   assert.equal(typeof initAudaz, "function");
+
+  // Motion Blur direccional impulsado por Bokeh (modo movimiento)
+  const mbX = computeBokehMotionBlur(1600, 0, { intensity: 1, maxBlurPx: 10 }, false);
+  assert.ok(mbX.active && mbX.blurX > 4 && mbX.blurY === 0, "Estela puramente horizontal");
+  const mbY = computeBokehMotionBlur(0, -1600, { intensity: 1, maxBlurPx: 10 }, false);
+  assert.ok(mbY.active && mbY.blurY > 4 && mbY.blurX === 0, "Estela puramente vertical");
+  const mbLow = computeBokehMotionBlur(2400, 0, { intensity: 1, maxBlurPx: 14, lowPower: true }, false);
+  assert.ok(mbLow.bokehCapPx <= 6 && mbLow.blurX <= 6, "Respeta tope bajo consumo de Bokeh (6px)");
+  const mbRed = computeBokehMotionBlur(2400, 0, { intensity: 1, maxBlurPx: 10 }, true);
+  assert.equal(mbRed.active, false);
+  assert.equal(mbRed.magnitude, 0);
 
   const cssPath = path.join(ROOT, "src/audaz/audaz.css");
   const css = fs.readFileSync(cssPath, "utf8");
@@ -353,12 +369,13 @@ test("10. audaz.css, motion.css y src/audaz/*.js cumplen cero React/framer-motio
   assert.ok(css.includes("@starting-style"), "audaz.css debe incluir @starting-style");
   assert.ok(css.includes("@supports (animation-timeline: view())"), "audaz.css debe soportar scroll-driven animations");
   assert.ok(css.includes("prefers-reduced-motion: reduce"), "audaz.css debe respetar prefers-reduced-motion");
+  assert.ok(css.includes("data-audaz-motion-blur"), "audaz.css debe incluir hooks de Motion Blur");
   assert.ok(!/helvetica/i.test(css), "Cero tipografía prohibida en audaz.css");
 
   const motionAliasCss = fs.readFileSync(path.join(ROOT, "src/motion/motion.css"), "utf8");
   assert.ok(motionAliasCss.includes("../audaz/audaz.css"), "motion.css debe delegar a audaz.css");
 
-  const jsFiles = ["spring.js", "animate.js", "gestures.js", "choreography.js", "index.js"];
+  const jsFiles = ["spring.js", "motion-blur.js", "animate.js", "gestures.js", "choreography.js", "index.js"];
   for (const file of jsFiles) {
     const content = fs.readFileSync(path.join(ROOT, "src/audaz", file), "utf8");
     assert.ok(!/from\s+["']react["']/.test(content), `${file} no debe importar React`);

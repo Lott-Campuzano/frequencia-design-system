@@ -17,6 +17,9 @@ import {
   AUDAZ_CREDITS,
   audazValue,
   BOUNCY_SPRING,
+  computeBokehMotionBlur,
+  createBokehMotionBlur,
+  enableDrag,
   expandKeyframes,
   flipLayout,
   motionTemplate,
@@ -207,13 +210,55 @@ test("5. Valores reactivos (audazValue, transformValue, velocityValue, motionTem
   setAudazConfig({ reducedMotion: "user" });
 });
 
-test("6. engines/audaz/audaz.css declara tokens --audaz-spring-*, @starting-style, scroll-driven y reduced-motion", () => {
+test("6. engines/audaz/audaz.css declara tokens --audaz-spring-*, @starting-style, scroll-driven, Motion Blur y reduced-motion", () => {
   const css = fs.readFileSync(path.join(ROOT, "engines/audaz/audaz.css"), "utf8");
   assert.ok(css.includes("--audaz-spring-tactile: linear("));
   assert.ok(css.includes("@starting-style"));
   assert.ok(css.includes("@supports (animation-timeline: view())"));
   assert.ok(css.includes("prefers-reduced-motion: reduce"));
+  assert.ok(css.includes("data-audaz-motion-blur"));
   assert.ok(!/helvetica/i.test(css));
+});
+
+test("7. Audaz × Bokeh Motion Blur calcula estela direccional anisotrópica, respeta tope lowPower de Bokeh y reduced-motion", () => {
+  const horiz = computeBokehMotionBlur(1600, 0, { intensity: 1, maxBlurPx: 10 }, false);
+  assert.equal(horiz.active, true);
+  assert.ok(horiz.blurX > 4 && horiz.blurY === 0, `Horizontal esperado blurX>4 blurY=0, obtenido ${JSON.stringify(horiz)}`);
+  assert.equal(horiz.angleDeg, 0);
+
+  const vert = computeBokehMotionBlur(0, 1600, { intensity: 1, maxBlurPx: 10 }, false);
+  assert.equal(vert.active, true);
+  assert.ok(vert.blurY > 4 && vert.blurX === 0, "Vertical esperado blurY>4 blurX=0");
+  assert.equal(vert.angleDeg, 90);
+
+  const slow = computeBokehMotionBlur(40, 20, { thresholdPxPerSec: 120 }, false);
+  assert.equal(slow.active, false);
+  assert.equal(slow.magnitude, 0);
+
+  const lowPow = computeBokehMotionBlur(3000, 0, { intensity: 1, maxBlurPx: 16, lowPower: true }, false);
+  assert.ok(lowPow.bokehCapPx <= 6 && lowPow.blurX <= 6, "Debe respetar lowPowerRadiusCap=6px de Bokeh movimiento");
+
+  const reduced = computeBokehMotionBlur(3000, 1500, { intensity: 1, maxBlurPx: 12 }, true);
+  assert.equal(reduced.active, false);
+  assert.equal(reduced.bokehCapPx, 0);
+  assert.equal(reduced.magnitude, 0);
+
+  // Aplicación DOM (fallback CSS en Node sin document) y limpieza al reposo
+  const el = createMockElement();
+  const ctrl = createBokehMotionBlur(el as unknown as HTMLElement, { intensity: 1, maxBlurPx: 10, renderMode: "css" });
+  ctrl.setVelocity(1800, 0, false);
+  assert.equal(el.dataset.audazMotionBlur, "active");
+  assert.ok(String(el._styles.get("filter")).startsWith("blur("));
+  ctrl.setVelocity(0, 0, false);
+  assert.equal(el.dataset.audazMotionBlur, undefined);
+  assert.equal(el._styles.get("filter"), "");
+  ctrl.destroy();
+
+  // Drag expone métricas de Motion Blur
+  const dragEl = createMockElement();
+  const drag = enableDrag(dragEl as unknown as HTMLElement, { axis: "x", snapToOrigin: true });
+  assert.equal(drag.getMotionBlurMetrics().active, false);
+  drag.destroy();
 });
 
 console.log("=== Audaz Engine — Pruebas del Motor de Animaciones (Reemplazo de Framer Motion) ===\n");

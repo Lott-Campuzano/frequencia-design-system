@@ -152,7 +152,7 @@
           </div>
 
           <div style="display: grid; gap: 0.75rem; align-content: start;">
-            <strong>5. <code>AudazPresence</code> &amp; Modal <code>@starting-style</code></strong>
+            <strong>5. <code>AudazPresence</code>, Modal &amp; Motion Blur (Bokeh)</strong>
             <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
               <button id="spawn-toast" class="ns-btn" data-audaz="button" type="button">
                 Lanzar Toast (Presence)
@@ -160,7 +160,17 @@
               <button id="open-modal" class="ns-btn" data-audaz="button" type="button">
                 Abrir Modal CSS
               </button>
+              <button id="toggle-motion-blur" class="ns-btn" data-variant="signal" data-audaz="button" type="button">
+                Motion Blur (Bokeh): ON
+              </button>
             </div>
+            <div class="ns-slider">
+              <label for="motion-blur-intensity">Intensidad Motion Blur (Bokeh <code>movimiento</code>)</label>
+              <input id="motion-blur-intensity" type="range" min="0" max="150" value="65" />
+            </div>
+            <p id="motion-blur-telemetry" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted);">
+              Bokeh movimiento: activo · shutter 180° · f/2.8
+            </p>
             <div id="presence-slot" style="min-height: 2.75rem; display: grid; gap: 0.5rem;"></div>
           </div>
         </div>
@@ -186,10 +196,12 @@
       } from "../src/runtime/engines.js";
       import {
         AUDAZ_CREDITS,
+        computeBokehMotionBlur,
         initAudaz,
         mountAmbientRadioStage,
         presenceEnter,
         presenceExit,
+        setAudazConfig,
         TACTILE_SPRING,
       } from "../src/audaz/index.js";
 
@@ -295,6 +307,37 @@
       const dialog = document.getElementById("audaz-dialog");
       document.getElementById("open-modal").addEventListener("click", () => dialog.showModal());
       document.getElementById("close-modal").addEventListener("click", () => dialog.close());
+
+      // Motion Blur (Audaz × Bokeh) controles en vivo
+      let motionBlurEnabled = true;
+      let motionBlurIntensity = 0.65;
+      const mbBtn = document.getElementById("toggle-motion-blur");
+      const mbRange = document.getElementById("motion-blur-intensity");
+      const mbTelemetry = document.getElementById("motion-blur-telemetry");
+
+      const syncMotionBlur = () => {
+        setAudazConfig({ motionBlur: { enabled: motionBlurEnabled, intensity: motionBlurIntensity } });
+        const sample = computeBokehMotionBlur(1400, 0, {
+          enabled: motionBlurEnabled,
+          intensity: motionBlurIntensity,
+        });
+        if (mbBtn) mbBtn.textContent = `Motion Blur (Bokeh): ${motionBlurEnabled ? "ON" : "OFF"}`;
+        if (mbTelemetry) {
+          mbTelemetry.textContent = motionBlurEnabled
+            ? `Bokeh movimiento: activo · pico 1400 px/s -> blurX ${sample.blurX}px / blurY ${sample.blurY}px (cap ${sample.bokehCapPx}px)`
+            : "Bokeh movimiento: desactivado (0px)";
+        }
+      };
+
+      syncMotionBlur();
+      mbBtn?.addEventListener("click", () => {
+        motionBlurEnabled = !motionBlurEnabled;
+        syncMotionBlur();
+      });
+      mbRange?.addEventListener("input", (e) => {
+        motionBlurIntensity = Number(e.target.value) / 100;
+        syncMotionBlur();
+      });
     </script>
   </body>
 </html>

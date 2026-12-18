@@ -466,6 +466,11 @@
     height: 0.5rem;
     background-color: #ffffff;
   }
+
+  /* ---------------- Audaz × Bokeh Motion Blur direccional ---------------- */
+  [data-audaz-motion-blur="active"] {
+    will-change: transform, filter;
+  }
 }
 
 @layer overrides {
@@ -473,6 +478,9 @@
     .ns-ambient-stage,
     .ns-cursor-layer {
       display: none !important;
+    }
+    [data-audaz-motion-blur] {
+      filter: none !important;
     }
     [data-audaz-scroll="reveal"],
     [data-motion-scroll="reveal"],

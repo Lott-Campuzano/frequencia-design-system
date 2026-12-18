@@ -19,7 +19,7 @@ wrench install nostalgia --stack react
 
 ## Hooks disponibles (5 motores + API completa de Audaz)
 
-- **`useAudaz(ref, config)`** *(+ `useReducedMotion`, `useMotionValue` / `useAudazValue`, `useSpring`, `useTransform`, `useVelocity`, `useMotionTemplate`, `useInView`, `useScroll`, `useAnimationControls`, `useAnimate`, `usePresence`)*: conecta el motor de animaciones **Audaz** (resortes físicos compilados a CSS `linear(...)`, gestos, arrastre elástico, FLIP `layout`/`layoutId` y presencia).
+- **`useAudaz(ref, config)`** *(+ `useMotionBlur`, `useReducedMotion`, `useMotionValue` / `useAudazValue`, `useSpring`, `useTransform`, `useVelocity`, `useMotionTemplate`, `useInView`, `useScroll`, `useAnimationControls`, `useAnimate`, `usePresence`)*: conecta el motor de animaciones **Audaz** (resortes físicos compilados a CSS `linear(...)`, **Motion Blur direccional impulsado por Bokeh `movimiento`** vía SVG anisotrópico `feGaussianBlur`, gestos, arrastre elástico, FLIP `layout`/`layoutId` y presencia).
 - **`useFractal(ref, config)`**: conecta el motor óptico **Fractal** (24 tipos de cristal, aberración cromática en bordes, refracción tipo popote en vaso traslúcido y fallback automático en bajo consumo / `prefers-reduced-transparency`).
 - **`useBokeh(ref, config)`**: controla los **7 modos de Bokeh** (`movimiento`, `radial`, `miniatura`, `gaussiano`, `fondo`, `selectivo`, `de-lente`) con modo bajo consumo y `prefers-reduced-motion`.
 - **`usePigmento(options)`**: calcula escalas OKLCH claro/oscuro, contraste dual **WCAG 2.1 AA + APCA** y activa el modo de seguridad automático ante valores extremos.

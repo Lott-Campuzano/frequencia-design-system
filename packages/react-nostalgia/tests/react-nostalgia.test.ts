@@ -60,6 +60,8 @@ test("2. Los 5 hooks (useFractal, useBokeh, usePigmento, useSerifa, useAudaz) y 
     "export function useScroll",
     "export function useAnimationControls",
     "export function useAnimate",
+    "export function useMotionBlur",
+    "computeBokehMotionBlur",
     "AUDAZ_CREDITS",
   ]) {
     assert.ok(audazAdapter.includes(symbol), `Falta símbolo Audaz en React adapter: ${symbol}`);
