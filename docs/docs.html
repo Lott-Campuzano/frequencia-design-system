@@ -1,292 +1,200 @@
 <!doctype html>
-<html lang="es-MX" data-theme="editorial-clasico" data-font-preset="theme-default" data-mode="light">
+<html lang="es-MX" data-theme="nintendo-gamecube" data-font-preset="theme-default" data-mode="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Documentación Completa — Nostalgia UI</title>
-    <meta
-      name="description"
-      content="Documentación oficial de Nostalgia UI: instalación con Wrench, 30 presets canónicos, Nostalgia Tailwind Engine, Audaz con Bokeh Motion Blur, Fractal, Bokeh, Pigmento, Serifa, Behemoth QA y créditos MIT."
-    />
-    <script>
-      (() => {
-        try {
-          const raw = localStorage.getItem("nostalgia_css_state");
-          if (!raw) return;
-          const s = JSON.parse(raw);
-          const r = document.documentElement;
-          if (s.theme) r.dataset.theme = s.theme;
-          if (s.fontPreset) r.dataset.fontPreset = s.fontPreset;
-          if (s.mode === "dark" || s.mode === "light") r.dataset.mode = s.mode;
-          if (typeof s.opacity === "number") r.style.setProperty("--ui-opacity", s.opacity.toFixed(2));
-          if (typeof s.radiusPx === "number") r.style.setProperty("--ui-radius", `${s.radiusPx}px`);
-          if (typeof s.mediaRadiusPx === "number") r.style.setProperty("--ui-radius-media", `${s.mediaRadiusPx}px`);
-        } catch {}
-      })();
-    </script>
+    <title>Documentación — Nostalgia UI</title>
     <link rel="stylesheet" href="./site.css" />
   </head>
   <body>
-    <a class="skip-link" href="#docs-main">Saltar a la documentación</a>
+    <a class="skip-link" href="#docs-main">Ir a la documentación</a>
+    <div class="crt-scanlines" aria-hidden="true"></div>
     <div class="ns-scroll-progress" data-audaz-scroll="progress" aria-hidden="true"></div>
-    <div class="ns-bokeh-layer" aria-hidden="true"></div>
 
     <header class="site-header">
       <div class="site-wrap site-nav-row">
         <a class="site-brand" href="./index.html">
-          <span class="site-brand-mark" aria-hidden="true">NU</span>
+          <span class="brand-cube" aria-hidden="true">NU</span>
           <span>Nostalgia UI</span>
         </a>
         <nav class="site-links" aria-label="Navegación principal">
           <a class="site-link" href="./index.html">Inicio</a>
-          <a class="site-link" href="./components.html">Componentes (13)</a>
-          <a class="site-link" href="./docs.html" aria-current="page">Documentación</a>
-          <a class="site-link" href="#doc-creditos">Créditos y Proyectos Base</a>
-          <a class="site-link" href="https://github.com/Lott-Campuzano/nostalgia-ui" target="_blank" rel="noreferrer noopener">GitHub</a>
+          <a class="site-link" href="./components.html">Componentes</a>
+          <a class="site-link" href="./docs.html" aria-current="page">Docs</a>
+          <a class="site-link" href="#creditos">Créditos</a>
         </nav>
-        <button class="ns-btn" data-bind-mode data-audaz="button" type="button">Modo: Claro</button>
-      </div>
-
-      <div class="live-toolbar">
-        <div class="site-wrap live-toolbar-inner">
-          <div class="live-toolbar-group">
-            <label for="docs-preset"><strong>Preset (30):</strong></label>
-            <select id="docs-preset" class="live-select" data-bind-preset aria-label="Seleccionar preset"></select>
-            <label for="docs-font"><strong>Serifa:</strong></label>
-            <select id="docs-font" class="live-select" data-bind-font aria-label="Tipografía cruzada"></select>
-            <button class="copy-btn" data-reset-font type="button">Reset fuente</button>
-          </div>
-          <span id="global-contrast-badge" class="ns-badge" data-tone="signal">WCAG AA · APCA</span>
+        <div class="header-actions">
+          <button class="icon-pill" data-open-cmd type="button"><span data-active-preset-name>Nintendo GameCube</span><span class="kbd-tag">⌘K</span></button>
+          <button class="icon-pill" data-random-preset type="button" title="Aleatorio">🎲</button>
+          <button class="icon-pill" data-bind-mode type="button">🌙 Oscuro</button>
+          <button class="icon-pill" data-toggle-sound aria-pressed="false" type="button">🔇 Audio</button>
+          <a class="icon-pill" href="https://github.com/Lott-Campuzano/nostalgia-ui" target="_blank" rel="noreferrer noopener">GitHub ↗</a>
         </div>
       </div>
     </header>
 
-    <div class="site-wrap docs-layout">
-      <aside class="docs-sidebar" aria-label="Índice de documentación">
-        <strong style="padding: 0.25rem 0.65rem; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--signal);">Contenido</strong>
-        <a href="#doc-instalacion">1. Instalación con Wrench</a>
-        <a href="#doc-tailwind">2. Nostalgia Tailwind Engine</a>
-        <a href="#doc-audaz">3. Motor Audaz + Bokeh Motion Blur</a>
-        <a href="#doc-optica">4. Fractal, Bokeh, Pigmento y Serifa</a>
-        <a href="#doc-presets">5. Catálogo de 30 Presets (vivo)</a>
-        <a href="#doc-matriz">6. Paridad BS / TW / Angular</a>
-        <a href="#doc-behemoth">7. Pruebas con Behemoth</a>
-        <a href="#doc-creditos">8. Créditos y Proyectos Base</a>
+    <!-- Layout 3 columnas estilo Bootstrap + Angular.dev -->
+    <div class="site-wrap docs-3col">
+      <aside class="side-nav" aria-label="Guía">
+        <span class="kicker" style="padding:0.2rem 0.6rem">Guía</span>
+        <a href="#inicio">Instalación (Wrench)</a>
+        <a href="#presets">30 Presets (en vivo)</a>
+        <a href="#tailwind">Tailwind Engine</a>
+        <a href="#audaz">Audaz + Bokeh Blur</a>
+        <a href="#optica">Fractal · Bokeh · Pigmento · Serifa</a>
+        <a href="#behemoth">Behemoth QA</a>
+        <a href="#creditos">Proyectos Base y Licencias</a>
       </aside>
 
-      <main id="docs-main" style="display: grid; gap: 2.5rem;">
-        <!-- 1. Instalación -->
-        <section id="doc-instalacion">
-          <span class="section-kicker">Guía rápida</span>
-          <h1 class="section-heading">Documentación Técnica de Nostalgia UI</h1>
-          <p class="section-sub">
-            Todo el ecosistema de Nostalgia UI (núcleo agnóstico, <code>engines/tailwind</code>, <code>engines/audaz</code>,
-            <code>engines/fractal</code>, <code>engines/bokeh</code>, <code>engines/pigmento</code>, <code>selectors/serifa</code>,
-            <code>packages/react-nostalgia</code> y <code>packages/nostalgia-css</code>) vive en un solo repositorio:
-            <a href="https://github.com/Lott-Campuzano/nostalgia-ui" target="_blank" rel="noreferrer noopener"><code>Lott-Campuzano/nostalgia-ui</code></a>.
-          </p>
-
-          <div class="code-box">
-            <div class="code-box-head">
-              <span>Instalación en un comando con Wrench (React o Vanilla)</span>
-              <button class="copy-btn" type="button" data-copy-text="node bin/wrench.ts install nostalgia --stack react">Copiar</button>
+      <main id="docs-main" style="display:grid;gap:2rem">
+        <!-- Instalación -->
+        <section id="inicio">
+          <span class="kicker">Quickstart</span>
+          <h1 class="section-title">Un repo. Dos stacks. Cero deps.</h1>
+          <div class="code-box" style="margin-top:0.85rem">
+            <div class="code-head">
+              <span>Wrench CLI · Lott-Campuzano/wrench</span>
+              <button class="mini-pill" type="button" data-copy-text="node bin/wrench.ts install nostalgia --stack react">Copiar</button>
             </div>
-            <pre># Stack React / Next.js / Vite (incluye Audaz + Nostalgia Tailwind Engine sin deps extra)
+            <pre># React / Next.js (react-nostalgia + Audaz + Nostalgia Tailwind Engine)
 node bin/wrench.ts install nostalgia --stack react
 
-# Stack HTML / CSS por capas / JS vanilla sin React (incluye Audaz + Tailwind JIT navegador)
-node bin/wrench.ts install nostalgia --stack vanilla
-
-# Diagnóstico de entorno y dependencias faltantes
-node bin/wrench.ts doctor</pre>
+# HTML / CSS / JS Vanilla (nostalgia-css + Audaz + Tailwind JIT)
+node bin/wrench.ts install nostalgia --stack vanilla</pre>
           </div>
         </section>
 
-        <!-- 2. Nostalgia Tailwind Engine -->
-        <section id="doc-tailwind" style="border-top: 1px solid var(--line); padding-top: 1.75rem;">
-          <span class="section-kicker">Motor 1 · Cero Tailwind Externo</span>
-          <h2 class="section-heading">Nostalgia Tailwind Engine</h2>
-          <p class="section-sub">
-            Reemplaza por completo a <code>tailwindcss</code> con un compilador JIT propio, Preflight sin Helvetica,
-            todas las paletas estándar + tokens semánticos Nostalgia RGB, expansión de <code>@apply</code>,
-            directivas <code>@tailwind</code> / <code>@nostalgia</code>, plugin de PostCSS 8, CLI <code>nostalgia-tw</code>
-            y runtime de navegador. <em>Basado en <a href="https://github.com/tailwindlabs/tailwindcss" target="_blank" rel="noreferrer noopener">Tailwind CSS</a> (Tailwind Labs Inc., licencia MIT).</em>
-          </p>
-
-          <div class="code-box">
-            <div class="code-box-head">
-              <span>PostCSS 8 (Next.js / Vite) y CLI independiente</span>
-              <button class="copy-btn" type="button" data-copy-text="node engines/tailwind/cli.ts -i src/app/globals.css -o dist/app.css --content './src/**/*.{ts,tsx}'">Copiar</button>
+        <!-- Galería visual clickeable de los 30 presets -->
+        <section id="presets" style="border-top:1px solid var(--line);padding-top:1.5rem">
+          <div class="section-head" style="margin-bottom:0.75rem">
+            <div>
+              <span class="kicker">Catálogo interactivo</span>
+              <h2 class="section-title">Los 30 Presets (clic para activar)</h2>
             </div>
-            <pre>// postcss.config.mjs (cero paquete externo `tailwindcss`)
+            <input
+              id="docs-preset-filter"
+              class="ns-input"
+              type="search"
+              placeholder="Filtrar (Wii, GameCube, Win95, BeOS, CRT)..."
+              style="width:min(280px,100%)"
+            />
+          </div>
+          <div id="docs-preset-grid" class="cmd-grid" style="max-height:none;padding:0"></div>
+        </section>
+
+        <!-- Tailwind Engine -->
+        <section id="tailwind" style="border-top:1px solid var(--line);padding-top:1.5rem">
+          <span class="kicker">Motor 01 · Base: Tailwind CSS (MIT)</span>
+          <h2 class="section-title">Nostalgia Tailwind Engine</h2>
+          <div class="code-box" style="margin-top:0.75rem">
+            <div class="code-head"><span>PostCSS 8 · CLI · Browser JIT</span></div>
+            <pre>// postcss.config.mjs
 import nostalgiaTailwind from "@lott-campuzano/nostalgia-ui/tailwind/postcss";
+export default { plugins: [nostalgiaTailwind({ content: ["./src/**/*.{ts,tsx,html}"] })] };
 
-export default {
-  plugins: [nostalgiaTailwind({ content: ["./src/**/*.{ts,tsx,html}"] })],
-};
-
-// CLI independiente
-// nostalgia-tw -i src/app/globals.css -o dist/app.css --content "./src/**/*.{ts,tsx}"
-
-// En navegador sin build step (packages/nostalgia-css)
+// Browser JIT (sin build step)
 import { initNostalgiaTailwind } from "@lott-campuzano/nostalgia-css/tailwind";
 initNostalgiaTailwind(document);</pre>
           </div>
         </section>
 
-        <!-- 3. Audaz + Bokeh Motion Blur -->
-        <section id="doc-audaz" style="border-top: 1px solid var(--line); padding-top: 1.75rem;">
-          <span class="section-kicker">Motor 2 · Cero Framer Motion Externo</span>
-          <h2 class="section-heading">Audaz + Motion Blur con Bokeh</h2>
-          <p class="section-sub">
-            Reemplaza por completo a <code>framer-motion</code> tanto en React (<code>audaz.*</code> / <code>motion.*</code>,
-            <code>AudazPresence</code>, <code>AudazGroup</code>, <code>useMotionBlur</code>) como en Vanilla JS/CSS.
-            Incorpora <strong>Motion Blur direccional</strong> impulsado por <code>engines/bokeh</code> (modo <code>movimiento</code>),
-            calculando <code>stdDeviation="bx by"</code> según la velocidad instantánea con degradación automática a <code>0px</code> bajo <code>prefers-reduced-motion</code>.
-            <em>Basado en <a href="https://github.com/motiondivision/motion" target="_blank" rel="noreferrer noopener">Framer Motion / Motion</a> (Framer B.V. &amp; Matt Perry, licencia MIT).</em>
-          </p>
-
-          <div class="code-box">
-            <div class="code-box-head"><span>React (`packages/react-nostalgia`) &amp; Vanilla (`packages/nostalgia-css`)</span></div>
+        <!-- Audaz -->
+        <section id="audaz" style="border-top:1px solid var(--line);padding-top:1.5rem">
+          <span class="kicker">Motor 02 · Base: Framer Motion (MIT)</span>
+          <h2 class="section-title">Audaz × Bokeh Motion Blur</h2>
+          <div class="code-box" style="margin-top:0.75rem">
+            <div class="code-head"><span>React &amp; Vanilla</span></div>
             <pre>// React
-import { audaz, AudazPresence, TACTILE_SPRING } from "@lott-campuzano/react-nostalgia/audaz";
+import { audaz, TACTILE_SPRING } from "@lott-campuzano/react-nostalgia/audaz";
 &lt;audaz.div drag motionBlur={{ enabled: true, intensity: 0.7 }} transition={TACTILE_SPRING} /&gt;
 
-// HTML/CSS/JS Vanilla
+// Vanilla
 import { initAudaz, setAudazConfig } from "@lott-campuzano/nostalgia-css/audaz";
-setAudazConfig({ motionBlur: { enabled: true, intensity: 0.65 } });
+setAudazConfig({ motionBlur: { enabled: true, intensity: 0.7 } });
 initAudaz(document);</pre>
           </div>
         </section>
 
-        <!-- 4. Fractal, Bokeh, Pigmento y Serifa -->
-        <section id="doc-optica" style="border-top: 1px solid var(--line); padding-top: 1.75rem;">
-          <span class="section-kicker">Motores 3, 4, 5 y Selector</span>
-          <h2 class="section-heading">Fractal, Bokeh, Pigmento y Serifa</h2>
-          <div class="components-grid">
-            <article class="ns-card">
-              <h3>Fractal (24 tipos de cristal)</h3>
-              <p style="font-size: 0.88rem; color: var(--muted); margin-top: 0.35rem;">
-                <code>extra-claro</code>, <code>acanalado</code>, <code>lluvia-cascada</code>, <code>martillado</code>, <code>esmerilado</code>,
-                <code>laminado-malla</code>, <code>lacado</code>, <code>tintado</code>, <code>arenado</code>, <code>escarchado</code>,
-                <code>crackelado</code>, <code>burbuja</code>, <code>piel-de-naranja</code>, <code>martele-fino</code>, <code>estuco</code>,
-                <code>enrejado</code>, <code>diacroico</code>, <code>espejo-antiguo</code>, <code>antirreflejante</code>, <code>serigrafiado</code>,
-                <code>biselado</code>, <code>laminado-tela-papel</code>, <code>fundido-molde</code> y <code>opalino</code>.
-              </p>
-            </article>
-            <article class="ns-card">
-              <h3>Bokeh (7 modos ópticos)</h3>
-              <p style="font-size: 0.88rem; color: var(--muted); margin-top: 0.35rem;">
-                <code>movimiento</code> (acoplado a Audaz Motion Blur), <code>radial</code>, <code>miniatura</code>, <code>gaussiano</code>,
-                <code>fondo</code>, <code>selectivo</code> y <code>de-lente</code>, con apertura realista, <code>lowPower</code> y <code>prefers-reduced-motion</code>.
-              </p>
-            </article>
-            <article class="ns-card">
-              <h3>Pigmento (OKLCH + AA/APCA)</h3>
-              <p style="font-size: 0.88rem; color: var(--muted); margin-top: 0.35rem;">
-                Genera escalas claro/oscuro de 12 pasos con recorte a gamut sRGB, valida <strong>WCAG 2.1 AA (&ge; 4.5:1)</strong>
-                y <strong>APCA (|Lc| &ge; 60)</strong>, y activa modo seguridad automático ante transparencia extrema.
-              </p>
-            </article>
-            <article class="ns-card">
-              <h3>Serifa (Tipografía cruzada)</h3>
-              <p style="font-size: 0.88rem; color: var(--muted); margin-top: 0.35rem;">
-                Máximo 3 familias por paleta, cero <code>Helvetica</code>, 3 kits curados de 3 fuentes con enlaces de búsqueda
-                y <strong>30 presets de tipografía cruzada</strong> (<code>data-font-preset</code> independiente de <code>data-theme</code>).
-              </p>
-            </article>
+        <!-- Óptica, color y tipografía -->
+        <section id="optica" style="border-top:1px solid var(--line);padding-top:1.5rem">
+          <span class="kicker">Motores 03–05 + Selector</span>
+          <h2 class="section-title">Fractal · Bokeh · Pigmento · Serifa</h2>
+          <div class="credits-grid" style="margin-top:0.85rem">
+            <div class="credit-card"><strong>Fractal</strong><small>24 cristales · aberración cromática · shader GLSL + SVG</small></div>
+            <div class="credit-card"><strong>Bokeh</strong><small>7 modos · apertura f-stop · lowPower · reduced-motion</small></div>
+            <div class="credit-card"><strong>Pigmento</strong><small>OKLCH 12 pasos · WCAG AA ≥4.5:1 · APCA |Lc| ≥60</small></div>
+            <div class="credit-card"><strong>Serifa</strong><small>≤3 fuentes · 3 kits · 30 tipografías cruzadas · 0 Helvetica</small></div>
           </div>
         </section>
 
-        <!-- 5. Catálogo de 30 Presets -->
-        <section id="doc-presets" style="border-top: 1px solid var(--line); padding-top: 1.75rem;">
-          <span class="section-kicker">Catálogo canónico completo</span>
-          <h2 class="section-heading">Los 30 Presets de Nostalgia UI (haz clic en cualquier fila para aplicarlo)</h2>
-          <input
-            id="docs-preset-filter"
-            class="ns-input"
-            type="search"
-            placeholder="Filtrar por nombre, id o reemplazo (ej. Wii, GameCube, Xbox, BeOS, webOS, CRT)..."
-            style="margin-top: 0.85rem; max-width: 520px;"
-          />
-          <div class="data-table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>ID (`data-theme`)</th>
-                  <th>Nombre canónico y notas</th>
-                  <th>Modo base</th>
-                  <th>Acento Claro / Oscuro</th>
-                  <th>Fuente display</th>
-                </tr>
-              </thead>
-              <tbody id="docs-presets-tbody"></tbody>
-            </table>
+        <!-- Behemoth -->
+        <section id="behemoth" style="border-top:1px solid var(--line);padding-top:1.5rem">
+          <span class="kicker">Calidad y Seguridad Unificada</span>
+          <h2 class="section-title">Behemoth (`Lott-Campuzano/behemoth`)</h2>
+          <div class="code-box" style="margin-top:0.75rem">
+            <pre># Contratos + Anti-Malware (Magic Bytes / SSRF)
+npm test
+
+# Auditoría 13 dominios ISO/IEC 25010 & 27001
+node bin/run-qa.mjs --target ../frequencia
+
+# Playwright E2E multi-pantalla + WCAG/APCA
+BASE_URL=http://127.0.0.1:3000 npm run test:e2e</pre>
           </div>
         </section>
 
-        <!-- 6. Matriz BS / TW / NG -->
-        <section id="doc-matriz" style="border-top: 1px solid var(--line); padding-top: 1.75rem;">
-          <span class="section-kicker">Paridad de ecosistemas</span>
-          <h2 class="section-heading">Matriz de arquitectura: Bootstrap / Tailwind / Angular / Nostalgia UI</h2>
-          <p class="section-sub">
-            Referencia completa en <a href="https://github.com/Lott-Campuzano/nostalgia-ui/blob/main/docs/components/matrix-bs-tw-ng.md" target="_blank" rel="noreferrer noopener"><code>docs/components/matrix-bs-tw-ng.md</code></a>
-            y guía humana espejo de Agent Skills en <a href="https://github.com/Lott-Campuzano/nostalgia-ui/blob/main/docs/guides/human-skills-parity.md" target="_blank" rel="noreferrer noopener"><code>docs/guides/human-skills-parity.md</code></a>.
-          </p>
-        </section>
-
-        <!-- 7. Behemoth QA -->
-        <section id="doc-behemoth" style="border-top: 1px solid var(--line); padding-top: 1.75rem;">
-          <span class="section-kicker">Calidad y Seguridad</span>
-          <h2 class="section-heading">Programa unificado de pruebas: Behemoth</h2>
-          <p class="section-sub">
-            <a href="https://github.com/Lott-Campuzano/behemoth" target="_blank" rel="noreferrer noopener"><strong>Behemoth</strong></a>
-            unifica las pruebas E2E Playwright multi-pantalla (<code>1440px</code>, <code>768px</code>, <code>375px</code>),
-            contraste computado WCAG AA + APCA, controles globales, los <strong>13 dominios ISO/IEC 25010 &amp; 27001</strong>,
-            escáner Anti-Malware/Magic Bytes/Anti-SSRF y benchmark multimedia <code>&lt;800 ms</code>.
-          </p>
-        </section>
-
-        <!-- 8. Créditos y Proyectos Base -->
-        <section id="doc-creditos" style="border-top: 1px solid var(--line); padding-top: 1.75rem;">
-          <span class="section-kicker">Atribuciones y Licencias</span>
-          <h2 class="section-heading">Proyectos base declarados, créditos y enlaces</h2>
-          <p class="section-sub">
-            Nostalgia UI se distribuye bajo licencia <strong>MIT</strong> y reconoce explícitamente cada proyecto en el que se basó:
-          </p>
-          <ul style="margin-top: 0.85rem; display: grid; gap: 0.5rem; padding-left: 1.25rem;">
-            <li><strong>Tailwind CSS</strong> (Tailwind Labs Inc., <code>MIT</code>) — Base replicada en <strong>Nostalgia Tailwind Engine</strong>: <a href="https://github.com/tailwindlabs/tailwindcss" target="_blank" rel="noreferrer noopener">https://github.com/tailwindlabs/tailwindcss</a></li>
-            <li><strong>Framer Motion / Motion</strong> (Framer B.V. &amp; Matt Perry, <code>MIT</code>) — Base del motor de animaciones <strong>Audaz</strong>: <a href="https://github.com/motiondivision/motion" target="_blank" rel="noreferrer noopener">https://github.com/motiondivision/motion</a></li>
-            <li><strong>Bootstrap</strong> (<code>MIT</code>) — Anatomía de componentes: <a href="https://github.com/twbs/bootstrap" target="_blank" rel="noreferrer noopener">https://github.com/twbs/bootstrap</a></li>
-            <li><strong>Angular Material &amp; CDK</strong> (<code>MIT</code>) — Contratos ARIA y primitivos: <a href="https://github.com/angular/components" target="_blank" rel="noreferrer noopener">https://github.com/angular/components</a></li>
-            <li><strong>Adobe Leonardo</strong> (<code>Apache-2.0</code>) — Contraste adaptativo WCAG/APCA: <a href="https://github.com/adobe/leonardo" target="_blank" rel="noreferrer noopener">https://github.com/adobe/leonardo</a></li>
-            <li><strong>Material Color Utilities</strong> (<code>Apache-2.0</code>) — Roles semánticos Claro/Oscuro: <a href="https://github.com/material-foundation/material-color-utilities" target="_blank" rel="noreferrer noopener">https://github.com/material-foundation/material-color-utilities</a></li>
-            <li><strong>ColorJourney</strong> (<code>MIT</code>) — Trayectorias perceptuales: <a href="https://github.com/hchiam/colorjourney" target="_blank" rel="noreferrer noopener">https://github.com/hchiam/colorjourney</a></li>
-            <li><strong>Radix Colors</strong> (<code>MIT</code>) — Escala funcional de 12 pasos: <a href="https://github.com/radix-ui/colors" target="_blank" rel="noreferrer noopener">https://github.com/radix-ui/colors</a></li>
-            <li><strong>OKLCH Color Picker</strong> (Evil Martians, <code>MIT</code>) — Recorte a gamut sRGB: <a href="https://github.com/evilmartians/oklch-picker" target="_blank" rel="noreferrer noopener">https://github.com/evilmartians/oklch-picker</a></li>
-            <li><strong>Realtime Colors</strong> (<code>MIT</code>) — Validación visual interactiva: <a href="https://github.com/juxtopposed/realtimecolors" target="_blank" rel="noreferrer noopener">https://github.com/juxtopposed/realtimecolors</a></li>
-            <li><strong>Catppuccin Palette</strong> (<code>MIT</code>) — Paleta Latte/Mocha en preset #15: <a href="https://github.com/catppuccin/palette" target="_blank" rel="noreferrer noopener">https://github.com/catppuccin/palette</a></li>
-            <li><strong>Fontjoy, Typescale y Typewolf</strong> — Referencias tipográficas para <strong>Serifa</strong>: <a href="https://github.com/Jack000/fontjoy" target="_blank" rel="noreferrer noopener">fontjoy</a> · <a href="https://typescale.com/" target="_blank" rel="noreferrer noopener">typescale.com</a> · <a href="https://www.typewolf.com/" target="_blank" rel="noreferrer noopener">typewolf.com</a></li>
-            <li><strong>The Component Gallery</strong> (<code>MIT</code>) y <strong>Laws of UX</strong> (referencia editorial) — Taxonomía y heurísticas: <a href="https://github.com/inbn/component-gallery" target="_blank" rel="noreferrer noopener">component-gallery</a> · <a href="https://lawsofux.com/" target="_blank" rel="noreferrer noopener">lawsofux.com</a></li>
-          </ul>
+        <!-- Créditos y proyectos base -->
+        <section id="creditos" style="border-top:1px solid var(--line);padding-top:1.5rem">
+          <span class="kicker">Atribuciones Obligatorias</span>
+          <h2 class="section-title">Proyectos base, licencias y enlaces</h2>
+          <div class="credits-grid" style="margin-top:0.85rem">
+            <a class="credit-card" href="https://github.com/tailwindlabs/tailwindcss" target="_blank" rel="noreferrer noopener"><strong>Tailwind CSS · MIT</strong><small>Tailwind Labs Inc. — Nostalgia Tailwind Engine</small></a>
+            <a class="credit-card" href="https://github.com/motiondivision/motion" target="_blank" rel="noreferrer noopener"><strong>Framer Motion / Motion · MIT</strong><small>Framer B.V. &amp; Matt Perry — Motor Audaz</small></a>
+            <a class="credit-card" href="https://github.com/twbs/bootstrap" target="_blank" rel="noreferrer noopener"><strong>Bootstrap · MIT</strong><small>Componentes + patrón de docs</small></a>
+            <a class="credit-card" href="https://github.com/angular/components" target="_blank" rel="noreferrer noopener"><strong>Angular Material &amp; CDK · MIT</strong><small>Accesibilidad ARIA + workbench UX</small></a>
+            <a class="credit-card" href="https://astro.build/" target="_blank" rel="noreferrer noopener"><strong>Astro · MIT</strong><small>Inspiración de sitio interactivo</small></a>
+            <a class="credit-card" href="https://github.com/adobe/leonardo" target="_blank" rel="noreferrer noopener"><strong>Adobe Leonardo · Apache-2.0</strong><small>Objetivos WCAG/APCA en Pigmento</small></a>
+            <a class="credit-card" href="https://github.com/material-foundation/material-color-utilities" target="_blank" rel="noreferrer noopener"><strong>Material Color Utilities · Apache-2.0</strong><small>Roles tonales Claro/Oscuro</small></a>
+            <a class="credit-card" href="https://github.com/radix-ui/colors" target="_blank" rel="noreferrer noopener"><strong>Radix Colors · MIT</strong><small>Escala funcional de 12 pasos</small></a>
+            <a class="credit-card" href="https://github.com/hchiam/colorjourney" target="_blank" rel="noreferrer noopener"><strong>ColorJourney · MIT</strong><small>Trayectorias perceptuales</small></a>
+            <a class="credit-card" href="https://github.com/evilmartians/oklch-picker" target="_blank" rel="noreferrer noopener"><strong>OKLCH Picker · MIT</strong><small>Evil Martians — recorte gamut sRGB</small></a>
+            <a class="credit-card" href="https://github.com/juxtopposed/realtimecolors" target="_blank" rel="noreferrer noopener"><strong>Realtime Colors · MIT</strong><small>Previsualización en vivo</small></a>
+            <a class="credit-card" href="https://github.com/catppuccin/palette" target="_blank" rel="noreferrer noopener"><strong>Catppuccin Palette · MIT</strong><small>Latte/Mocha en preset #15</small></a>
+            <a class="credit-card" href="https://github.com/Jack000/fontjoy" target="_blank" rel="noreferrer noopener"><strong>Fontjoy · MIT</strong><small>Heurísticas tipográficas Serifa</small></a>
+            <a class="credit-card" href="https://typescale.com/" target="_blank" rel="noreferrer noopener"><strong>Typescale &amp; Typewolf</strong><small>Escalas fluidas y curación sin Helvetica</small></a>
+            <a class="credit-card" href="https://github.com/inbn/component-gallery" target="_blank" rel="noreferrer noopener"><strong>The Component Gallery · MIT</strong><small>Taxonomía de los 13 componentes</small></a>
+            <a class="credit-card" href="https://lawsofux.com/" target="_blank" rel="noreferrer noopener"><strong>Laws of UX · Referencia editorial</strong><small>Fitts ≥44px, Hick, Jakob</small></a>
+          </div>
         </section>
       </main>
+
+      <!-- Columna derecha estilo Angular/Astro -->
+      <aside class="side-nav docs-toc-right" aria-label="En esta página">
+        <span class="kicker" style="padding:0.2rem 0.6rem">En esta página</span>
+        <a href="#inicio">Quickstart</a>
+        <a href="#presets">30 Presets</a>
+        <a href="#tailwind">Tailwind Engine</a>
+        <a href="#audaz">Audaz</a>
+        <a href="#optica">Motores ópticos</a>
+        <a href="#behemoth">Behemoth</a>
+        <a href="#creditos">Créditos MIT</a>
+      </aside>
     </div>
 
+    <aside class="hud-dock" aria-label="Controles globales en vivo">
+      <button class="mini-pill" data-open-cmd type="button" data-active-preset-name>Nintendo GameCube</button>
+      <label>Opacidad <input id="hud-opacity" type="range" min="20" max="100" value="90" /></label>
+      <label>Radio <input id="hud-radius" type="range" min="0" max="26" value="14" /></label>
+      <span class="ns-badge" data-contrast-badge data-tone="signal">AA</span>
+    </aside>
+
     <footer class="site-footer">
-      <div class="site-wrap footer-grid">
-        <div>
-          <strong style="color: var(--paper);">Nostalgia UI — Documentación</strong>
-          <p style="margin-top: 0.4rem;">Licencia MIT — Lott-Campuzano. Versionado independiente de La Freqüencia.</p>
-        </div>
-        <div>
-          <strong style="color: var(--paper);">Enlaces</strong>
-          <ul style="list-style: none; padding: 0; margin: 0.4rem 0 0; display: grid; gap: 0.3rem;">
-            <li><a href="./index.html">Landing y Motores</a></li>
-            <li><a href="./components.html">Galería de 13 Componentes</a></li>
-            <li><a href="https://github.com/Lott-Campuzano/nostalgia-ui" target="_blank" rel="noreferrer noopener">GitHub: Lott-Campuzano/nostalgia-ui</a></li>
-          </ul>
+      <div class="site-wrap footer-row">
+        <span><strong>Nostalgia UI</strong> · MIT · Lott-Campuzano</span>
+        <div style="display:flex;gap:1rem">
+          <a href="./index.html">Inicio</a>
+          <a href="./components.html">Componentes</a>
+          <a href="https://github.com/Lott-Campuzano/nostalgia-ui" target="_blank" rel="noreferrer noopener">GitHub ↗</a>
         </div>
       </div>
     </footer>
