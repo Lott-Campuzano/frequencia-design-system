@@ -102,7 +102,9 @@ let state = {
   radiusPx: 14,
   mediaRadiusPx: 12,
   fractalGlass: "extra-claro",
+  fractalPage: false,
   bokehMode: "movimiento",
+  bokehPage: false,
   bokehLowPower: false,
 };
 
@@ -133,8 +135,11 @@ function applyThemeState(opts = {}) {
   root.dataset.mode = state.mode;
   root.dataset.fontPreset = state.fontPreset;
   root.dataset.crt = preset.crtScanlines ? "true" : "false";
+  root.dataset.fractal = state.fractalPage ? "on" : "off";
   root.dataset.fractalGlass = state.fractalGlass;
+  root.dataset.bokeh = state.bokehPage ? "on" : "off";
   root.dataset.bokehMode = state.bokehMode;
+  root.dataset.bokehLowPower = state.bokehLowPower ? "true" : "false";
 
   const map = {
     "--ink": pal.ink,
@@ -211,8 +216,12 @@ function applyThemeState(opts = {}) {
         : `Cruzada · ${fontPreset.typography.fontsLabel}`;
   }
 
+  if (typeof syncOpticalPreviews === "function") syncOpticalPreviews();
+
   if (!opts.silent) saveState();
 }
+
+let syncOpticalPreviews = null;
 
 function selectPreset(id, { useShowcaseMode = true } = {}) {
   const p = getPreset(id);
@@ -509,67 +518,196 @@ function bindInteractiveToys() {
   document.getElementById("open-demo-modal")?.addEventListener("click", () => { playTactileClick(510); modal?.showModal(); });
   document.getElementById("close-demo-modal")?.addEventListener("click", () => modal?.close());
 
-  // Fractal 24-Glass interactive pills + live lens
+  // Fractal 24-Glass: motor óptico SVG real (feTurbulence + feDisplacementMap + RGB chroma) + lente móvil
   const glassHost = document.getElementById("fractal-pills");
+  const fractalCanvas = document.getElementById("fractal-canvas");
   const lens = document.getElementById("fractal-lens");
+  const glassTitle = document.getElementById("fractal-title");
   const glassMeta = document.getElementById("fractal-meta");
+  const fractalPageBtn = document.getElementById("fractal-page-toggle");
+
+  const FRACTAL_TURB_MAP = {
+    clear: ["0.008 0.008", 1, 14],
+    fluted: ["0.11 0.002", 1, 34],
+    rain: ["0.075 0.012", 2, 26],
+    hammered: ["0.045 0.045", 2, 30],
+    frosted: ["0.18 0.18", 3, 12],
+    "wire-mesh": ["0.06 0.06", 2, 16],
+    lacquered: ["0.005 0.005", 1, 6],
+    tinted: ["0.012 0.012", 1, 18],
+    sandblasted: ["0.26 0.26", 4, 14],
+    "ice-frost": ["0.09 0.06", 3, 24],
+    crackle: ["0.055 0.055", 4, 42],
+    bubble: ["0.032 0.032", 2, 32],
+    "orange-peel": ["0.12 0.12", 2, 20],
+    "fine-martele": ["0.095 0.095", 2, 22],
+    stucco: ["0.14 0.08", 3, 18],
+    lattice: ["0.05 0.05", 2, 24],
+    dichroic: ["0.018 0.018", 2, 28],
+    "antique-mirror": ["0.025 0.025", 3, 16],
+    "anti-reflective": ["0.006 0.006", 1, 8],
+    silkscreen: ["0.08 0.08", 2, 14],
+    beveled: ["0.02 0.004", 1, 38],
+    "fabric-paper": ["0.16 0.05", 3, 14],
+    "cast-mold": ["0.022 0.016", 2, 40],
+    opaline: ["0.15 0.15", 2, 10],
+  };
+
+  function applyFractalGlassVisual(g) {
+    if (!lens || !g) return;
+    lens.dataset.glass = g.id;
+    const chromaPx = Math.max(0.8, Number((g.chromaEdge * 9).toFixed(1)));
+    lens.style.setProperty("--lens-chroma", `${chromaPx}px`);
+    if (glassTitle) glassTitle.textContent = g.label;
+    if (glassMeta) {
+      glassMeta.textContent = `IOR ${g.ior} · refract ${g.refractionPx}px · blur ${g.blurPx}px · chroma ${g.chromaEdge}`;
+    }
+
+    // Actualizar filtro SVG real (<feTurbulence> + <feDisplacementMap> + <feGaussianBlur> + RGB <feOffset>)
+    const turb = document.getElementById("fractal-turb");
+    const disp = document.getElementById("fractal-disp");
+    const blurNode = document.getElementById("fractal-blur-node");
+    const chromaR = document.getElementById("fractal-chroma-r");
+    const chromaB = document.getElementById("fractal-chroma-b");
+    const [freq, oct, scale] = FRACTAL_TURB_MAP[g.pattern] || ["0.015 0.015", 2, g.refractionPx];
+    turb?.setAttribute("baseFrequency", freq);
+    turb?.setAttribute("numOctaves", String(oct));
+    disp?.setAttribute("scale", String(scale));
+    blurNode?.setAttribute("stdDeviation", String(Number((g.blurPx * 0.24).toFixed(2))));
+    chromaR?.setAttribute("dx", String(-chromaPx));
+    chromaB?.setAttribute("dx", String(chromaPx));
+  }
+
   if (glassHost && lens) {
     glassHost.innerHTML = "";
     for (const g of FULL_FRACTAL_GLASSES) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "mini-pill";
+      btn.dataset.fractalPick = g.id;
       btn.textContent = g.label;
       btn.setAttribute("aria-pressed", g.id === state.fractalGlass ? "true" : "false");
       btn.addEventListener("click", () => {
         state.fractalGlass = g.id;
         playTactileClick(640);
-        lens.dataset.pattern = g.pattern;
-        lens.style.setProperty("--lens-blur", `${g.blurPx}px`);
-        lens.style.setProperty("--lens-chroma", `${Math.max(1, Math.round(g.chromaEdge * 12))}px`);
-        if (glassMeta) glassMeta.textContent = `${g.label} · IOR ${g.ior} · blur ${g.blurPx}px · chroma ${g.chromaEdge}`;
-        for (const b of glassHost.querySelectorAll(".mini-pill")) b.setAttribute("aria-pressed", b === btn ? "true" : "false");
         applyThemeState();
       });
       glassHost.appendChild(btn);
     }
+
+    // Mover el lente Fractal sobre el popote al desplazar el cursor
+    const clipRect = document.getElementById("fractal-clip-rect");
+    fractalCanvas?.addEventListener("pointermove", (e) => {
+      const rect = fractalCanvas.getBoundingClientRect();
+      const ratio = Math.max(0.02, Math.min(0.35, (e.clientX - rect.left) / rect.width - 0.315));
+      lens.style.setProperty("--lens-left", `${(ratio * 100).toFixed(1)}%`);
+      clipRect?.setAttribute("x", String(Math.round(ratio * 420)));
+    });
+
+    fractalPageBtn?.addEventListener("click", () => {
+      state.fractalPage = !state.fractalPage;
+      playTactileClick(560);
+      applyThemeState();
+    });
   }
 
-  // Bokeh 7-Mode interactive optical viewport
+  // Bokeh 7-Mode: motor óptico real (7 modos diferenciados + foco interactivo por cursor + capa global)
   const bokehHost = document.getElementById("bokeh-pills");
   const bokehView = document.getElementById("bokeh-viewport");
   const bokehHud = document.getElementById("bokeh-hud");
   const lowPowerBtn = document.getElementById("bokeh-lowpower");
+  const bokehPageBtn = document.getElementById("bokeh-page-toggle");
+  const bokehMotionStd = document.getElementById("bokeh-motion-std");
+
+  const syncBokehVisual = (m) => {
+    if (!bokehView || !m) return;
+    const r = state.bokehLowPower ? Math.min(m.radiusPx, m.lowPowerCap) : m.radiusPx;
+    bokehView.dataset.bokehPreview = m.id;
+    bokehView.style.setProperty("--orb-blur", `${r}px`);
+    document.documentElement.style.setProperty("--bokeh-radius", `${r}px`);
+    bokehMotionStd?.setAttribute("stdDeviation", `${Math.max(4, Math.round(r * 1.25))} 0.5`);
+    if (bokehHud) {
+      const hint = m.id === "selectivo" || m.id === "radial" ? " · mueve el cursor" : "";
+      bokehHud.textContent = `${m.label} · f/${m.aperture} · ${r}px${state.bokehLowPower ? " (lowPower)" : ""}${hint}`;
+    }
+  };
+
   if (bokehHost && bokehView) {
-    const syncBokeh = (m) => {
-      const r = state.bokehLowPower ? Math.min(m.radiusPx, m.lowPowerCap) : m.radiusPx;
-      bokehView.dataset.bokehPreview = m.id;
-      bokehView.style.setProperty("--orb-blur", `${r}px`);
-      if (bokehHud) bokehHud.textContent = `${m.label} · f/${m.aperture} · ${r}px${state.bokehLowPower ? " (lowPower)" : ""}`;
-    };
     bokehHost.innerHTML = "";
     for (const m of FULL_BOKEH_MODES) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "mini-pill";
+      btn.dataset.bokehPick = m.id;
       btn.textContent = m.label;
       btn.setAttribute("aria-pressed", m.id === state.bokehMode ? "true" : "false");
       btn.addEventListener("click", () => {
         state.bokehMode = m.id;
         playTactileClick(500);
-        syncBokeh(m);
-        for (const b of bokehHost.querySelectorAll(".mini-pill")) b.setAttribute("aria-pressed", b === btn ? "true" : "false");
         applyThemeState();
       });
       bokehHost.appendChild(btn);
     }
+
+    // Foco interactivo en Selectivo y Radial
+    bokehView.addEventListener("pointermove", (e) => {
+      const rect = bokehView.getBoundingClientRect();
+      const fx = `${Math.max(10, Math.min(90, ((e.clientX - rect.left) / rect.width) * 100)).toFixed(1)}%`;
+      const fy = `${Math.max(12, Math.min(88, ((e.clientY - rect.top) / rect.height) * 100)).toFixed(1)}%`;
+      bokehView.style.setProperty("--fx", fx);
+      bokehView.style.setProperty("--fy", fy);
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!state.bokehPage) return;
+      const fx = `${((e.clientX / Math.max(1, window.innerWidth)) * 100).toFixed(1)}%`;
+      const fy = `${((e.clientY / Math.max(1, window.innerHeight)) * 100).toFixed(1)}%`;
+      document.documentElement.style.setProperty("--bokeh-focal-x", fx);
+      document.documentElement.style.setProperty("--bokeh-focal-y", fy);
+    });
+
     lowPowerBtn?.addEventListener("click", () => {
       state.bokehLowPower = !state.bokehLowPower;
-      lowPowerBtn.setAttribute("aria-pressed", state.bokehLowPower ? "true" : "false");
-      syncBokeh(FULL_BOKEH_MODES.find((b) => b.id === state.bokehMode) || FULL_BOKEH_MODES[0]);
+      playTactileClick(470);
+      applyThemeState();
     });
-    syncBokeh(FULL_BOKEH_MODES[0]);
+
+    bokehPageBtn?.addEventListener("click", () => {
+      state.bokehPage = !state.bokehPage;
+      playTactileClick(520);
+      applyThemeState();
+    });
   }
+
+  syncOpticalPreviews = () => {
+    const activeGlass = FULL_FRACTAL_GLASSES.find((g) => g.id === state.fractalGlass) || FULL_FRACTAL_GLASSES[0];
+    applyFractalGlassVisual(activeGlass);
+    if (glassHost) {
+      for (const b of glassHost.querySelectorAll("[data-fractal-pick]")) {
+        b.setAttribute("aria-pressed", b.dataset.fractalPick === activeGlass.id ? "true" : "false");
+      }
+    }
+    if (fractalPageBtn) {
+      fractalPageBtn.textContent = `Página: ${state.fractalPage ? "ON" : "OFF"}`;
+      fractalPageBtn.setAttribute("aria-pressed", state.fractalPage ? "true" : "false");
+    }
+
+    const activeBokeh = FULL_BOKEH_MODES.find((b) => b.id === state.bokehMode) || FULL_BOKEH_MODES[0];
+    syncBokehVisual(activeBokeh);
+    if (bokehHost) {
+      for (const b of bokehHost.querySelectorAll("[data-bokeh-pick]")) {
+        b.setAttribute("aria-pressed", b.dataset.bokehPick === activeBokeh.id ? "true" : "false");
+      }
+    }
+    if (lowPowerBtn) {
+      lowPowerBtn.setAttribute("aria-pressed", state.bokehLowPower ? "true" : "false");
+    }
+    if (bokehPageBtn) {
+      bokehPageBtn.textContent = `Página: ${state.bokehPage ? "ON" : "OFF"}`;
+      bokehPageBtn.setAttribute("aria-pressed", state.bokehPage ? "true" : "false");
+    }
+  };
+  syncOpticalPreviews();
 
   // Pigmento live contrast + 12-step visual ramp
   const fgEl = document.getElementById("pigmento-fg");

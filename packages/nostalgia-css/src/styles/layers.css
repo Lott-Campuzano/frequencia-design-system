@@ -21,6 +21,8 @@
 @import "../components/slider.css";
 @import "../components/badge.css";
 @import "../components/list.css";
+@import "./fractal.css";
+@import "./bokeh.css";
 @import "../audaz/audaz.css";
 
 @layer reset {

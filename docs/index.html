@@ -13,6 +13,7 @@
   <body>
     <a class="skip-link" href="#main">Ir al contenido</a>
     <div class="crt-scanlines" aria-hidden="true"></div>
+    <div class="ns-bokeh-layer" aria-hidden="true"></div>
     <div class="ns-scroll-progress" data-audaz-scroll="progress" aria-hidden="true"></div>
 
     <!-- Header 60px (Astro + Angular + Bootstrap) -->
@@ -192,44 +193,142 @@
               <div id="toast-slot" style="display:flex;flex-wrap:wrap;gap:0.4rem"></div>
             </article>
 
-            <!-- 2. FRACTAL (24 CRISTALES) -->
+            <!-- 2. FRACTAL (24 CRISTALES + REFRACCIÓN POPOTE SVG REAL) -->
             <article class="bento-tile bento-span-5">
               <div class="tile-top">
                 <div>
                   <span class="kicker">Motor 02 · Cristal</span>
                   <h3 class="tile-title">Fractal · 24 Cristales</h3>
                 </div>
-                <span class="kbd-tag">IOR + Chroma</span>
+                <button id="fractal-page-toggle" class="mini-pill" aria-pressed="false" type="button">Página: OFF</button>
               </div>
 
-              <div class="fractal-canvas">
-                <div class="fractal-stripes" aria-hidden="true"></div>
-                <div id="fractal-lens" class="fractal-lens" data-pattern="clear" data-audaz="spatial">
-                  <strong style="display:block;font-size:0.9rem">Lente Fractal</strong>
-                  <small id="fractal-meta" style="font-family:var(--font-mono);font-size:0.72rem;opacity:0.9">
-                    Extra claro · IOR 1.52 · blur 6px
-                  </small>
+              <div id="fractal-canvas" class="fractal-canvas" title="Mueve el cursor para desplazar el lente sobre el popote">
+                <svg class="fractal-svg" viewBox="0 0 420 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="fr-bg" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#1b1440" />
+                      <stop offset="48%" stop-color="#6d28d9" />
+                      <stop offset="100%" stop-color="#0ea5e9" />
+                    </linearGradient>
+                    <linearGradient id="fr-straw" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#ff4d6d" />
+                      <stop offset="50%" stop-color="#fde047" />
+                      <stop offset="100%" stop-color="#ff4d6d" />
+                    </linearGradient>
+                    <clipPath id="fr-pane-clip">
+                      <rect id="fractal-clip-rect" x="78" y="16" width="264" height="148" rx="18" />
+                    </clipPath>
+                    <filter id="fractal-refract" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+                      <feTurbulence id="fractal-turb" type="fractalNoise" baseFrequency="0.015 0.015" numOctaves="2" seed="7" result="noise" />
+                      <feDisplacementMap id="fractal-disp" in="SourceGraphic" in2="noise" scale="22" xChannelSelector="R" yChannelSelector="G" result="warped" />
+                      <feGaussianBlur id="fractal-blur-node" in="warped" stdDeviation="1.4" result="blurred" />
+                      <feOffset id="fractal-chroma-r" in="blurred" dx="-2.2" dy="0" result="rShift" />
+                      <feColorMatrix in="rShift" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="redOnly" />
+                      <feOffset id="fractal-chroma-b" in="blurred" dx="2.2" dy="0" result="bShift" />
+                      <feColorMatrix in="bShift" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" result="cyanOnly" />
+                      <feBlend in="redOnly" in2="cyanOnly" mode="screen" />
+                    </filter>
+                    <g id="fractal-scene-content">
+                      <rect width="420" height="180" fill="url(#fr-bg)" />
+                      <!-- Cuadrícula geométrica para evidenciar distorsión -->
+                      <g stroke="rgba(255,255,255,0.22)" stroke-width="1">
+                        <line x1="0" y1="36" x2="420" y2="36" /><line x1="0" y1="72" x2="420" y2="72" />
+                        <line x1="0" y1="108" x2="420" y2="108" /><line x1="0" y1="144" x2="420" y2="144" />
+                        <line x1="60" y1="0" x2="60" y2="180" /><line x1="120" y1="0" x2="120" y2="180" />
+                        <line x1="180" y1="0" x2="180" y2="180" /><line x1="240" y1="0" x2="240" y2="180" />
+                        <line x1="300" y1="0" x2="300" y2="180" /><line x1="360" y1="0" x2="360" y2="180" />
+                      </g>
+                      <circle cx="96" cy="48" r="32" fill="#f43f5e" opacity="0.88" />
+                      <circle cx="330" cy="130" r="38" fill="#22d3ee" opacity="0.85" />
+                      <!-- Popote diagonal que se refracta visiblemente al atravesar el cristal -->
+                      <g transform="rotate(-24 210 90)">
+                        <rect x="20" y="76" width="380" height="22" rx="11" fill="url(#fr-straw)" />
+                        <rect x="20" y="80" width="380" height="5" rx="2.5" fill="rgba(255,255,255,0.65)" />
+                      </g>
+                      <text x="210" y="62" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="22" font-weight="800" letter-spacing="3">FRACTAL · 140.1</text>
+                    </g>
+                  </defs>
+                  <!-- Escena nítida original -->
+                  <use href="#fractal-scene-content" />
+                  <!-- Escena refractada dentro del cristal -->
+                  <g clip-path="url(#fr-pane-clip)">
+                    <use href="#fractal-scene-content" filter="url(#fractal-refract)" />
+                  </g>
+                </svg>
+
+                <!-- Superposición de textura de cristal (24 patrones reales) -->
+                <div id="fractal-lens" class="fractal-lens-overlay" data-glass="extra-claro">
+                  <div class="fractal-caption">
+                    <strong id="fractal-title" style="font-size:0.84rem">Extra claro</strong>
+                    <small id="fractal-meta" style="font-family:var(--font-mono);font-size:0.68rem">IOR 1.52 · refract 22px · chroma 0.14</small>
+                  </div>
                 </div>
               </div>
 
-              <div id="fractal-pills" class="pill-scroll" style="max-height:82px;overflow-y:auto"></div>
+              <div id="fractal-pills" class="pill-scroll" style="max-height:92px;overflow-y:auto"></div>
             </article>
 
-            <!-- 3. BOKEH (7 MODOS) -->
+            <!-- 3. BOKEH (7 MODOS ÓPTICOS REALES + FOCO POR CURSOR) -->
             <article class="bento-tile bento-span-5">
               <div class="tile-top">
                 <div>
                   <span class="kicker">Motor 03 · Óptica</span>
                   <h3 class="tile-title">Bokeh · 7 Modos</h3>
                 </div>
-                <button id="bokeh-lowpower" class="mini-pill" aria-pressed="false" type="button">Low Power</button>
+                <div style="display:flex;gap:0.35rem">
+                  <button id="bokeh-lowpower" class="mini-pill" aria-pressed="false" type="button">Low Power</button>
+                  <button id="bokeh-page-toggle" class="mini-pill" aria-pressed="false" type="button">Página: OFF</button>
+                </div>
               </div>
 
-              <div id="bokeh-viewport" class="bokeh-viewport" data-bokeh-preview="movimiento">
-                <span class="bokeh-orb bokeh-orb-1"></span>
-                <span class="bokeh-orb bokeh-orb-2"></span>
-                <span class="bokeh-orb bokeh-orb-3"></span>
-                <span class="bokeh-orb bokeh-orb-4"></span>
+              <div id="bokeh-viewport" class="bokeh-viewport" data-bokeh-preview="movimiento" title="Mueve el cursor para enfocar en Selectivo / Radial">
+                <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+                  <defs>
+                    <filter id="bokeh-motion-svg">
+                      <feGaussianBlur id="bokeh-motion-std" in="SourceGraphic" stdDeviation="16 0.5" />
+                    </filter>
+                  </defs>
+                </svg>
+
+                <!-- Capa base nítida -->
+                <div class="bokeh-scene bokeh-scene-sharp" aria-hidden="true">
+                  <div class="bokeh-grid-lines"></div>
+                  <span class="bokeh-light bl-1"></span>
+                  <span class="bokeh-light bl-2"></span>
+                  <span class="bokeh-light bl-3"></span>
+                  <span class="bokeh-light bl-4"></span>
+                  <span class="bokeh-light bl-5"></span>
+                  <span class="bokeh-light bl-6"></span>
+                  <div class="bokeh-horizon">
+                    <span>50mm · F/1.4</span>
+                    <strong>NOSTALGIA OPTICS</strong>
+                  </div>
+                </div>
+
+                <!-- Capa óptica desenfocada + máscara por modo -->
+                <div class="bokeh-scene bokeh-scene-blur" aria-hidden="true">
+                  <div class="bokeh-grid-lines"></div>
+                  <span class="bokeh-light bl-1"></span>
+                  <span class="bokeh-light bl-2"></span>
+                  <span class="bokeh-light bl-3"></span>
+                  <span class="bokeh-light bl-4"></span>
+                  <span class="bokeh-light bl-5"></span>
+                  <span class="bokeh-light bl-6"></span>
+                  <div class="bokeh-horizon">
+                    <span>50mm · F/1.4</span>
+                    <strong>NOSTALGIA OPTICS</strong>
+                  </div>
+                </div>
+
+                <!-- Sujeto nítido en primer plano (brilla en modo Fondo) -->
+                <div class="bokeh-fg-subject">
+                  <span>● EN FOCO</span>
+                </div>
+
+                <!-- Retícula interactiva para Selectivo / Radial -->
+                <div class="bokeh-reticle" aria-hidden="true"></div>
+
                 <span id="bokeh-hud" class="bokeh-hud">Movimiento · f/2.8 · 14px</span>
               </div>
 

@@ -643,117 +643,260 @@
     color: var(--on-signal);
   }
 
-  /* Fractal 24-Glass Live Visual Stage */
+  /* ---------- FRACTAL: 24 CRISTALES + REFRACCIÓN SVG REAL ---------- */
   .fractal-canvas {
     position: relative;
-    min-height: 170px;
+    height: 184px;
     border-radius: var(--ui-radius-media);
     overflow: hidden;
-    display: grid;
-    place-items: center;
-    padding: 1.15rem;
-    background:
-      linear-gradient(125deg, #ff4d6d 0%, #7c3aed 38%, #06b6d4 72%, #f59e0b 100%);
+    border: 1px solid var(--line-strong);
+    cursor: ew-resize;
+    user-select: none;
   }
-  .fractal-stripes {
+  .fractal-svg {
     position: absolute;
     inset: 0;
-    opacity: 0.35;
-    background: repeating-linear-gradient(
-      45deg,
-      rgb(255 255 255 / 0.45) 0 10px,
-      transparent 10px 22px
-    );
+    width: 100%;
+    height: 100%;
+    display: block;
   }
-  .fractal-lens {
-    position: relative;
+  .fractal-lens-overlay {
+    position: absolute;
+    top: 14px;
+    bottom: 14px;
+    left: var(--lens-left, 18.5%);
+    width: 63%;
     z-index: 2;
-    width: min(100%, 320px);
-    padding: 1rem 1.15rem;
     border-radius: var(--ui-radius);
-    border: 1.5px solid rgb(255 255 255 / 0.48);
-    background: rgb(var(--surface-rgb) / 0.42);
-    backdrop-filter: blur(var(--lens-blur, 10px)) saturate(1.45);
-    -webkit-backdrop-filter: blur(var(--lens-blur, 10px)) saturate(1.45);
+    border: 1.5px solid rgb(255 255 255 / 0.55);
+    padding: 0.7rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.12rem;
+    color: #ffffff;
+    text-shadow: 0 1px 4px rgb(0 0 0 / 0.75);
+    pointer-events: none;
     box-shadow:
-      calc(var(--lens-chroma, 2px) * -1) 0 0 rgb(255 56 96 / 0.55),
-      var(--lens-chroma, 2px) 0 0 rgb(56 189 248 / 0.55),
-      0 14px 34px rgb(0 0 0 / 0.32),
-      inset 0 1px 0 rgb(255 255 255 / 0.65);
-    color: var(--paper);
-    transition: backdrop-filter 220ms ease, box-shadow 220ms ease, background-image 220ms ease;
+      calc(var(--lens-chroma, 2px) * -1) 0 0 rgb(255 48 96 / 0.75),
+      var(--lens-chroma, 2px) 0 0 rgb(48 210 255 / 0.75),
+      inset 0 1px 0 rgb(255 255 255 / 0.75),
+      0 12px 30px rgb(0 0 0 / 0.4);
+    transition: background 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
   }
-  .fractal-lens[data-pattern="ribbed"] {
-    background-image: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.2) 0 4px, transparent 4px 10px);
-  }
-  .fractal-lens[data-pattern="rain"] {
-    background-image: repeating-linear-gradient(175deg, rgb(255 255 255 / 0.22) 0 2px, transparent 2px 14px);
-  }
-  .fractal-lens[data-pattern="dichroic"] {
-    background-image: linear-gradient(125deg, rgb(255 0 128 / 0.24), rgb(0 220 255 / 0.24), rgb(255 215 0 / 0.2));
-  }
-  .fractal-lens[data-pattern="mesh"],
-  .fractal-lens[data-pattern="lattice"] {
-    background-image:
-      linear-gradient(rgb(255 255 255 / 0.16) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(255 255 255 / 0.16) 1px, transparent 1px);
-    background-size: 12px 12px;
-  }
-  .fractal-lens[data-pattern="crackle"],
-  .fractal-lens[data-pattern="hammered"],
-  .fractal-lens[data-pattern="bubble"] {
-    background-image: radial-gradient(circle at 20% 30%, rgb(255 255 255 / 0.26) 0 8px, transparent 9px),
-      radial-gradient(circle at 75% 65%, rgb(255 255 255 / 0.2) 0 11px, transparent 12px);
+  .fractal-caption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    align-self: flex-start;
+    padding: 0.34rem 0.62rem;
+    border-radius: 10px;
+    background: rgb(10 11 20 / 0.72);
+    border: 1px solid rgb(255 255 255 / 0.22);
+    color: #ffffff;
+    text-shadow: none;
   }
 
-  /* Bokeh 7-Mode Optical Viewport */
+  /* 24 recetas ópticas sobre el cristal Fractal */
+  .fractal-lens-overlay[data-glass="extra-claro"] { background: linear-gradient(140deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.04)); }
+  .fractal-lens-overlay[data-glass="acanalado"] { background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.34) 0 4px, rgb(0 0 0 / 0.18) 4px 8px, rgb(255 255 255 / 0.12) 8px 12px); }
+  .fractal-lens-overlay[data-glass="lluvia-cascada"] { background: repeating-linear-gradient(174deg, rgb(255 255 255 / 0.28) 0 2px, transparent 2px 11px), radial-gradient(ellipse 3px 12px at 26% 32%, rgb(255 255 255 / 0.55), transparent 70%), radial-gradient(ellipse 3px 14px at 72% 64%, rgb(255 255 255 / 0.45), transparent 70%); }
+  .fractal-lens-overlay[data-glass="martillado"] { background: radial-gradient(circle at 28% 28%, rgb(255 255 255 / 0.36) 0 4px, rgb(0 0 0 / 0.2) 6px, transparent 10px), radial-gradient(circle at 75% 75%, rgb(255 255 255 / 0.28) 0 5px, transparent 11px); background-size: 20px 20px; }
+  .fractal-lens-overlay[data-glass="esmerilado"] { background: rgb(245 248 255 / 0.48); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .fractal-lens-overlay[data-glass="laminado-malla"] { background: linear-gradient(45deg, rgb(255 255 255 / 0.42) 1px, transparent 1px), linear-gradient(-45deg, rgb(255 255 255 / 0.42) 1px, transparent 1px), rgb(15 20 35 / 0.18); background-size: 14px 14px, 14px 14px, 100% 100%; }
+  .fractal-lens-overlay[data-glass="lacado"] { background: linear-gradient(132deg, rgb(255 255 255 / 0.55) 0 38%, rgb(255 255 255 / 0.08) 40% 100%); border-color: rgb(255 255 255 / 0.85); }
+  .fractal-lens-overlay[data-glass="tintado"] { background: linear-gradient(145deg, rgb(var(--signal-rgb, 157 140 255) / 0.56), rgb(20 12 45 / 0.42)); }
+  .fractal-lens-overlay[data-glass="arenado"] { background: radial-gradient(rgb(255 255 255 / 0.35) 0.9px, transparent 1px), radial-gradient(rgb(0 0 0 / 0.28) 0.9px, transparent 1px), rgb(235 238 245 / 0.34); background-size: 5px 5px, 7px 7px, 100% 100%; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .fractal-lens-overlay[data-glass="escarchado"] { background: radial-gradient(circle at 22% 38%, rgb(225 248 255 / 0.65) 0 1.5px, transparent 4px), radial-gradient(circle at 78% 70%, rgb(165 228 255 / 0.55) 0 2px, transparent 5px), linear-gradient(125deg, rgb(200 240 255 / 0.44), rgb(150 215 255 / 0.22)); background-size: 13px 13px, 17px 17px, 100% 100%; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .fractal-lens-overlay[data-glass="crackelado"] { background: conic-gradient(from 25deg at 45% 55%, rgb(255 255 255 / 0.38) 0 40deg, transparent 41deg 155deg, rgb(255 255 255 / 0.28) 156deg 210deg, transparent 211deg 360deg), linear-gradient(62deg, transparent 47%, rgb(255 255 255 / 0.65) 48% 50%, transparent 51%), linear-gradient(-40deg, transparent 48%, rgb(255 255 255 / 0.45) 49% 50%, transparent 51%); background-size: 26px 26px, 30px 30px, 38px 38px; }
+  .fractal-lens-overlay[data-glass="burbuja"] { background: radial-gradient(circle at 28% 30%, rgb(255 255 255 / 0.65) 0 2.5px, rgb(255 255 255 / 0.14) 5px, transparent 7px), radial-gradient(circle at 75% 68%, rgb(255 255 255 / 0.55) 0 3.5px, rgb(255 255 255 / 0.12) 7px, transparent 9px); background-size: 22px 22px; }
+  .fractal-lens-overlay[data-glass="piel-de-naranja"] { background: radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0.3) 0 2px, rgb(0 0 0 / 0.18) 4px, transparent 6px), rgb(255 200 130 / 0.16); background-size: 9px 9px, 100% 100%; }
+  .fractal-lens-overlay[data-glass="martele-fino"] { background: radial-gradient(circle at 35% 35%, rgb(255 255 255 / 0.34) 0 1.8px, transparent 4.5px); background-size: 8px 8px; }
+  .fractal-lens-overlay[data-glass="estuco"] { background: radial-gradient(ellipse 9px 4px at 30% 40%, rgb(255 255 255 / 0.32), transparent 70%), radial-gradient(ellipse 6px 10px at 75% 65%, rgb(0 0 0 / 0.24), transparent 70%), rgb(235 230 220 / 0.32); background-size: 16px 16px, 16px 16px, 100% 100%; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .fractal-lens-overlay[data-glass="enrejado"] { background: linear-gradient(to right, rgb(255 255 255 / 0.38) 1px, transparent 1px), linear-gradient(to bottom, rgb(255 255 255 / 0.38) 1px, transparent 1px); background-size: 15px 15px; }
+  .fractal-lens-overlay[data-glass="diacroico"] { background: linear-gradient(122deg, rgb(255 0 144 / 0.45) 0%, rgb(0 232 255 / 0.42) 45%, rgb(255 215 0 / 0.4) 80%, rgb(160 80 255 / 0.42) 100%); mix-blend-mode: hard-light; }
+  .fractal-lens-overlay[data-glass="espejo-antiguo"] { background: radial-gradient(circle at 16% 20%, rgb(196 152 82 / 0.62), transparent 48%), radial-gradient(circle at 84% 80%, rgb(92 70 42 / 0.68), transparent 54%), linear-gradient(145deg, rgb(228 214 185 / 0.36), rgb(48 40 30 / 0.45)); }
+  .fractal-lens-overlay[data-glass="antirreflejante"] { background: rgb(14 18 28 / 0.14); border-color: rgb(255 255 255 / 0.22); box-shadow: none; }
+  .fractal-lens-overlay[data-glass="serigrafiado"] { background: radial-gradient(rgb(255 255 255 / 0.52) 1.7px, transparent 1.8px), rgb(20 20 35 / 0.24); background-size: 7px 7px, 100% 100%; }
+  .fractal-lens-overlay[data-glass="biselado"] { background: linear-gradient(135deg, rgb(255 255 255 / 0.4) 0 12%, transparent 14% 86%, rgb(0 0 0 / 0.35) 88% 100%); box-shadow: inset 5px 5px 0 rgb(255 255 255 / 0.55), inset -5px -5px 0 rgb(0 0 0 / 0.38), -4px 0 0 rgb(255 48 96 / 0.8), 4px 0 0 rgb(48 210 255 / 0.8); }
+  .fractal-lens-overlay[data-glass="laminado-tela-papel"] { background: repeating-linear-gradient(0deg, rgb(255 248 232 / 0.26) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgb(255 248 232 / 0.22) 0 1px, transparent 1px 5px), rgb(245 238 220 / 0.36); backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px); }
+  .fractal-lens-overlay[data-glass="fundido-molde"] { background: radial-gradient(ellipse 60% 35% at 32% 30%, rgb(255 255 255 / 0.38), transparent 65%), radial-gradient(ellipse 55% 40% at 72% 72%, rgb(0 0 0 / 0.25), transparent 65%); }
+  .fractal-lens-overlay[data-glass="opalino"] { background: linear-gradient(150deg, rgb(255 255 255 / 0.68), rgb(225 236 255 / 0.52)); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+
+  /* ---------- BOKEH: 7 MODOS ÓPTICOS REALES + FOCO INTERACTIVO ---------- */
   .bokeh-viewport {
     position: relative;
-    min-height: 155px;
+    height: 184px;
     border-radius: var(--ui-radius-media);
     overflow: hidden;
-    background: #0c0d14;
+    background: #0a0b14;
     border: 1px solid var(--line-strong);
-    display: grid;
-    place-items: center;
+    cursor: crosshair;
+    --fx: 50%;
+    --fy: 50%;
+    --orb-blur: 14px;
   }
-  .bokeh-orb {
+
+  .bokeh-scene {
+    position: absolute;
+    inset: 0;
+    background: #0a0b14;
+    transition: filter 220ms ease, transform 240ms var(--spring-snap), opacity 220ms ease;
+  }
+  .bokeh-grid-lines {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(rgb(255 255 255 / 0.14) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.14) 1px, transparent 1px),
+      radial-gradient(ellipse at 50% 100%, rgb(var(--signal-rgb, 157 140 255) / 0.34), transparent 72%);
+    background-size: 24px 24px, 24px 24px, 100% 100%;
+  }
+  .bokeh-light {
     position: absolute;
     border-radius: 999px;
-    filter: blur(var(--orb-blur, 14px));
-    opacity: 0.82;
-    transition: filter 260ms ease, transform 320ms var(--spring-snap), border-radius 260ms ease;
+    transition: transform 240ms var(--spring-snap), clip-path 220ms ease, box-shadow 220ms ease;
   }
-  .bokeh-orb-1 { width: 84px; height: 84px; top: 14%; left: 12%; background: #ff5e84; }
-  .bokeh-orb-2 { width: 108px; height: 108px; bottom: 8%; right: 14%; background: var(--signal); }
-  .bokeh-orb-3 { width: 64px; height: 64px; top: 28%; right: 32%; background: #38bdf8; }
-  .bokeh-orb-4 { width: 54px; height: 54px; bottom: 18%; left: 36%; background: #facc15; }
+  .bl-1 { width: 42px; height: 42px; top: 14%; left: 10%; background: #ff4d7d; color: #ff4d7d; box-shadow: 0 0 18px #ff4d7d; }
+  .bl-2 { width: 54px; height: 54px; top: 18%; right: 12%; background: #38bdf8; color: #38bdf8; box-shadow: 0 0 22px #38bdf8; }
+  .bl-3 { width: 34px; height: 34px; bottom: 18%; left: 22%; background: #facc15; color: #facc15; box-shadow: 0 0 18px #facc15; }
+  .bl-4 { width: 48px; height: 48px; bottom: 14%; right: 20%; background: #a855f7; color: #a855f7; box-shadow: 0 0 22px #a855f7; }
+  .bl-5 { width: 26px; height: 26px; top: 44%; left: 38%; background: #34d399; color: #34d399; box-shadow: 0 0 16px #34d399; }
+  .bl-6 { width: 30px; height: 30px; top: 36%; right: 36%; background: #fb923c; color: #fb923c; box-shadow: 0 0 16px #fb923c; }
 
-  .bokeh-viewport[data-bokeh-preview="movimiento"] .bokeh-orb {
-    transform: scaleX(2.1) skewX(-12deg);
+  .bokeh-horizon {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-family: var(--font-mono);
+    gap: 0.2rem;
+    text-shadow: 0 2px 10px rgb(0 0 0 / 0.85);
   }
-  .bokeh-viewport[data-bokeh-preview="radial"] .bokeh-orb {
-    transform: scale(1.22) rotate(24deg);
+  .bokeh-horizon span { font-size: 0.72rem; letter-spacing: 0.14em; opacity: 0.85; }
+  .bokeh-horizon strong { font-size: 1.2rem; letter-spacing: 0.08em; }
+
+  /* Ocultar capa nítida subyacente en los modos de desenfoque completo (sin doble exposición) */
+  .bokeh-viewport[data-bokeh-preview="movimiento"] .bokeh-scene-sharp,
+  .bokeh-viewport[data-bokeh-preview="gaussiano"] .bokeh-scene-sharp,
+  .bokeh-viewport[data-bokeh-preview="fondo"] .bokeh-scene-sharp,
+  .bokeh-viewport[data-bokeh-preview="de-lente"] .bokeh-scene-sharp {
+    opacity: 0;
   }
-  .bokeh-viewport[data-bokeh-preview="miniatura"] .bokeh-orb-1,
-  .bokeh-viewport[data-bokeh-preview="miniatura"] .bokeh-orb-4 {
-    filter: blur(22px);
+
+  /* 1. Movimiento — estela direccional anisotrópica SVG real */
+  .bokeh-viewport[data-bokeh-preview="movimiento"] .bokeh-scene-blur {
+    filter: url(#bokeh-motion-svg) saturate(1.25);
   }
-  .bokeh-viewport[data-bokeh-preview="de-lente"] .bokeh-orb {
-    border-radius: 28%;
-    box-shadow: inset 0 0 0 4px rgb(255 255 255 / 0.35);
+
+  /* 2. Radial — centro nítido, bordes girando/desenfocados radialmente */
+  .bokeh-viewport[data-bokeh-preview="radial"] .bokeh-scene-blur {
+    filter: blur(var(--orb-blur)) saturate(1.2);
+    transform: scale(1.1);
+    mask-image: radial-gradient(circle at var(--fx) var(--fy), transparent 16%, black 62%);
+    -webkit-mask-image: radial-gradient(circle at var(--fx) var(--fy), transparent 16%, black 62%);
+  }
+
+  /* 3. Miniatura (tilt-shift) — banda central horizontal hiper-nítida, arriba/abajo muy borrosos */
+  .bokeh-viewport[data-bokeh-preview="miniatura"] .bokeh-scene-sharp {
+    filter: contrast(1.16) saturate(1.38);
+  }
+  .bokeh-viewport[data-bokeh-preview="miniatura"] .bokeh-scene-blur {
+    filter: blur(var(--orb-blur)) saturate(1.38);
+    mask-image: linear-gradient(to bottom, black 0%, black 24%, transparent 40%, transparent 60%, black 76%, black 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, black 24%, transparent 40%, transparent 60%, black 76%, black 100%);
+  }
+
+  /* 4. Gaussiano — difusión uniforme en todo el cuadro */
+  .bokeh-viewport[data-bokeh-preview="gaussiano"] .bokeh-scene-blur {
+    filter: blur(calc(var(--orb-blur) * 0.72));
+  }
+
+  /* 5. Fondo — fondo profundamente borroso + sujeto nítido en primer plano */
+  .bokeh-viewport[data-bokeh-preview="fondo"] .bokeh-scene-blur {
+    filter: blur(calc(var(--orb-blur) * 0.95)) brightness(0.72) saturate(1.25);
+  }
+  .bokeh-fg-subject {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.85);
+    z-index: 3;
+    opacity: 0;
+    pointer-events: none;
+    padding: 0.65rem 1.05rem;
+    border-radius: var(--ui-radius-btn);
+    border: 2px solid #ffffff;
+    background: rgb(15 13 28 / 0.92);
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 800;
+    box-shadow: 0 18px 40px rgb(0 0 0 / 0.65);
+    transition: opacity 200ms ease, transform 240ms var(--spring-pop);
+  }
+  .bokeh-viewport[data-bokeh-preview="fondo"] .bokeh-fg-subject {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  /* 6. Selectivo — foco móvil con el cursor + retícula óptica */
+  .bokeh-viewport[data-bokeh-preview="selectivo"] .bokeh-scene-blur {
+    filter: blur(var(--orb-blur)) brightness(0.72);
+    mask-image: radial-gradient(circle 54px at var(--fx) var(--fy), transparent 55%, black 100%);
+    -webkit-mask-image: radial-gradient(circle 54px at var(--fx) var(--fy), transparent 55%, black 100%);
+  }
+  .bokeh-reticle {
+    position: absolute;
+    left: var(--fx);
+    top: var(--fy);
+    width: 74px;
+    height: 74px;
+    transform: translate(-50%, -50%);
+    border-radius: 999px;
+    border: 1.5px dashed rgb(255 255 255 / 0.85);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.45);
+    z-index: 4;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease;
+  }
+  .bokeh-viewport[data-bokeh-preview="selectivo"] .bokeh-reticle,
+  .bokeh-viewport[data-bokeh-preview="radial"] .bokeh-reticle {
+    opacity: 1;
+  }
+
+  /* 7. De lente — discos de confusión hexagonales luminosos f/1.2 */
+  .bokeh-viewport[data-bokeh-preview="de-lente"] .bokeh-scene-blur {
+    filter: blur(calc(var(--orb-blur) * 0.22)) brightness(1.18) saturate(1.45);
+  }
+  .bokeh-viewport[data-bokeh-preview="de-lente"] .bokeh-scene-blur .bokeh-light {
+    transform: scale(1.9);
+    border-radius: 0;
+    clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+    box-shadow: inset 0 0 0 4px rgb(255 255 255 / 0.78), 0 0 28px currentColor;
+  }
+  .bokeh-viewport[data-bokeh-preview="de-lente"] .bokeh-scene-blur .bokeh-horizon {
+    filter: blur(5px);
+    opacity: 0.45;
   }
 
   .bokeh-hud {
-    position: relative;
-    z-index: 2;
-    padding: 0.45rem 0.85rem;
+    position: absolute;
+    left: 0.65rem;
+    bottom: 0.6rem;
+    z-index: 5;
+    padding: 0.3rem 0.7rem;
     border-radius: 999px;
-    background: rgb(12 13 20 / 0.72);
-    border: 1px solid rgb(255 255 255 / 0.22);
+    background: rgb(10 11 20 / 0.82);
+    border: 1px solid rgb(255 255 255 / 0.25);
     color: #ffffff;
     font-family: var(--font-mono);
-    font-size: 0.76rem;
+    font-size: 0.72rem;
+    pointer-events: none;
   }
 
   /* Pigmento OKLCH Ramp */
