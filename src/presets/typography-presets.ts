@@ -56,7 +56,7 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPreset[] = [
   {
     id: "editorial-clasico",
     order: 1,
-    label: "Editorial Clásico (Portales)",
+    label: "Portales",
     alias: "Portales",
     fonts: ["Times New Roman", "Inter", "JetBrains Mono"],
     fontsLabel: "Times New Roman + Inter + JetBrains Mono",
@@ -69,7 +69,7 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPreset[] = [
   {
     id: "nintendo-wii",
     order: 2,
-    label: "Nintendo Wii (Metepec)",
+    label: "Metepec",
     alias: "Metepec",
     fonts: ["M PLUS Rounded 1c", "Nunito", "Roboto Mono"],
     fontsLabel: "M PLUS Rounded 1c + Nunito + Roboto Mono",
@@ -82,7 +82,7 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPreset[] = [
   {
     id: "nintendo-gamecube",
     order: 3,
-    label: "Nintendo GameCube (Ixtapan)",
+    label: "Ixtapan",
     alias: "Ixtapan",
     fonts: ["Orbitron", "Plus Jakarta Sans", "JetBrains Mono"],
     fontsLabel: "Orbitron + Plus Jakarta Sans + JetBrains Mono",
@@ -95,7 +95,7 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPreset[] = [
   {
     id: "xbox-original",
     order: 4,
-    label: "Xbox Original (1ra Gen) (Toluca)",
+    label: "Toluca",
     alias: "Toluca",
     fonts: ["Chakra Petch", "Exo 2", "Share Tech Mono"],
     fontsLabel: "Chakra Petch + Exo 2 + Share Tech Mono",
@@ -108,7 +108,7 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPreset[] = [
   {
     id: "spotify",
     order: 5,
-    label: "Spotify Style (Pedregal)",
+    label: "Pedregal",
     alias: "Pedregal",
     fonts: ["Plus Jakarta Sans", "Inter", "JetBrains Mono"],
     fontsLabel: "Plus Jakarta Sans + Inter + JetBrains Mono",
@@ -121,7 +121,7 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPreset[] = [
   {
     id: "soundcloud",
     order: 6,
-    label: "SoundCloud Style (Matorrales)",
+    label: "Matorrales",
     alias: "Matorrales",
     fonts: ["Archivo", "Inter", "Space Mono"],
     fontsLabel: "Archivo + Inter + Space Mono",
@@ -134,7 +134,7 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPreset[] = [
   {
     id: "ios-27",
     order: 7,
-    label: "iOS 27 (Tenancingo)",
+    label: "Tenancingo",
     alias: "Tenancingo",
     fonts: ["Plus Jakarta Sans", "Inter", "JetBrains Mono"],
     fontsLabel: "Plus Jakarta Sans + Inter + JetBrains Mono",
@@ -147,7 +147,7 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPreset[] = [
   {
     id: "android-16",
     order: 8,
-    label: "Android 16 (Bosques)",
+    label: "Bosques",
     alias: "Bosques",
     fonts: ["Outfit", "DM Sans", "Roboto Mono"],
     fontsLabel: "Outfit + DM Sans + Roboto Mono",
@@ -160,7 +160,7 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPreset[] = [
   {
     id: "nothing-os",
     order: 9,
-    label: "Nothing OS (Lerma)",
+    label: "Lerma",
     alias: "Lerma",
     fonts: ["Silkscreen", "Space Grotesk", "Space Mono"],
     fontsLabel: "Silkscreen + Space Grotesk + Space Mono",
@@ -173,7 +173,7 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPreset[] = [
   {
     id: "ios-7",
     order: 10,
-    label: "iOS 7 (Villa)",
+    label: "Villa",
     alias: "Villa",
     fonts: ["Work Sans", "Inter", "IBM Plex Mono"],
     fontsLabel: "Work Sans + Inter + IBM Plex Mono",
@@ -186,7 +186,7 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPreset[] = [
   {
     id: "macos-x-aqua",
     order: 11,
-    label: "Mac OS X Aqua (Manantiales)",
+    label: "Manantiales",
     alias: "Manantiales",
     fonts: ["Nunito Sans", "Inter", "Source Code Pro"],
     fontsLabel: "Nunito Sans + Inter + Source Code Pro",
@@ -199,7 +199,7 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPreset[] = [
   {
     id: "coloros-14",
     order: 12,
-    label: "ColorOS 14 (Guerrero)",
+    label: "Guerrero",
     alias: "Guerrero",
     fonts: ["Manrope", "Inter", "Fira Code"],
     fontsLabel: "Manrope + Inter + Fira Code",
@@ -212,7 +212,7 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPreset[] = [
   {
     id: "emui-8",
     order: 13,
-    label: "EMUI 8 (Malinalco)",
+    label: "Malinalco",
     alias: "Malinalco",
     fonts: ["Roboto", "Inter", "Roboto Mono"],
     fontsLabel: "Roboto + Inter + Roboto Mono",
@@ -225,7 +225,7 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPreset[] = [
   {
     id: "windows-xp",
     order: 14,
-    label: "Windows XP Luna (Teneria)",
+    label: "Teneria",
     alias: "Teneria",
     fonts: ["Noto Sans", "Tahoma", "Courier Prime"],
     fontsLabel: "Noto Sans + Tahoma + Courier Prime",
@@ -238,7 +238,7 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPreset[] = [
   {
     id: "catppuccin-gnome",
     order: 15,
-    label: "GNOME / Catppuccin (Zitacuaro)",
+    label: "Zitacuaro",
     alias: "Zitacuaro",
     fonts: ["Cantarell", "Inter", "JetBrains Mono"],
     fontsLabel: "Cantarell + Inter + JetBrains Mono",
@@ -251,7 +251,7 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPreset[] = [
   {
     id: "opencode-tui",
     order: 16,
-    label: "OpenCode TUI (Cienega)",
+    label: "Cienega",
     alias: "Cienega",
     fonts: ["JetBrains Mono", "IBM Plex Mono", "Fira Code"],
     fontsLabel: "JetBrains Mono + IBM Plex Mono + Fira Code",
@@ -264,7 +264,7 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPreset[] = [
   {
     id: "mac-system-1",
     order: 17,
-    label: "Macintosh System 1 (Trinidad)",
+    label: "Trinidad",
     alias: "Trinidad",
     fonts: ["Pixelify Sans", "VT323", "Silkscreen"],
     fontsLabel: "Pixelify Sans + VT323 + Silkscreen",
@@ -277,7 +277,7 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPreset[] = [
   {
     id: "windows-95",
     order: 18,
-    label: "Windows 95 (Ixtapita)",
+    label: "Ixtapita",
     alias: "Ixtapita",
     fonts: ["Work Sans", "Noto Sans", "Courier Prime"],
     fontsLabel: "Work Sans + Noto Sans + Courier Prime",
@@ -290,7 +290,7 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPreset[] = [
   {
     id: "beos",
     order: 19,
-    label: "BeOS (Acapulco)",
+    label: "Acapulco",
     alias: "Acapulco",
     fonts: ["Archivo", "DM Sans", "Space Mono"],
     fontsLabel: "Archivo + DM Sans + Space Mono",
@@ -303,7 +303,7 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPreset[] = [
   {
     id: "windows-aero",
     order: 20,
-    label: "Windows Vista / 7 (Tonatico)",
+    label: "Tonatico",
     alias: "Tonatico",
     fonts: ["Open Sans", "Segoe UI", "Inconsolata"],
     fontsLabel: "Open Sans + Segoe UI + Inconsolata",
@@ -316,7 +316,7 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPreset[] = [
   {
     id: "iphone-os-1",
     order: 21,
-    label: "iPhone OS 1 (Coatepec)",
+    label: "Coatepec",
     alias: "Coatepec",
     fonts: ["Inter", "DM Sans", "IBM Plex Mono"],
     fontsLabel: "Inter + DM Sans + IBM Plex Mono",
@@ -329,7 +329,7 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPreset[] = [
   {
     id: "webos",
     order: 22,
-    label: "webOS Palm (Madero)",
+    label: "Madero",
     alias: "Madero",
     fonts: ["Montserrat", "Inter", "Fira Code"],
     fontsLabel: "Montserrat + Inter + Fira Code",
@@ -342,7 +342,7 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPreset[] = [
   {
     id: "windows-phone-metro",
     order: 23,
-    label: "Windows Phone Frutiger Metro (Cerrito)",
+    label: "Cerrito",
     alias: "Cerrito",
     fonts: ["Oswald", "Work Sans", "Roboto Mono"],
     fontsLabel: "Oswald + Work Sans + Roboto Mono",
@@ -355,7 +355,7 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPreset[] = [
   {
     id: "android-lollipop",
     order: 24,
-    label: "Android 5.0 Lollipop (Quiroga)",
+    label: "Quiroga",
     alias: "Quiroga",
     fonts: ["Roboto", "Noto Sans", "Roboto Mono"],
     fontsLabel: "Roboto + Noto Sans + Roboto Mono",
@@ -368,7 +368,7 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPreset[] = [
   {
     id: "arch-kde",
     order: 25,
-    label: "Arch + KDE Plasma (Janitzio)",
+    label: "Janitzio",
     alias: "Janitzio",
     fonts: ["Noto Sans", "Plus Jakarta Sans", "JetBrains Mono"],
     fontsLabel: "Noto Sans + Plus Jakarta Sans + JetBrains Mono",
@@ -381,7 +381,7 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPreset[] = [
   {
     id: "teletext-crt",
     order: 26,
-    label: "Teletext / CRT (Reforma)",
+    label: "Reforma",
     alias: "Reforma",
     fonts: ["Press Start 2P", "VT323", "Share Tech Mono"],
     fontsLabel: "Press Start 2P + VT323 + Share Tech Mono",
@@ -394,7 +394,7 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPreset[] = [
   {
     id: "deezer",
     order: 27,
-    label: "Deezer Style (Tampico)",
+    label: "Tampico",
     alias: "Tampico",
     fonts: ["Syne", "Plus Jakarta Sans", "Space Mono"],
     fontsLabel: "Syne + Plus Jakarta Sans + Space Mono",
@@ -407,7 +407,7 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPreset[] = [
   {
     id: "fl-studio",
     order: 28,
-    label: "FL Studio (Altamira)",
+    label: "Altamira",
     alias: "Altamira",
     fonts: ["Barlow Condensed", "Barlow", "JetBrains Mono"],
     fontsLabel: "Barlow Condensed + Barlow + JetBrains Mono",
@@ -420,7 +420,7 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPreset[] = [
   {
     id: "framer",
     order: 29,
-    label: "Framer (Chiapas)",
+    label: "Chiapas",
     alias: "Chiapas",
     fonts: ["Space Grotesk", "Inter", "JetBrains Mono"],
     fontsLabel: "Space Grotesk + Inter + JetBrains Mono",
@@ -433,7 +433,7 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPreset[] = [
   {
     id: "apple-music",
     order: 30,
-    label: "Apple Music style (Veracruz)",
+    label: "Veracruz",
     alias: "Veracruz",
     fonts: ["Instrument Serif", "DM Sans", "IBM Plex Mono"],
     fontsLabel: "Instrument Serif + DM Sans + IBM Plex Mono",

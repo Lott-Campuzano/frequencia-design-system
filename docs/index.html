@@ -33,7 +33,7 @@
 
         <div class="header-actions">
           <button class="icon-pill" data-open-cmd type="button" title="Abrir 30 presets">
-            <span data-active-preset-name>Nintendo GameCube</span>
+            <span data-active-preset-name>Ixtapan</span>
             <span class="kbd-tag">⌘K</span>
           </button>
           <button class="icon-pill" data-random-preset type="button" title="Preset aleatorio">🎲</button>
@@ -494,20 +494,21 @@
 
     <!-- Floating Bottom Tactile HUD Dock -->
     <aside class="hud-dock" aria-label="Controles globales en vivo">
-      <button class="mini-pill" data-open-cmd type="button" data-active-preset-name>Nintendo GameCube</button>
+      <button class="mini-pill" data-open-cmd type="button" data-active-preset-name>Ixtapan</button>
       <label>Opacidad <input id="hud-opacity" type="range" min="20" max="100" value="90" /></label>
       <label>Radio <input id="hud-radius" type="range" min="0" max="26" value="14" /></label>
       <span class="ns-badge" data-contrast-badge data-tone="signal">AA</span>
     </aside>
 
     <!-- Modal nativo Audaz -->
-    <dialog id="site-demo-modal" class="ns-modal" aria-labelledby="demo-modal-title">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem">
+    <dialog id="site-demo-modal" class="ns-modal" style="padding:0;overflow:hidden" aria-labelledby="demo-modal-title">
+      <div class="ns-window-bar">
+        <div class="os-dots" aria-hidden="true"><span></span><span></span><span></span></div>
         <strong id="demo-modal-title">Modal Audaz · <code>@starting-style</code></strong>
         <button id="close-demo-modal" class="mini-pill" type="button">Esc</button>
       </div>
-      <p style="margin-top:0.65rem;font-size:0.86rem;color:var(--muted)">
-        Resorte compilado a CSS <code>linear()</code> + opacidad y redondeo globales.
+      <p style="padding:1rem;font-size:0.86rem;color:var(--muted)">
+        Resorte compilado a CSS <code>linear()</code> + opacidad, redondeo y cromo fiel al preset activo.
       </p>
     </dialog>
 

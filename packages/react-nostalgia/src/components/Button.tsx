@@ -43,16 +43,6 @@ export function Button({
       whileHover={isDisabled || reduced ? undefined : { y: -1 }}
       whileTap={isDisabled || reduced ? undefined : { scale: 0.97 }}
       className={`ns-btn ns-interactive inline-flex items-center justify-center gap-2 border font-medium ${sizeClass} ${className}`}
-      style={{
-        borderRadius: "var(--ui-radius-btn, 10px)",
-        backgroundColor:
-          variant === "signal"
-            ? "var(--signal)"
-            : variant === "ghost"
-              ? "transparent"
-              : "rgb(var(--surface-rgb) / var(--ui-opacity, 0.92))",
-        color: variant === "signal" ? "var(--on-signal)" : "var(--paper)",
-      }}
       {...rest}
     >
       {state === "loading" ? <span aria-hidden="true">◌</span> : null}

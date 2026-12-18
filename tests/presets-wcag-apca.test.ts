@@ -46,52 +46,61 @@ function test(name: string, fn: () => void): void {
 
 console.log("=== Nostalgia UI Core — Pruebas de 30 Presets, WCAG/APCA, Motores y Serifa ===\n");
 
-test("1. Catálogo canónico tiene exactamente 30 presets con reemplazos y desambiguaciones exactas", () => {
+test("1. Catálogo canónico tiene exactamente 30 presets con nombres finales exactos e inspiración preservada", () => {
   assert.equal(CANONICAL_PRESETS.length, 30, "Debe haber exactamente 30 presets canónicos");
 
-  const expectedLabels = [
-    "Editorial Clásico (Portales)",
-    "Nintendo Wii (Metepec)",
-    "Nintendo GameCube (Ixtapan)",
-    "Xbox Original (1ra Gen) (Toluca)",
-    "Spotify Style (Pedregal)",
-    "SoundCloud Style (Matorrales)",
-    "iOS 27 (Tenancingo)",
-    "Android 16 (Bosques)",
-    "Nothing OS (Lerma)",
-    "iOS 7 (Villa)",
-    "Mac OS X Aqua (Manantiales)",
-    "ColorOS 14 (Guerrero)",
-    "EMUI 8 (Malinalco)",
-    "Windows XP Luna (Teneria)",
-    "GNOME / Catppuccin (Zitacuaro)",
-    "OpenCode TUI (Cienega)",
-    "Macintosh System 1 (Trinidad)",
-    "Windows 95 (Ixtapita)",
-    "BeOS (Acapulco)",
-    "Windows Vista / 7 (Tonatico)",
-    "iPhone OS 1 (Coatepec)",
-    "webOS Palm (Madero)",
-    "Windows Phone Frutiger Metro (Cerrito)",
-    "Android 5.0 Lollipop (Quiroga)",
-    "Arch + KDE Plasma (Janitzio)",
-    "Teletext / CRT (Reforma)",
-    "Deezer Style (Tampico)",
-    "FL Studio (Altamira)",
-    "Framer (Chiapas)",
-    "Apple Music style (Veracruz)",
+  const expectedFinalNames = [
+    "Portales",
+    "Metepec",
+    "Ixtapan",
+    "Toluca",
+    "Pedregal",
+    "Matorrales",
+    "Tenancingo",
+    "Bosques",
+    "Lerma",
+    "Villa",
+    "Manantiales",
+    "Guerrero",
+    "Malinalco",
+    "Teneria",
+    "Zitacuaro",
+    "Cienega",
+    "Trinidad",
+    "Ixtapita",
+    "Acapulco",
+    "Tonatico",
+    "Coatepec",
+    "Madero",
+    "Cerrito",
+    "Quiroga",
+    "Janitzio",
+    "Reforma",
+    "Tampico",
+    "Altamira",
+    "Chiapas",
+    "Veracruz",
   ];
 
   CANONICAL_PRESETS.forEach((preset, idx) => {
     assert.equal(preset.order, idx + 1, `Orden incorrecto en ${preset.id}`);
-    assert.equal(preset.label, expectedLabels[idx], `Etiqueta #${idx + 1} no coincide`);
+    assert.equal(preset.label, expectedFinalNames[idx], `Nombre final #${idx + 1} no coincide`);
+    assert.equal(preset.alias, expectedFinalNames[idx], `Alias #${idx + 1} debe coincidir con el nombre final`);
+    assert.ok(preset.inspiration.length > 0, `Debe conservar referencia de inspiración en ${preset.id}`);
   });
 
-  // Migración retrocompatible obligatoria
+  // Migración retrocompatible + resolución por nombre final
   assert.equal(resolvePresetId("material-you-expressive"), "nintendo-wii");
   assert.equal(resolvePresetId("liquid-glass"), "nintendo-gamecube");
   assert.equal(resolvePresetId("nothing"), "xbox-original");
   assert.equal(resolvePresetId("editorial"), "editorial-clasico");
+  assert.equal(resolvePresetId("metepec"), "nintendo-wii");
+  assert.equal(resolvePresetId("ixtapan"), "nintendo-gamecube");
+  assert.equal(resolvePresetId("toluca"), "xbox-original");
+  assert.equal(resolvePresetId("ixtapita"), "windows-95");
+  assert.equal(resolvePresetId("manantiales"), "macos-x-aqua");
+  assert.equal(resolvePresetId("acapulco"), "beos");
+  assert.equal(resolvePresetId("madero"), "webos");
 });
 
 test("2. Todas las 60 paletas (30 presets x Claro/Oscuro) cumplen WCAG AA (>= 4.5:1) y APCA (|Lc| >= 60)", () => {
