@@ -1,7 +1,7 @@
 /**
- * Nostalgia UI — Preset de Tailwind CSS v3.4+ (v3.1.0).
- * Conecta las variables CSS reactivas a `data-theme="[id]"` y `data-mode="light" | "dark"`.
- * Base tipográfica editorial: Times New Roman + Inter (cero rastros de fuentes prohibidas).
+ * Nostalgia UI — Preset de Tailwind CSS.
+ * Conecta las variables CSS reactivas a `data-theme`, `data-font-preset`, `data-mode`,
+ * `--ui-opacity`, `--ui-radius` y `--ui-radius-media`. Cero Helvetica.
  */
 import type { Config } from "tailwindcss";
 
@@ -21,6 +21,11 @@ const nostalgiaTailwindPreset: Partial<Config> = {
         live: "rgb(var(--live-rgb) / <alpha-value>)",
         signal: "rgb(var(--signal-rgb) / <alpha-value>)",
         acid: "rgb(var(--acid-rgb) / <alpha-value>)",
+      },
+      borderRadius: {
+        ui: "var(--ui-radius)",
+        "ui-btn": "var(--ui-radius-btn)",
+        "ui-media": "var(--ui-radius-media)",
       },
       fontFamily: {
         display: ["var(--font-display)", '"Times New Roman"', "Times", "Georgia", "serif"],

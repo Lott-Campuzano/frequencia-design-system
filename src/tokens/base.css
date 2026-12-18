@@ -1,0 +1,229 @@
+/* ============================================================================
+   Nostalgia UI Core — Tokens Globales Base, Capas y Estados Completos
+   - --ui-opacity       : transparencia global (navbar, drawers, modales, cards, paneles, reproductor)
+   - --ui-radius        : redondeo global de botones y contenedores
+   - --ui-radius-media  : redondeo global de miniaturas, portadas, fotos, avatares y embeds
+   - Puentes retrocompatibles: --fq-surface-alpha, --fq-radius, --fq-radius-btn
+   - Estados: default, hover, active, focus-visible, disabled, loading, error, empty
+   - Cero Helvetica en toda la arquitectura.
+   ============================================================================ */
+
+@layer reset, tokens, themes, components, utilities, overrides;
+
+@layer tokens {
+  :root,
+  [data-mode="light"] {
+    color-scheme: light;
+
+    /* Paleta semántica por defecto (Editorial Clásico · Portales) */
+    --ink: #f7f6f2;
+    --ink-rgb: 247 246 242;
+    --surface: #ffffff;
+    --surface-rgb: 255 255 255;
+    --surface-2: #f1f0ea;
+    --surface-2-rgb: 241 240 234;
+    --surface-3: #e5e4dc;
+    --surface-3-rgb: 229 228 220;
+    --paper: #151514;
+    --paper-rgb: 21 21 20;
+    --paper-dim: #3a3a36;
+    --paper-dim-rgb: 58 58 54;
+    --muted: #54544e;
+    --muted-rgb: 84 84 78;
+    --line: #dfded6;
+    --line-rgb: 223 222 214;
+    --line-strong: #c4c3b9;
+    --line-strong-rgb: 196 195 185;
+    --signal: #b83d0d;
+    --signal-rgb: 184 61 13;
+    --on-signal: #ffffff;
+    --acid: var(--signal);
+    --acid-rgb: var(--signal-rgb);
+    --on-acid: var(--on-signal);
+    --live: #d32f2f;
+    --live-rgb: 211 47 47;
+    --error: #b91c1c;
+    --error-rgb: 185 28 28;
+    --success: #15803d;
+    --success-rgb: 21 128 61;
+
+    /* Controles globales canónicos */
+    --ui-opacity: 0.94;
+    --ui-radius: 12px;
+    --ui-radius-btn: 10px;
+    --ui-radius-media: 10px;
+    --ui-blur: 10px;
+    --ui-sat: 1.15;
+
+    /* Puentes retrocompatibles */
+    --fq-surface-alpha: var(--ui-opacity);
+    --fq-radius: var(--ui-radius);
+    --fq-radius-btn: var(--ui-radius-btn);
+    --fq-blur: var(--ui-blur);
+    --fq-sat: var(--ui-sat);
+
+    /* Sombras y pigmento */
+    --ui-shadow: 0 2px 12px rgb(18 18 16 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.65);
+    --ui-shadow-elevated: 0 14px 36px rgb(18 18 16 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.75);
+    --fq-shadow: var(--ui-shadow);
+    --fq-shadow-elevated: var(--ui-shadow-elevated);
+    --pigmento-scrim: rgb(255 255 255 / 0.14);
+
+    /* Tipografía base (cero Helvetica) */
+    --font-display: "Times New Roman", Times, Georgia, serif;
+    --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* Escala fluida y accesibilidad táctil */
+    --ui-tap-min: 44px;
+    --ui-space-xs: clamp(0.25rem, 0.2rem + 0.2vw, 0.4rem);
+    --ui-space-sm: clamp(0.5rem, 0.45rem + 0.3vw, 0.75rem);
+    --ui-space-md: clamp(0.875rem, 0.8rem + 0.4vw, 1.25rem);
+    --ui-space-lg: clamp(1.25rem, 1.1rem + 0.75vw, 2rem);
+    --ui-text-display: clamp(1.65rem, 1.25rem + 1.8vw, 2.75rem);
+    --ui-text-title: clamp(1.15rem, 1.02rem + 0.6vw, 1.5rem);
+    --ui-text-body: clamp(0.875rem, 0.85rem + 0.15vw, 1rem);
+  }
+
+  [data-mode="dark"] {
+    color-scheme: dark;
+    --ink: #10100f;
+    --ink-rgb: 16 16 15;
+    --surface: #181817;
+    --surface-rgb: 24 24 23;
+    --surface-2: #222220;
+    --surface-2-rgb: 34 34 32;
+    --surface-3: #2d2d2a;
+    --surface-3-rgb: 45 45 42;
+    --paper: #f3f2ee;
+    --paper-rgb: 243 242 238;
+    --paper-dim: #c7c6bf;
+    --paper-dim-rgb: 199 198 191;
+    --muted: #a6a69e;
+    --muted-rgb: 166 166 158;
+    --line: #2b2b28;
+    --line-rgb: 43 43 40;
+    --line-strong: #44443f;
+    --line-strong-rgb: 68 68 63;
+    --signal: #ff7a3d;
+    --signal-rgb: 255 122 61;
+    --on-signal: #090909;
+    --error: #f87171;
+    --error-rgb: 248 113 113;
+    --success: #4ade80;
+    --success-rgb: 74 222 128;
+    --ui-shadow: 0 6px 22px rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.06);
+    --ui-shadow-elevated: 0 22px 54px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.09);
+    --pigmento-scrim: rgb(8 8 10 / 0.16);
+  }
+}
+
+@layer components {
+  /* Propagación global garantizada de --ui-opacity y --ui-radius */
+  .ns-navbar,
+  .ns-drawer,
+  .ns-modal,
+  .ns-card,
+  .ns-panel,
+  .ns-player,
+  .fq-navbar,
+  .fq-drawer,
+  .fq-surface,
+  .panel,
+  .ipod-chassis {
+    background-color: rgb(var(--surface-rgb) / var(--ui-opacity));
+    backdrop-filter: blur(var(--ui-blur)) saturate(var(--ui-sat));
+    -webkit-backdrop-filter: blur(var(--ui-blur)) saturate(var(--ui-sat));
+    border-color: rgb(var(--line-rgb) / 0.9);
+  }
+
+  .ns-card,
+  .ns-panel,
+  .ns-modal,
+  .ns-player,
+  .fq-surface,
+  .panel,
+  .ipod-chassis {
+    border-radius: var(--ui-radius);
+    box-shadow: var(--ui-shadow);
+  }
+
+  .ns-btn,
+  .ns-input,
+  .fq-tactile-btn,
+  .btn,
+  .field {
+    border-radius: var(--ui-radius-btn);
+  }
+
+  /* Propagación global garantizada de --ui-radius-media a medios, portadas, avatares y embeds */
+  .ns-media,
+  .ns-avatar,
+  .ns-embed,
+  .fq-media,
+  [data-ui-media="true"] {
+    border-radius: var(--ui-radius-media);
+    overflow: hidden;
+  }
+
+  /* Contrato de los 8 estados en todos los componentes */
+  [data-state="hover"]:not(:disabled):not([aria-disabled="true"]),
+  .ns-interactive:hover:not(:disabled):not([aria-disabled="true"]) {
+    border-color: var(--paper);
+  }
+
+  [data-state="active"]:not(:disabled):not([aria-disabled="true"]),
+  .ns-interactive:active:not(:disabled):not([aria-disabled="true"]) {
+    transform: translateY(1px) scale(0.985);
+  }
+
+  :focus-visible,
+  [data-state="focus-visible"] {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+  }
+
+  :disabled,
+  [aria-disabled="true"],
+  [data-state="disabled"] {
+    opacity: 0.48;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  [data-state="loading"],
+  [aria-busy="true"] {
+    position: relative;
+    cursor: progress;
+  }
+
+  [data-state="error"],
+  [aria-invalid="true"] {
+    border-color: var(--error) !important;
+    box-shadow: 0 0 0 2px rgb(var(--error-rgb) / 0.2);
+  }
+
+  [data-state="empty"] {
+    border-style: dashed;
+    color: var(--muted);
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --ui-opacity: 0.98 !important;
+    --ui-blur: 0px !important;
+  }
+}
