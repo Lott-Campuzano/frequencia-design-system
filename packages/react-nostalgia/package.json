@@ -1,0 +1,29 @@
+{
+  "name": "@lott-campuzano/react-nostalgia",
+  "version": "0.0.0",
+  "description": "Implementación en React de Nostalgia UI: hooks (useFractal, useBokeh, usePigmento, useSerifa), 13 componentes con slots anatómicos por [data-theme], 8 estados completos y motion (Framer Motion) exclusivo de React.",
+  "license": "MIT",
+  "author": "Lott-Campuzano",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "test": "node tests/react-nostalgia.test.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./hooks": "./src/hooks/index.ts",
+    "./components": "./src/components/index.ts"
+  },
+  "peerDependencies": {
+    "@lott-campuzano/nostalgia-ui": "*",
+    "framer-motion": "^12.0.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Lott-Campuzano/nostalgia-ui.git",
+    "directory": "packages/react-nostalgia"
+  }
+}

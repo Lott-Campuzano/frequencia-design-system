@@ -1,0 +1,28 @@
+{
+  "name": "@lott-campuzano/nostalgia-css",
+  "version": "0.0.0",
+  "description": "Nostalgia CSS — Réplica sin React de los 30 presets, 13 componentes, 8 estados, capas CSS y motores (Fractal, Bokeh, Pigmento, Serifa) en HTML/CSS por capas + JavaScript vanilla.",
+  "license": "MIT",
+  "author": "Lott-Campuzano",
+  "type": "module",
+  "main": "./src/runtime/engines.js",
+  "scripts": {
+    "test": "node tests/nostalgia-css.test.mjs"
+  },
+  "exports": {
+    ".": "./src/runtime/engines.js",
+    "./layers.css": "./src/styles/layers.css",
+    "./responsive-auto.css": "./src/styles/responsive-auto.css"
+  },
+  "files": [
+    "src",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Lott-Campuzano/nostalgia-ui.git",
+    "directory": "packages/nostalgia-css"
+  }
+}

@@ -1,20 +1,24 @@
-# Nostalgia UI Core (`@lott-campuzano/nostalgia-ui`)
+# Nostalgia UI (`@lott-campuzano/nostalgia-ui`)
 
-Núcleo agnóstico y compartido del sistema de diseño **Nostalgia UI**: catálogo canónico de **30 presets**, tokens globales (`--ui-opacity`, `--ui-radius`, `--ui-radius-media`), motores ópticos y perceptuales (**Fractal**, **Bokeh**, **Pigmento**), selector tipográfico (**Serifa**), trazabilidad de forks, Agent Skills y documentación espejo para humanos.
+Repositorio único y unificado de todo el ecosistema **Nostalgia UI**: núcleo agnóstico (**30 presets**, tokens globales, motores **Fractal**, **Bokeh**, **Pigmento**, selector **Serifa**, trazabilidad de forks, skills y documentación espejo), la implementación en React ([`packages/react-nostalgia`](./packages/react-nostalgia)) y la réplica sin React ([`packages/nostalgia-css`](./packages/nostalgia-css)).
 
-> **Política de versionado:** `nostalgia-ui` es independiente y **no hereda la numeración de versiones ni releases de La Freqüencia**.
+> **Política estricta de versionado:** `nostalgia-ui` (incluidos `packages/react-nostalgia` y `packages/nostalgia-css`) es independiente y **no hereda la numeración de versiones ni releases de La Freqüencia**.
 
 ---
 
-## Arquitectura del Ecosistema
+## Estructura dentro de este repositorio (`Lott-Campuzano/nostalgia-ui`)
 
-| Repositorio | Rol | Nota clave |
+| Ruta / Paquete | Rol | Notas clave |
 |---|---|---|
-| **`nostalgia-ui`** *(este repo)* | Catálogo canónico de 30 presets, tokens, motores, selectores, forks, skills y docs espejo | Base agnóstica compartida (cero acoplamiento a framework) |
-| **[`react-nostalgia`](https://github.com/Lott-Campuzano/react-nostalgia)** | Implementación en React de componentes, estados y hooks | **`motion` (Framer Motion) es exclusivo de React** |
-| **[`nostalgia-css`](https://github.com/Lott-Campuzano/nostalgia-css)** | Réplica de componentes, estados, capas CSS y runtime vanilla | HTML/CSS por capas + JavaScript vanilla (sin React) |
-| **[`wrench`](https://github.com/Lott-Campuzano/wrench)** | Instalador en un solo comando y base del gestor de paquetes propio | Preflight selectivo, selector React vs. vanilla, `registry/` |
-| **[`behemoth`](https://github.com/Lott-Campuzano/behemoth)** | Programa de pruebas E2E, contraste WCAG/APCA y controles globales | Auditoría automatizada de La Freqüencia |
+| Raíz (`src/`, `engines/`, `selectors/`, `forks/`, `docs/`, `.agent/`) | Núcleo agnóstico (`@lott-campuzano/nostalgia-ui`) | 30 presets canónicos, tokens globales (`--ui-opacity`, `--ui-radius`, `--ui-radius-media`), Fractal, Bokeh, Pigmento, Serifa |
+| [`packages/react-nostalgia`](./packages/react-nostalgia) | Implementación en React (`@lott-campuzano/react-nostalgia`) | **Aviso explícito: `motion` (Framer Motion) es exclusivo de React.** 4 hooks + 13 componentes completos |
+| [`packages/nostalgia-css`](./packages/nostalgia-css) | Réplica sin React (`@lott-campuzano/nostalgia-css`) | HTML/CSS por capas (`@layer`) + JavaScript vanilla + playground [`docs/index.html`](./packages/nostalgia-css/docs/index.html) |
+
+### Repositorios hermanos del ecosistema
+
+- **[`wrench`](https://github.com/Lott-Campuzano/wrench)** *(reemplaza a Venus)*: instalador en un solo comando, preflight selectivo y selector React vs. vanilla sobre este repositorio.
+- **[`behemoth`](https://github.com/Lott-Campuzano/behemoth)**: suite Playwright/E2E, contraste WCAG/APCA y verificación de controles globales para La Freqüencia.
+- **[`frequencia`](https://github.com/Lott-Campuzano/frequencia)**: estación de radio consumidora *(único proyecto con releases/versiones propias)*.
 
 ---
 
@@ -34,16 +38,16 @@ Núcleo agnóstico y compartido del sistema de diseño **Nostalgia UI**: catálo
 - [Auditoría de forks, referencias y licencias (`docs/forks-audit.md`)](./docs/forks-audit.md) y [`forks/manifest.json`](./forks/manifest.json)
 - [Guía humana espejo de Agent Skills, QA y responsividad (`docs/guides/human-skills-parity.md`)](./docs/guides/human-skills-parity.md)
 - [Matriz de paridad Bootstrap / Tailwind / Angular / Nostalgia UI (`docs/components/matrix-bs-tw-ng.md`)](./docs/components/matrix-bs-tw-ng.md)
-- [Créditos y recursos comunitarios (`docs/CREDITOS-Y-RECURSOS.md`)](./docs/CREDITOS-Y-RECURSOS.md)
+- [React Nostalgia (`packages/react-nostalgia/README.md`)](./packages/react-nostalgia/README.md)
+- [Nostalgia CSS (`packages/nostalgia-css/README.md`)](./packages/nostalgia-css/README.md)
 
 ---
 
 ## Pruebas automatizadas
 
 ```bash
+# Ejecuta todas las pruebas (core + react-nostalgia + nostalgia-css)
 npm test
-# o directamente con Node 22+:
-node tests/presets-wcag-apca.test.ts
 ```
 
 ## Licencia
