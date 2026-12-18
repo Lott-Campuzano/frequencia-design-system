@@ -13,8 +13,8 @@
   "scripts": {
     "test:core": "node tests/presets-wcag-apca.test.ts",
     "test:react": "node packages/react-nostalgia/tests/react-nostalgia.test.ts",
-    "test:css": "node packages/nostalgia-css/tests/nostalgia-css.test.mjs",
-    "test": "node tests/presets-wcag-apca.test.ts && node packages/react-nostalgia/tests/react-nostalgia.test.ts && node packages/nostalgia-css/tests/nostalgia-css.test.mjs"
+    "test:css": "node packages/nostalgia-css/tests/nostalgia-css.test.mjs && node packages/nostalgia-css/tests/motion.test.mjs",
+    "test": "node tests/presets-wcag-apca.test.ts && node packages/react-nostalgia/tests/react-nostalgia.test.ts && node packages/nostalgia-css/tests/nostalgia-css.test.mjs && node packages/nostalgia-css/tests/motion.test.mjs"
   },
   "exports": {
     ".": "./src/index.ts",
@@ -36,7 +36,9 @@
     "./styles.css": "./styles/nostalgia-ui.css",
     "./react": "./packages/react-nostalgia/src/index.ts",
     "./css": "./packages/nostalgia-css/src/runtime/engines.js",
-    "./css/layers.css": "./packages/nostalgia-css/src/styles/layers.css"
+    "./css/layers.css": "./packages/nostalgia-css/src/styles/layers.css",
+    "./css/motion": "./packages/nostalgia-css/src/motion/index.js",
+    "./css/motion.css": "./packages/nostalgia-css/src/motion/motion.css"
   },
   "files": [
     "src",

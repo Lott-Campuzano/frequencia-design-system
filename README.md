@@ -12,7 +12,7 @@ Repositorio único y unificado de todo el ecosistema **Nostalgia UI**: núcleo a
 |---|---|---|
 | Raíz (`src/`, `engines/`, `selectors/`, `forks/`, `docs/`, `.agent/`) | Núcleo agnóstico (`@lott-campuzano/nostalgia-ui`) | 30 presets canónicos, tokens globales (`--ui-opacity`, `--ui-radius`, `--ui-radius-media`), Fractal, Bokeh, Pigmento, Serifa |
 | [`packages/react-nostalgia`](./packages/react-nostalgia) | Implementación en React (`@lott-campuzano/react-nostalgia`) | **Aviso explícito: `motion` (Framer Motion) es exclusivo de React.** 4 hooks + 13 componentes completos |
-| [`packages/nostalgia-css`](./packages/nostalgia-css) | Réplica sin React (`@lott-campuzano/nostalgia-css`) | HTML/CSS por capas (`@layer`) + JavaScript vanilla + playground [`docs/index.html`](./packages/nostalgia-css/docs/index.html) |
+| [`packages/nostalgia-css`](./packages/nostalgia-css) | Réplica sin React (`@lott-campuzano/nostalgia-css`) | HTML/CSS por capas (`@layer`), JavaScript vanilla, traducción completa **Nostalgia Motion** (`src/motion/` con CSS `linear()` + WAAPI + Pointer Events) y playground [`docs/index.html`](./packages/nostalgia-css/docs/index.html) |
 
 ### Repositorios hermanos del ecosistema
 
