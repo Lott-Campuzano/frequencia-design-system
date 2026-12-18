@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { audaz, useReducedMotion } from "../audaz/index.tsx";
 import { resolveComponentState, type StatefulProps } from "../types.ts";
 
 export interface NavbarLink {
@@ -47,7 +47,7 @@ export function Navbar({
         </div>
         <nav data-slot="links" aria-label="Navegación principal" className="flex items-center gap-1 overflow-x-auto">
           {links.map((item) => (
-            <motion.a
+            <audaz.a
               key={item.href}
               href={item.href}
               aria-current={item.active ? "page" : undefined}
@@ -59,7 +59,7 @@ export function Navbar({
               }}
             >
               {item.label}
-            </motion.a>
+            </audaz.a>
           ))}
         </nav>
         <div data-slot="actions" className="flex items-center gap-2">

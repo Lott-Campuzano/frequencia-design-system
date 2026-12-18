@@ -1,6 +1,6 @@
 # Nostalgia UI (`@lott-campuzano/nostalgia-ui`)
 
-Repositorio único y unificado de todo el ecosistema **Nostalgia UI**: núcleo agnóstico (**30 presets**, tokens globales, motores **Fractal**, **Bokeh**, **Pigmento**, selector **Serifa**, trazabilidad de forks, skills y documentación espejo), la implementación en React ([`packages/react-nostalgia`](./packages/react-nostalgia)) y la réplica sin React ([`packages/nostalgia-css`](./packages/nostalgia-css)).
+Repositorio único y unificado de todo el ecosistema **Nostalgia UI**: núcleo agnóstico (**30 presets**, tokens globales, motores **Fractal**, **Bokeh**, **Pigmento**, **Audaz**, selector **Serifa**, trazabilidad de forks, skills y documentación espejo), la implementación en React ([`packages/react-nostalgia`](./packages/react-nostalgia)) y la réplica sin React ([`packages/nostalgia-css`](./packages/nostalgia-css)).
 
 > **Política estricta de versionado:** `nostalgia-ui` (incluidos `packages/react-nostalgia` y `packages/nostalgia-css`) es independiente y **no hereda la numeración de versiones ni releases de La Freqüencia**.
 
@@ -10,9 +10,10 @@ Repositorio único y unificado de todo el ecosistema **Nostalgia UI**: núcleo a
 
 | Ruta / Paquete | Rol | Notas clave |
 |---|---|---|
-| Raíz (`src/`, `engines/`, `selectors/`, `forks/`, `docs/`, `.agent/`) | Núcleo agnóstico (`@lott-campuzano/nostalgia-ui`) | 30 presets canónicos, tokens globales (`--ui-opacity`, `--ui-radius`, `--ui-radius-media`), Fractal, Bokeh, Pigmento, Serifa |
-| [`packages/react-nostalgia`](./packages/react-nostalgia) | Implementación en React (`@lott-campuzano/react-nostalgia`) | **Aviso explícito: `motion` (Framer Motion) es exclusivo de React.** 4 hooks + 13 componentes completos |
-| [`packages/nostalgia-css`](./packages/nostalgia-css) | Réplica sin React (`@lott-campuzano/nostalgia-css`) | HTML/CSS por capas (`@layer`), JavaScript vanilla, traducción completa **Nostalgia Motion** (`src/motion/` con CSS `linear()` + WAAPI + Pointer Events) y playground [`docs/index.html`](./packages/nostalgia-css/docs/index.html) |
+| Raíz (`src/`, `engines/`, `selectors/`, `forks/`, `docs/`, `.agent/`) | Núcleo agnóstico (`@lott-campuzano/nostalgia-ui`) | 30 presets canónicos, tokens globales (`--ui-opacity`, `--ui-radius`, `--ui-radius-media`), **Fractal**, **Bokeh**, **Pigmento**, **Audaz** y **Serifa** |
+| [`engines/audaz`](./engines/audaz) | Motor de animaciones propio **Audaz** | **Reemplaza completamente a Framer Motion** en todo el ecosistema (React + HTML/CSS/JS vanilla), sin dependencias externas |
+| [`packages/react-nostalgia`](./packages/react-nostalgia) | Implementación en React (`@lott-campuzano/react-nostalgia`) | 5 hooks (`useFractal`, `useBokeh`, `usePigmento`, `useSerifa`, `useAudaz`), 13 componentes completos y adaptador React de **Audaz** (`audaz.*`, `motion.*`, `AudazPresence`/`AnimatePresence`) |
+| [`packages/nostalgia-css`](./packages/nostalgia-css) | Réplica sin React (`@lott-campuzano/nostalgia-css`) | HTML/CSS por capas (`@layer`), JavaScript vanilla, motor **Audaz** (`src/audaz/` con CSS `linear()`, `@starting-style`, WAAPI y Pointer Events) y playground [`docs/index.html`](./packages/nostalgia-css/docs/index.html) |
 
 ### Repositorios hermanos del ecosistema
 
@@ -24,11 +25,20 @@ Repositorio único y unificado de todo el ecosistema **Nostalgia UI**: núcleo a
 
 ## Motores, Selectores y Controles Globales
 
+- **Audaz (reemplazo de Framer Motion):** motor de animaciones unificado en [`engines/audaz/`](./engines/audaz), [`packages/react-nostalgia/src/audaz/`](./packages/react-nostalgia/src/audaz) y [`packages/nostalgia-css/src/audaz/`](./packages/nostalgia-css/src/audaz). Incluye física de resortes real (oscilador armónico amortiguado compilado a CSS `linear(...)` y runner rAF interrumpible), `animate()` con arreglos de keyframes por propiedad, `stagger()`, `sequence()`, valores reactivos (`motionValue`/`audazValue`, `springValue`, `transformValue`, `velocityValue`, `motionTemplate`), gestos (`whileHover`, `whileTap`, `whileFocus`, `whileInView`, `variants`), arrastre elástico con Pointer Events (`drag`, `dragConstraints`, `dragElastic`, `dragSnapToOrigin`), layout FLIP (`layout`, `layoutId`, `AudazGroup`/`LayoutGroup`), presencia al montar/desmontar (`AudazPresence`/`AnimatePresence`, `presenceEnter`/`presenceExit`, `@starting-style`), scroll (`useScroll`/`scrollProgress`, `animation-timeline`), coreografía Awwwards y respeto estricto a `prefers-reduced-motion`.
 - **Fractal (evolución de Liquid Glass):** aberración cromática en bordes, refracción/deformación (*efecto popote en vaso traslúcido*) con `engines/fractal/shader.frag`, soporte SVG `liquid-glass.js` + `fallback.css`, y **24 tipos de cristal**.
 - **Bokeh:** 7 modos ópticos (`movimiento`, `radial`, `miniatura`, `gaussiano`, `fondo`, `selectivo`, `de-lente`), parámetros realistas, modo bajo consumo y respeto estricto a `prefers-reduced-motion`.
 - **Pigmento:** escalas perceptuales OKLCH claro/oscuro automáticas (12 pasos), validación dual **WCAG 2.1 AA (`>= 4.5:1`)** y **APCA (`|Lc| >= 60`)**, más modo de seguridad automático ante valores extremos.
 - **Serifa:** máximo 3 tipografías por paleta (cero `Helvetica`), generador de **3 kits de 3 fuentes** + enlaces de búsqueda y **30 presets de tipografía cruzada** (`data-font-preset` independiente de `data-theme`).
 - **Controles globales:** `--ui-opacity` afecta `navbar`, `drawers`, `modales`, `cards`, `paneles` y `reproductor`; `--ui-radius` y `--ui-radius-media` afectan botones, contenedores, miniaturas, portadas, fotos, avatares y embeds.
+
+---
+
+## Créditos y Atribución — Motor Audaz
+
+> **Proyecto base declarado:** El motor de animaciones **Audaz** está basado en la arquitectura, física de resortes y diseño de API declarativa de **[Framer Motion / Motion](https://github.com/motiondivision/motion)** (*[motion.dev](https://motion.dev/)*), creado por **Framer B.V. y Matt Perry** bajo licencia **MIT**.
+>
+> **Audaz** reimplementa y adapta ese modelo desde cero sin dependencias externas (`framer-motion` ha sido reemplazado por completo en `nostalgia-ui`, `packages/react-nostalgia`, `packages/nostalgia-css` y consumidores del ecosistema), unificando el motor tanto para React como para HTML/CSS/JS vanilla y preservando el reconocimiento explícito al proyecto original en código (`AUDAZ_CREDITS`), auditoría ([`forks/manifest.json`](./forks/manifest.json) y [`docs/forks-audit.md`](./docs/forks-audit.md)) y documentación.
 
 ---
 
@@ -46,7 +56,7 @@ Repositorio único y unificado de todo el ecosistema **Nostalgia UI**: núcleo a
 ## Pruebas automatizadas
 
 ```bash
-# Ejecuta todas las pruebas (core + react-nostalgia + nostalgia-css)
+# Ejecuta todas las pruebas (core + audaz + react-nostalgia + nostalgia-css)
 npm test
 ```
 

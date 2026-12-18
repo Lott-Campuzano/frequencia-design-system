@@ -1,11 +1,11 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { motion, useReducedMotion, type HTMLMotionProps } from "framer-motion";
+import { audaz, useReducedMotion, type HTMLAudazProps } from "../audaz/index.tsx";
 import { resolveComponentState, type StatefulProps } from "../types.ts";
 
 export interface ButtonProps
-  extends Omit<HTMLMotionProps<"button">, "children">,
+  extends Omit<HTMLAudazProps<"button">, "children">,
     StatefulProps {
   variant?: "default" | "signal" | "ghost";
   size?: "sm" | "md" | "lg";
@@ -33,7 +33,7 @@ export function Button({
     size === "sm" ? "min-h-9 px-3 text-xs" : size === "lg" ? "min-h-12 px-5 text-sm" : "min-h-[44px] px-4 text-sm";
 
   return (
-    <motion.button
+    <audaz.button
       type="button"
       data-component="button"
       data-variant={variant}
@@ -57,6 +57,6 @@ export function Button({
     >
       {state === "loading" ? <span aria-hidden="true">◌</span> : null}
       <span>{children}</span>
-    </motion.button>
+    </audaz.button>
   );
 }

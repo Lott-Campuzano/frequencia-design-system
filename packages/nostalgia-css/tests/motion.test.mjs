@@ -338,19 +338,29 @@ test("9. AnimatePresence vanilla (presenceEnter / presenceExit) gestiona ciclo d
   setMotionConfig({ reducedMotion: "user" });
 });
 
-test("10. motion.css y src/motion/*.js cumplen cero React/framer-motion, @starting-style, linear() y a11y", () => {
-  const cssPath = path.join(ROOT, "src/motion/motion.css");
+test("10. audaz.css, motion.css y src/audaz/*.js cumplen cero React/framer-motion, créditos, @starting-style, linear() y a11y", async () => {
+  const { AUDAZ_CREDITS, audaz: audazFactory, initAudaz } = await import("../src/audaz/index.js");
+  assert.equal(AUDAZ_CREDITS.engine, "Audaz");
+  assert.match(AUDAZ_CREDITS.basedOn.name, /Framer Motion/i);
+  assert.equal(typeof audazFactory, "function");
+  assert.equal(typeof initAudaz, "function");
+
+  const cssPath = path.join(ROOT, "src/audaz/audaz.css");
   const css = fs.readFileSync(cssPath, "utf8");
-  assert.ok(css.includes("@layer motion"), "motion.css debe usar @layer motion");
-  assert.ok(css.includes("--motion-spring-tactile: linear("), "motion.css debe precompilar resortes linear()");
-  assert.ok(css.includes("@starting-style"), "motion.css debe incluir @starting-style");
-  assert.ok(css.includes("@supports (animation-timeline: view())"), "motion.css debe soportar scroll-driven animations");
-  assert.ok(css.includes("prefers-reduced-motion: reduce"), "motion.css debe respetar prefers-reduced-motion");
-  assert.ok(!/helvetica/i.test(css), "Cero tipografía prohibida en motion.css");
+  assert.ok(css.includes("@layer motion"), "audaz.css debe usar @layer motion");
+  assert.ok(css.includes("--audaz-spring-tactile: linear("), "audaz.css debe precompilar resortes linear()");
+  assert.ok(css.includes("--motion-spring-tactile:"), "audaz.css debe exponer alias --motion-spring-*");
+  assert.ok(css.includes("@starting-style"), "audaz.css debe incluir @starting-style");
+  assert.ok(css.includes("@supports (animation-timeline: view())"), "audaz.css debe soportar scroll-driven animations");
+  assert.ok(css.includes("prefers-reduced-motion: reduce"), "audaz.css debe respetar prefers-reduced-motion");
+  assert.ok(!/helvetica/i.test(css), "Cero tipografía prohibida en audaz.css");
+
+  const motionAliasCss = fs.readFileSync(path.join(ROOT, "src/motion/motion.css"), "utf8");
+  assert.ok(motionAliasCss.includes("../audaz/audaz.css"), "motion.css debe delegar a audaz.css");
 
   const jsFiles = ["spring.js", "animate.js", "gestures.js", "choreography.js", "index.js"];
   for (const file of jsFiles) {
-    const content = fs.readFileSync(path.join(ROOT, "src/motion", file), "utf8");
+    const content = fs.readFileSync(path.join(ROOT, "src/audaz", file), "utf8");
     assert.ok(!/from\s+["']react["']/.test(content), `${file} no debe importar React`);
     assert.ok(!/from\s+["']framer-motion["']/.test(content), `${file} no debe importar framer-motion`);
   }

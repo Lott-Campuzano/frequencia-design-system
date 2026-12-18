@@ -21,7 +21,7 @@
 @import "../components/slider.css";
 @import "../components/badge.css";
 @import "../components/list.css";
-@import "../motion/motion.css";
+@import "../audaz/audaz.css";
 
 @layer reset {
   *,

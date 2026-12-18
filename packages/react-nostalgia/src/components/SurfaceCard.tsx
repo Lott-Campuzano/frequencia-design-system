@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { audaz, useReducedMotion } from "../audaz/index.tsx";
 import { resolveComponentState, type StatefulProps } from "../types.ts";
 
 export interface SurfaceCardProps extends StatefulProps {
@@ -24,7 +24,7 @@ export function SurfaceCard({
   const state = resolveComponentState(stateful);
 
   return (
-    <motion.article
+    <audaz.article
       data-component="surface-card"
       data-state={state}
       aria-busy={state === "loading" || undefined}
@@ -61,6 +61,6 @@ export function SurfaceCard({
           {footer}
         </div>
       ) : null}
-    </motion.article>
+    </audaz.article>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { audaz, useReducedMotion } from "../audaz/index.tsx";
 import { resolveComponentState, type StatefulProps } from "../types.ts";
 
 export interface PlayerBarProps extends StatefulProps {
@@ -97,7 +97,7 @@ export function PlayerBar({
                 ‹
               </button>
             ) : null}
-            <motion.button
+            <audaz.button
               type="button"
               disabled={state === "disabled"}
               whileTap={reduced ? undefined : { scale: 0.92 }}
@@ -107,7 +107,7 @@ export function PlayerBar({
               aria-label={playing ? "Pausar" : "Reproducir"}
             >
               {state === "loading" ? "…" : playing ? "❚❚" : "▶"}
-            </motion.button>
+            </audaz.button>
             {onNext ? (
               <button
                 type="button"

@@ -39,3 +39,11 @@ Este documento acompaña al registro estructurado [`forks/manifest.json`](../for
 | **Typewolf** | Referencia web | `typewolf.com` | Curación de combinaciones tipográficas de producción, con cero `Helvetica`. |
 | **The Component Gallery** | MIT | `component.gallery` | Vocabulario canónico de los 13 componentes compartidos entre `react-nostalgia` y `nostalgia-css`. |
 | **Laws of UX** | Referencia editorial (CC-BY-NC-4.0, sin copia de assets) | `lawsofux.com` | Ley de Fitts (objetivos táctiles `>= 44px`), Ley de Hick (categorías claras para 30 presets), Ley de Jakob y Proximidad. |
+
+---
+
+## 4. Motor de Animaciones Auditado (Base de **Audaz**)
+
+| Proyecto | Licencia | Documentación revisada | Aporte técnico a `engines/audaz/` |
+|---|---|---|---|
+| **Framer Motion (Motion)** *(Framer B.V. / Matt Perry)* | MIT | `motion.dev` · `github.com/motiondivision/motion` | Base arquitectónica y de diseño de API para **Audaz** (reemplazo propio sin dependencias externas): física de oscilador armónico amortiguado compilada a CSS `linear(...)`, valores reactivos (`motionValue`/`springValue`/`transformValue`/`velocityValue`/`motionTemplate`), `animate()`, `stagger()`, `sequence()`, gestos (`whileHover`/`whileTap`/`whileFocus`/`whileInView`), arrastre elástico (`drag`), FLIP (`layout`/`layoutId`/`AudazGroup`) y presencia (`AudazPresence`/`AnimatePresence` + `@starting-style`) tanto en `packages/react-nostalgia` como en `packages/nostalgia-css`. |

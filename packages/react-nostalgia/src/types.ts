@@ -1,6 +1,6 @@
 /**
  * Tipos compartidos de estados, slots y props base para react-nostalgia.
- * Nota: `motion` (Framer Motion) es exclusivo de esta implementación en React.
+ * Motor de animaciones integrado: Audaz (reemplazo propio de Framer Motion, licencia MIT).
  */
 
 export type ComponentState =

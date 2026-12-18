@@ -1,7 +1,8 @@
 /**
  * React Nostalgia — Implementación en React de Nostalgia UI.
- * Nota explícita: `motion` (Framer Motion) es exclusivo de React; para HTML/CSS/JS sin React usar `nostalgia-css`.
+ * Impulsado por el motor de animaciones Audaz (reemplazo propio de Framer Motion, licencia MIT).
  */
 export * from "./types.ts";
+export * from "./audaz/index.tsx";
 export * from "./hooks/index.ts";
 export * from "./components/index.ts";

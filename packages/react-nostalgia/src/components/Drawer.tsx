@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AudazPresence, audaz, useReducedMotion } from "../audaz/index.tsx";
 import { resolveComponentState, type StatefulProps } from "../types.ts";
 
 export interface DrawerProps extends StatefulProps {
@@ -39,10 +39,10 @@ export function Drawer({
   const offscreenX = side === "right" ? "100%" : "-100%";
 
   return (
-    <AnimatePresence>
+    <AudazPresence>
       {open ? (
         <div data-component="drawer" data-state={state} className="fixed inset-0 z-[80]">
-          <motion.div
+          <audaz.div
             data-slot="backdrop"
             initial={reduced ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -51,7 +51,7 @@ export function Drawer({
             className="fixed inset-0 bg-black/45 backdrop-blur-sm"
             aria-hidden="true"
           />
-          <motion.aside
+          <audaz.aside
             role="dialog"
             aria-modal="true"
             aria-label={title}
@@ -89,9 +89,9 @@ export function Drawer({
                 {footer}
               </footer>
             ) : null}
-          </motion.aside>
+          </audaz.aside>
         </div>
       ) : null}
-    </AnimatePresence>
+    </AudazPresence>
   );
 }

@@ -1,8 +1,10 @@
 # Nostalgia CSS (`@lott-campuzano/nostalgia-css`)
 
-Réplica completa de **Nostalgia UI** construida **sin React** ni dependencias de framework: **HTML semántico**, **CSS ordenado por capas (`@layer`)**, **JavaScript vanilla ES modules** (`src/runtime/engines.js`) y **Nostalgia Motion** (`src/motion/`), la readaptación/traducción nativa a CSS + JS vanilla de toda la biblioteca Motion de React.
+Réplica completa de **Nostalgia UI** construida **sin React** ni dependencias de framework: **HTML semántico**, **CSS ordenado por capas (`@layer`)**, **JavaScript vanilla ES modules** (`src/runtime/engines.js`) y el motor de animaciones **Audaz** (`src/audaz/`), que reemplaza a Framer Motion con CSS moderno + JS vanilla.
 
-> **Nota sobre `framer-motion` vs. Nostalgia CSS Motion:** el paquete original `motion` (`framer-motion`) es exclusivo de React y vive en [`packages/react-nostalgia`](../react-nostalgia) dentro de `nostalgia-ui`. En `packages/nostalgia-css`, el módulo [`src/motion/`](./src/motion) traduce sus físicas de resortes, valores reactivos, gestos, arrastre, layout FLIP, `AnimatePresence`, scroll y coreografía Awwwards a **CSS moderno (`linear()`, `@starting-style`, `animation-timeline`) + Web Animations API + Pointer Events** con cero dependencias y respeto estricto a `prefers-reduced-motion` y `prefers-reduced-transparency`.
+> **Créditos y proyecto base — Motor Audaz:**
+> El motor **Audaz** ([`src/audaz/`](./src/audaz), también accesible vía el alias retrocompatible [`src/motion/`](./src/motion)) reemplaza a **Framer Motion** y está basado en la arquitectura, física de resortes y API declarativa de **[Framer Motion / Motion](https://github.com/motiondivision/motion)** (*[motion.dev](https://motion.dev/)*), creado por **Framer B.V. y Matt Perry** bajo licencia **MIT**.
+> Audaz ejecuta físicas de resortes reales, valores reactivos, gestos, arrastre elástico, layout FLIP, `AudazPresence` (`AnimatePresence`), scroll y coreografía Awwwards sobre **CSS `linear()`, `@starting-style`, `animation-timeline`, Web Animations API y Pointer Events**, con cero dependencias y respeto estricto a `prefers-reduced-motion` y `prefers-reduced-transparency`.
 
 > **Regla de versionado:** `nostalgia-css` es independiente y **no hereda la numeración de versiones de La Freqüencia**.
 
@@ -22,34 +24,34 @@ wrench install nostalgia --stack vanilla
 - `src/styles/responsive-auto.css`: responsividad automática multi-pantalla con container queries (`@container`), escalas fluidas `clamp()`, áreas táctiles `>= 44px` y soporte `safe-area-inset`.
 - `src/components/*.css`: 13 hojas modulares (`navbar`, `player-bar`, `surface-card`, `drawer`, `modal`, `media`, `avatar`, `embed`, `button`, `input`, `slider`, `badge`, `list`).
 - `src/runtime/engines.js`: controlador vanilla para los 30 presets, **Fractal** (24 tipos de cristal), **Bokeh** (7 modos + bajo consumo), **Pigmento** (contraste WCAG AA + APCA + modo seguridad) y **Serifa** (3 kits de 3 fuentes + 30 presets de tipografía cruzada vía `data-font-preset`).
-- `src/motion/`: traducción completa de React Motion a CSS + JS vanilla:
-  - `spring.js`: oscilador armónico amortiguado (`solveSpring`), compilador a CSS `linear(...)` (`springToCssLinear`), runner rAF interrumpible (`createSpringRunner`), presets (`TACTILE_SPRING`, `SOFT_SPRING`, `HERO_SPRING`, `MAGNETIC_SPRING`, `SNAPPY_SPRING`, `BOUNCY_SPRING`, `AWWWARDS_EASE`), y valores reactivos (`motionValue`, `springValue`, `transformValue`, `velocityValue`, `motionTemplate`).
-  - `animate.js`: `animate()` (DOM vía WAAPI + resortes compilados y numérico en rAF), `stagger()`, `sequence()`, `setMotionConfig()`, `getMotionConfig()`, `isReducedMotion()`.
+- `src/audaz/`: motor de animaciones **Audaz** en CSS + JS vanilla (con re-exportaciones retrocompatibles en `src/motion/`):
+  - `spring.js`: oscilador armónico amortiguado (`solveSpring`), compilador a CSS `linear(...)` (`springToCssLinear`), runner rAF interrumpible (`createSpringRunner`), presets (`TACTILE_SPRING`, `SOFT_SPRING`, `HERO_SPRING`, `MAGNETIC_SPRING`, `SNAPPY_SPRING`, `BOUNCY_SPRING`, `AWWWARDS_EASE`) y valores reactivos (`audazValue`/`motionValue`, `springValue`, `transformValue`, `velocityValue`, `motionTemplate`).
+  - `animate.js`: `animate()` (DOM vía WAAPI + resortes compilados + arreglos de keyframes por propiedad y modo numérico en rAF), `stagger()`, `sequence()`, `setAudazConfig()`/`setMotionConfig()`, `getAudazConfig()`, `isReducedMotion()`.
   - `gestures.js`: `attachGestures()` (`initial`, `animate`, `variants`, `whileHover`, `whileTap`, `whileFocus`, `whileInView`), `enableDrag()` (Pointer Events + restricciones elásticas + retorno con resorte), `inView()`, `scrollProgress()`, `flipLayout()`, `sharedLayoutTransition()`, `createLayoutGroup()`, `presenceEnter()`, `presenceExit()`, `createAnimationControls()`.
-  - `choreography.js`: traducción 1:1 de la coreografía Awwwards/Nostalgia (`createStaggerReveal`, `attachMagneticPull`, `attachSpatialArtworkStage`, `mountAmbientRadioStage`, `mountPrecisionCursor`, `enhanceTactileSwitch`, `initNostalgiaMotion`).
-  - `motion.css`: capa `@layer motion` con resortes `linear(...)` precompilados, `@starting-style` para `<dialog class="ns-modal">` y `.ns-drawer`, Scroll-Driven Animations (`animation-timeline: view() / scroll()`) y estilos de gestos/coreografía.
-  - `index.js`: exportaciones unificadas y fábrica `motion(el, config)`.
-- `docs/index.html`: demostración interactiva autocontenida en HTML/CSS/JS puro (30 presets, motores y laboratorio Nostalgia Motion).
+  - `choreography.js`: coreografía Awwwards/Nostalgia (`createStaggerReveal`, `attachMagneticPull`, `attachSpatialArtworkStage`, `mountAmbientRadioStage`, `mountPrecisionCursor`, `enhanceTactileSwitch`, `initAudaz` / `initNostalgiaMotion`).
+  - `audaz.css`: capa `@layer motion` con resortes `linear(...)` precompilados (`--audaz-spring-*` + alias `--motion-spring-*`), `@starting-style` para `<dialog class="ns-modal">` y `.ns-drawer`, Scroll-Driven Animations (`animation-timeline: view() / scroll()`) y estilos de gestos/coreografía.
+  - `index.js`: exportaciones unificadas, `AUDAZ_CREDITS` y fábrica `audaz(el, config)` (con alias `motion`).
+- `docs/index.html`: demostración interactiva autocontenida en HTML/CSS/JS puro (30 presets, motores y laboratorio Audaz).
 
 ---
 
-## Tabla de equivalencia: React Motion (`framer-motion`) ↔ Nostalgia CSS Motion
+## Tabla de equivalencia: Framer Motion (proyecto base) ↔ Motor Audaz
 
-| React (`framer-motion` / `react-nostalgia`) | Nostalgia CSS Motion (`@lott-campuzano/nostalgia-css/motion` + `motion.css`) |
+| Framer Motion (proyecto base MIT) | Motor Audaz (`@lott-campuzano/nostalgia-css/audaz` + `audaz.css`) |
 |---|---|
-| `<motion.div initial animate whileHover whileTap whileFocus whileInView variants />` | `motion(el, { initial, animate, whileHover, whileTap, whileFocus, whileInView, variants })` o `data-motion="button\|card\|fade-up\|scale-in"` |
-| `TACTILE_SPRING`, `SOFT_SPRING`, `HERO_SPRING`, `MAGNETIC_SPRING` | Mismos presets en `spring.js` + variables CSS `--motion-spring-tactile`, `--motion-spring-soft`, `--motion-spring-hero`, `--motion-spring-magnetic`, `--motion-spring-snappy`, `--motion-spring-bouncy` |
-| `useMotionValue` / `useSpring` / `useTransform` / `useVelocity` / `useMotionTemplate` | `motionValue()` / `springValue()` / `transformValue()` / `velocityValue()` / ``motionTemplate`...` `` |
+| `<motion.div initial animate whileHover whileTap whileFocus whileInView variants />` | `audaz(el, { initial, animate, whileHover, whileTap, whileFocus, whileInView, variants })` o `data-audaz="button\|card\|fade-up\|scale-in"` |
+| `TACTILE_SPRING`, `SOFT_SPRING`, `HERO_SPRING`, `MAGNETIC_SPRING` | Presets en `spring.js` + variables CSS `--audaz-spring-tactile`, `--audaz-spring-soft`, `--audaz-spring-hero`, `--audaz-spring-magnetic`, `--audaz-spring-snappy`, `--audaz-spring-bouncy` |
+| `useMotionValue` / `useSpring` / `useTransform` / `useVelocity` / `useMotionTemplate` | `audazValue()` / `motionValue()` / `springValue()` / `transformValue()` / `velocityValue()` / ``motionTemplate`...` `` |
 | `animate()`, `stagger()`, `useAnimate()` timeline | `animate()`, `stagger()`, `sequence()` |
 | `useAnimationControls()` | `createAnimationControls()` |
-| `<MotionConfig reducedMotion="user">` / `useReducedMotion()` | `setMotionConfig({ reducedMotion })` / `isReducedMotion()` |
-| `drag`, `dragConstraints`, `dragElastic`, `dragSnapToOrigin` | `enableDrag(el, { axis, constraints, elastic, snapToOrigin })` o `data-motion="drag"` |
+| `<MotionConfig reducedMotion="user">` / `useReducedMotion()` | `setAudazConfig({ reducedMotion })` / `isReducedMotion()` |
+| `drag`, `dragConstraints`, `dragElastic`, `dragSnapToOrigin` | `enableDrag(el, { axis, constraints, elastic, snapToOrigin })` o `data-audaz="drag"` |
 | `useInView` / `whileInView` | `inView(target, onEnter, { once, amount, margin })` |
-| `useScroll` / `scroll` | `scrollProgress(onProgress, { target, container, axis })` o `data-motion-scroll="progress\|reveal"` |
-| `layout` / `layoutId` / `<LayoutGroup>` | `flipLayout(els, mutateDom)` / `sharedLayoutTransition(from, to)` / `createLayoutGroup(root)` / `data-motion-layout-group` |
+| `useScroll` / `scroll` | `scrollProgress(onProgress, { target, container, axis })` o `data-audaz-scroll="progress\|reveal"` |
+| `layout` / `layoutId` / `<LayoutGroup>` | `flipLayout(els, mutateDom)` / `sharedLayoutTransition(from, to)` / `createLayoutGroup(root)` / `data-audaz-layout-group` |
 | `<AnimatePresence>` (`exit`) | `presenceEnter(parent, el, opts)` / `presenceExit(el, opts)` y `@starting-style` en CSS |
-| `<StaggerReveal>` + `<StaggerItem>` | `createStaggerReveal(container)` o `data-motion="stagger"` + `data-motion="stagger-item"` |
-| `useMagneticPull` / `<SpatialArtworkStage>` | `attachMagneticPull(el)` / `attachSpatialArtworkStage(el)` o `data-motion="magnetic\|spatial"` |
+| `<StaggerReveal>` + `<StaggerItem>` | `createStaggerReveal(container)` o `data-audaz="stagger"` + `data-audaz="stagger-item"` |
+| `useMagneticPull` / `<SpatialArtworkStage>` | `attachMagneticPull(el)` / `attachSpatialArtworkStage(el)` o `data-audaz="magnetic\|spatial"` |
 | `<AmbientRadioStage>` / `<AwwwardsCursor>` / `<TactileSwitch>` | `mountAmbientRadioStage()` / `mountPrecisionCursor()` / `enhanceTactileSwitch()` |
 
 ---
@@ -61,33 +63,30 @@ wrench install nostalgia --stack vanilla
 ```html
 <link rel="stylesheet" href="@lott-campuzano/nostalgia-css/layers.css" />
 
-<button class="ns-btn" data-motion="button" data-magnetic="true">Sintonizar</button>
-<div class="ns-card" data-motion="spatial">Carátula 3D</div>
-<div data-motion="stagger">
-  <article class="ns-card" data-motion="stagger-item">Elemento 1</article>
-  <article class="ns-card" data-motion="stagger-item">Elemento 2</article>
+<button class="ns-btn" data-audaz="button" data-magnetic="true">Sintonizar</button>
+<div class="ns-card" data-audaz="spatial">Carátula 3D</div>
+<div data-audaz="stagger">
+  <article class="ns-card" data-audaz="stagger-item">Elemento 1</article>
+  <article class="ns-card" data-audaz="stagger-item">Elemento 2</article>
 </div>
 
 <script type="module">
-  import { initNostalgiaMotion } from "@lott-campuzano/nostalgia-css/motion";
-  initNostalgiaMotion(document);
+  import { initAudaz } from "@lott-campuzano/nostalgia-css/audaz";
+  initAudaz(document);
 </script>
 ```
 
-### 2. Programático (API imperativa equivalente a Motion)
+### 2. Programático
 
 ```js
 import {
   animate,
-  flipLayout,
-  motion,
-  presenceEnter,
-  presenceExit,
+  audaz,
   stagger,
   TACTILE_SPRING,
-} from "@lott-campuzano/nostalgia-css/motion";
+} from "@lott-campuzano/nostalgia-css/audaz";
 
-const card = motion(document.querySelector(".ns-card"), {
+const card = audaz(document.querySelector(".ns-card"), {
   initial: { opacity: 0, y: 18 },
   animate: { opacity: 1, y: 0 },
   whileHover: { y: -3, scale: 1.01 },
@@ -106,4 +105,4 @@ npm test
 
 ## Licencia
 
-MIT — Lott-Campuzano.
+MIT — Lott-Campuzano. Motor Audaz basado en Framer Motion / Motion (Framer B.V., licencia MIT).

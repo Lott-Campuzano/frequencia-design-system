@@ -1,7 +1,7 @@
 {
   "name": "@lott-campuzano/nostalgia-ui",
   "version": "0.0.0",
-  "description": "Nostalgia UI — Repositorio unificado del sistema de diseño: núcleo agnóstico (30 presets, tokens globales, Fractal 24 cristales, Bokeh 7 modos, Pigmento OKLCH WCAG/APCA, Serifa), packages/react-nostalgia (React + motion exclusivo) y packages/nostalgia-css (HTML/CSS por capas + JS vanilla).",
+  "description": "Nostalgia UI — Repositorio unificado del sistema de diseño: núcleo agnóstico (30 presets, tokens globales, Fractal 24 cristales, Bokeh 7 modos, Pigmento OKLCH WCAG/APCA, Serifa y motor de animaciones Audaz basado en Framer Motion MIT), packages/react-nostalgia y packages/nostalgia-css.",
   "license": "MIT",
   "author": "Lott-Campuzano & comunidad Open Source",
   "type": "module",
@@ -11,10 +11,11 @@
   "main": "./src/index.ts",
   "types": "./src/index.ts",
   "scripts": {
-    "test:core": "node tests/presets-wcag-apca.test.ts",
+    "test:core": "node tests/presets-wcag-apca.test.ts && node tests/audaz-engine.test.ts",
+    "test:audaz": "node tests/audaz-engine.test.ts",
     "test:react": "node packages/react-nostalgia/tests/react-nostalgia.test.ts",
     "test:css": "node packages/nostalgia-css/tests/nostalgia-css.test.mjs && node packages/nostalgia-css/tests/motion.test.mjs",
-    "test": "node tests/presets-wcag-apca.test.ts && node packages/react-nostalgia/tests/react-nostalgia.test.ts && node packages/nostalgia-css/tests/nostalgia-css.test.mjs && node packages/nostalgia-css/tests/motion.test.mjs"
+    "test": "node tests/presets-wcag-apca.test.ts && node tests/audaz-engine.test.ts && node packages/react-nostalgia/tests/react-nostalgia.test.ts && node packages/nostalgia-css/tests/nostalgia-css.test.mjs && node packages/nostalgia-css/tests/motion.test.mjs"
   },
   "exports": {
     ".": "./src/index.ts",
@@ -29,14 +30,21 @@
     "./engines/bokeh": "./engines/bokeh/index.ts",
     "./engines/bokeh/fallback.css": "./engines/bokeh/fallback.css",
     "./engines/pigmento": "./engines/pigmento/index.ts",
+    "./engines/audaz": "./engines/audaz/index.ts",
+    "./engines/audaz/audaz.css": "./engines/audaz/audaz.css",
+    "./audaz": "./engines/audaz/index.ts",
+    "./audaz.css": "./engines/audaz/audaz.css",
     "./selectors/serifa": "./selectors/serifa/index.ts",
     "./forks/manifest.json": "./forks/manifest.json",
     "./liquid-glass": "./src/liquid-glass.js",
     "./tailwind-preset": "./tailwind.preset.ts",
     "./styles.css": "./styles/nostalgia-ui.css",
     "./react": "./packages/react-nostalgia/src/index.ts",
+    "./react/audaz": "./packages/react-nostalgia/src/audaz/index.tsx",
     "./css": "./packages/nostalgia-css/src/runtime/engines.js",
     "./css/layers.css": "./packages/nostalgia-css/src/styles/layers.css",
+    "./css/audaz": "./packages/nostalgia-css/src/audaz/index.js",
+    "./css/audaz.css": "./packages/nostalgia-css/src/audaz/audaz.css",
     "./css/motion": "./packages/nostalgia-css/src/motion/index.js",
     "./css/motion.css": "./packages/nostalgia-css/src/motion/motion.css"
   },
@@ -57,6 +65,7 @@
     "nostalgia-ui",
     "react-nostalgia",
     "nostalgia-css",
+    "audaz",
     "design-system",
     "design-tokens",
     "fractal",

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AudazPresence, audaz, useReducedMotion } from "../audaz/index.tsx";
 import { resolveComponentState, type StatefulProps } from "../types.ts";
 
 export interface ModalProps extends StatefulProps {
@@ -35,14 +35,14 @@ export function Modal({
   }, [open, onClose]);
 
   return (
-    <AnimatePresence>
+    <AudazPresence>
       {open ? (
         <div
           data-component="modal"
           data-state={state}
           className="fixed inset-0 z-[90] flex items-center justify-center p-4"
         >
-          <motion.div
+          <audaz.div
             data-slot="backdrop"
             initial={reduced ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -51,7 +51,7 @@ export function Modal({
             className="fixed inset-0 bg-black/50 backdrop-blur-sm"
             aria-hidden="true"
           />
-          <motion.div
+          <audaz.div
             role="dialog"
             aria-modal="true"
             aria-label={title}
@@ -86,9 +86,9 @@ export function Modal({
                 {actions}
               </footer>
             ) : null}
-          </motion.div>
+          </audaz.div>
         </div>
       ) : null}
-    </AnimatePresence>
+    </AudazPresence>
   );
 }

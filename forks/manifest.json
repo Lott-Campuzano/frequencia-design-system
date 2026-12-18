@@ -151,6 +151,16 @@
       "license": "CC-BY-NC-4.0 (editorial reference only; no assets copied)",
       "usage": "Principios cognitivos (Ley de Fitts >= 44px, Ley de Hick en pestañas de categorías, Ley de Jakob y Proximidad).",
       "integratedInto": ["docs/guides/human-skills-parity.md", "src/tokens/base.css"]
+    },
+    {
+      "id": "framer-motion",
+      "name": "Framer Motion (Motion)",
+      "category": "animation-engine",
+      "repository": "https://github.com/motiondivision/motion",
+      "docs": "https://motion.dev/",
+      "license": "MIT",
+      "usage": "Proyecto base de arquitectura, física de resortes, valores reactivos, gestos, arrastre, FLIP layout y presencia sobre el cual se construyó Audaz (reemplazo propio sin dependencias para React y HTML/CSS/JS vanilla).",
+      "integratedInto": ["engines/audaz/index.ts", "packages/react-nostalgia/src/audaz/index.tsx", "packages/nostalgia-css/src/audaz/index.js"]
     }
   ]
 }

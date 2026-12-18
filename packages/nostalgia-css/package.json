@@ -1,7 +1,7 @@
 {
   "name": "@lott-campuzano/nostalgia-css",
   "version": "0.0.0",
-  "description": "Nostalgia CSS — Réplica sin React de los 30 presets, 13 componentes, 8 estados, capas CSS, motores (Fractal, Bokeh, Pigmento, Serifa) y motor Motion vanilla (CSS linear() + JS) sin dependencias.",
+  "description": "Nostalgia CSS — Réplica sin React de los 30 presets, 13 componentes, 8 estados, capas CSS, motores (Fractal, Bokeh, Pigmento, Serifa) y motor de animaciones Audaz (reemplazo propio de Framer Motion en CSS linear() + JS vanilla, licencia MIT).",
   "license": "MIT",
   "author": "Lott-Campuzano",
   "type": "module",
@@ -13,6 +13,8 @@
     ".": "./src/runtime/engines.js",
     "./layers.css": "./src/styles/layers.css",
     "./responsive-auto.css": "./src/styles/responsive-auto.css",
+    "./audaz": "./src/audaz/index.js",
+    "./audaz.css": "./src/audaz/audaz.css",
     "./motion": "./src/motion/index.js",
     "./motion.css": "./src/motion/motion.css"
   },
